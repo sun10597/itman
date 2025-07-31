@@ -32,8 +32,8 @@
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
 
-<script src="/html/_js/common.js"></script>
-<script src="/html/_js/pop_layer.js"></script>
+<script src="<c:url value='/itman_static/_js/common.js' />"></script>
+<script src="<c:url value='/itman_static/_js/pop_layer.js' />"></script>
 <title>ITMan 아이티맨</title>
 
 <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>

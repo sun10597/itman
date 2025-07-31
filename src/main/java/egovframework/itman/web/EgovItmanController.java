@@ -9,6 +9,6 @@ public class EgovItmanController {
 	@RequestMapping("/html.do")
 	public String index() {
 		
-		return "itman/index";
+		return "itman/html/index";
 	}
 }

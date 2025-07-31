@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
 <?php
     include("dbconn.php");
 	include "/home/itman/public_html/html/_inc/loginTest.php";
@@ -103,11 +104,12 @@
 <div class="smn">
 	<ul class="smn_list">
 		<li>
-			<?php
-				while(($smn_row = mysqli_fetch_array($smn_result))) {
-			?>
+<!-- 			<?php -->
+<!-- 				while(($smn_row = mysqli_fetch_array($smn_result))) { -->
+<!-- 			?> -->
+			<c:forEach var="vo" items="${resultList }">
 				<li>
-					<p><a href="#"><?= $smn_row['GRO_NAME']; ?></a></p>
+					<p><a href="#">${vo.groName }</a></p>
 					<ul>
                         <!-- post로 group_proc에 값보내기 -->
 						<!-- <li><a href="javascript:movePage(<?= $smn_row['GRO_IDX']; ?>,0);">대시보드</a></li> -->
@@ -118,9 +120,16 @@
 						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=4">직위 관리</a></li>
 						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=5">구매처 관리</a></li>
 						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=6">위치 관리</a></li>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=0">대시보드</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=1">자산 관리</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=2">직원 관리</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=3">부서 관리</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=4">직위 관리</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=5">구매처 관리</a></li> --%>
+<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=6">위치 관리</a></li> --%>
 					</ul>
 				</li>
-			<?php } ?>
+			</c:forEach>
 		<li>
 
 	</ul>

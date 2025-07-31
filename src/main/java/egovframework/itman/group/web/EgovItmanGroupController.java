@@ -36,9 +36,7 @@ public class EgovItmanGroupController {
 	@RequestMapping("/html/group.do")
 	public String group(EgovItmanGroupVO egovItmanGroupVO, Model model, HttpSession session) {
 		
-		/**
-		 * login 기능의 session과 결합 시 egovItmanMemberVoTemp를 대체해야함!
-		 */
+//		user persona
 		EgovItmanMemberVO egovItmanMemberVoTemp = new EgovItmanMemberVO();
 		
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -58,16 +56,22 @@ public class EgovItmanGroupController {
 		
 		EgovItmanMemberVO egovItmanMemberVo = (EgovItmanMemberVO) session.getAttribute("egovItmanMemberVoTemp");
 		
+//		null 처리 (유저가 로그인하지 않은 경우) 개선 필요
+//		if (egovItmanMemberVo == null) {
+//			model.addAttribute("message", "로그인이 필요합니다.");
+//			model.addAttribute("redirectUrl", "/html/html.do");
+//			return "redirectWithMessage"; // 메시지를 보여주고 리디렉트하는 공통 JSP 또는 처리 핸들러
+//		} else {
+//			egovItmanGroupVO.setGroOwnerIdx(egovItmanMemberVo.getMemIdx());
+//		}
+
 		if (egovItmanMemberVo != null) {
 			egovItmanGroupVO.setGroOwnerIdx(egovItmanMemberVo.getMemIdx());
 		}
 		
 		List<EgovItmanGroupVO> resultList = egovItmanGroupService.selectGroupList(egovItmanGroupVO);
 
-		/**
-		 * login 기능의 session과 결합 시 아래 코드를 삭제한다.
-		 */
-		
+//		dummy group
 		if (resultList == null || resultList.isEmpty()) {
 			resultList = new ArrayList<EgovItmanGroupVO>();
 			EgovItmanGroupVO group1 = new EgovItmanGroupVO();
@@ -92,11 +96,8 @@ public class EgovItmanGroupController {
 			resultList.add(group2);
 		}
 		
-		/**
-		 * 아래 코드에서 null에 대한 처리를 try-catch로 하는데, 다른 방법으로 개선할 수 있는지 확인 필요.
-		 * null로 인해서 오류 발생한다는 로그를 확인하기 어려움. 오류를 발견하는 방법을 찾아야 함. 
-		 */
-		
+//		아래 코드에서 null에 대한 처리를 try-catch로 하는데, 다른 방법으로 개선할 수 있는지 확인 필요.
+//		null로 인해서 오류 발생한다는 로그를 확인하기 어려움. 오류를 발견하는 방법을 찾아야 함. 
 		int acount = 0;
 		try {
 			List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
@@ -104,6 +105,31 @@ public class EgovItmanGroupController {
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+		}
+		
+//		dummy asset
+		if (acount == 0) {
+			List<EgovItmanAssetVO> assetList = new ArrayList<>();
+
+			EgovItmanAssetVO asset1 = new EgovItmanAssetVO();
+			asset1.setGroIdx("1");
+			asset1.setAssCatIdx("CAT001");
+			asset1.setStaIdx("STA001");
+			asset1.setAssName("노트북 A");
+			asset1.setRegDate(today);
+			asset1.setRegIdx("888");
+			assetList.add(asset1);
+
+			EgovItmanAssetVO asset2 = new EgovItmanAssetVO();
+			asset2.setGroIdx("2");
+			asset2.setAssCatIdx("CAT002");
+			asset2.setStaIdx("STA002");
+			asset2.setAssName("모니터 B");
+			asset2.setRegDate(today);
+			asset2.setRegIdx("888");
+			assetList.add(asset2);
+
+			acount = assetList.size();
 		}
 
 		int ecount = 0;
@@ -115,11 +141,44 @@ public class EgovItmanGroupController {
 			e.printStackTrace();
 		}
 		
+//		dummy employee
+		if (ecount == 0) {
+			List<EgovItmanEmployeeVO> employeeList = new ArrayList<>();
+
+			EgovItmanEmployeeVO emp1 = new EgovItmanEmployeeVO();
+			emp1.setGroIdx("1");
+			emp1.setEmpNum("EMP001");
+			emp1.setDivIdx("DIV001");
+			emp1.setPosIdx("POS001");
+			emp1.setEmpStIdx("ST001");
+			emp1.setEmpName("홍길동");
+			emp1.setEmpTel("010-1234-5678");
+			emp1.setRegDate(today);
+			emp1.setRegIdx("888");
+			emp1.setDelYn("N");
+			employeeList.add(emp1);
+
+			EgovItmanEmployeeVO emp2 = new EgovItmanEmployeeVO();
+			emp2.setGroIdx("2");
+			emp2.setEmpNum("EMP002");
+			emp2.setDivIdx("DIV002");
+			emp2.setPosIdx("POS002");
+			emp2.setEmpStIdx("ST002");
+			emp2.setEmpName("김철수");
+			emp2.setEmpTel("010-5678-1234");
+			emp2.setRegDate(today);
+			emp2.setRegIdx("888");
+			emp2.setDelYn("N");
+			employeeList.add(emp2);
+
+			ecount = employeeList.size();
+		}
+		
 		model.addAttribute("resultList", resultList);
 		model.addAttribute("acount", acount);
 		model.addAttribute("ecount", ecount);
 		
-		return "itman/group";
+		return "itman/html/group";
 	}
 	
 	@RequestMapping("/html/groupProc.do")
