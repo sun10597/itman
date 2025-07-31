@@ -13,6 +13,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.asset.service.EgovItmanAssetService;
+import egovframework.itman.asset.service.EgovItmanAssetVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeService;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
@@ -22,6 +26,12 @@ public class EgovItmanGroupController {
 
 	@Resource(name = "egovItmanGroupService")
 	EgovItmanGroupService egovItmanGroupService;
+	
+	@Resource(name="egovItmanAssetService")
+	EgovItmanAssetService egovItmanAssetService;
+	
+	@Resource(name="egovItmanEmployeeService")
+	EgovItmanEmployeeService egovItmanEmployeeService;
 
 	@RequestMapping("/html/group.do")
 	public String group(EgovItmanGroupVO egovItmanGroupVO, Model model, HttpSession session) {
@@ -81,8 +91,34 @@ public class EgovItmanGroupController {
 			resultList.add(group1);
 			resultList.add(group2);
 		}
+		
+		/**
+		 * 아래 코드에서 null에 대한 처리를 try-catch로 하는데, 다른 방법으로 개선할 수 있는지 확인 필요.
+		 * null로 인해서 오류 발생한다는 로그를 확인하기 어려움. 오류를 발견하는 방법을 찾아야 함. 
+		 */
+		
+		int acount = 0;
+		try {
+			List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
+			acount = assetList.size();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
+		int ecount = 0;
+		try {
+			List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeService.selectEmployeeList(egovItmanGroupVO);
+			ecount = employeeList.size();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		model.addAttribute("resultList", resultList);
+		model.addAttribute("acount", acount);
+		model.addAttribute("ecount", ecount);
+		
 		return "itman/group";
 	}
 	

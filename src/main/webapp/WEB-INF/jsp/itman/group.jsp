@@ -50,8 +50,8 @@
             <div class="Box c01">
                 <p class="name"><a href="groupProc.do?id=0&groIdx=${vo.groIdx }">${vo.groName }</a></p>
                     <p class="going">
-                    <a href="groupProc.do?id=1&groIdx=${vo.groIdx }">자산<span><?= $acount; ?></span></a>
-                    <a href="groupProc.do?id=2&groIdx=${vo.groIdx }">직원<span><?= $ecount; ?></span></a>
+                    <a href="groupProc.do?id=1&groIdx=${vo.groIdx }">자산<span>${acount }</span></a>
+                    <a href="groupProc.do?id=2&groIdx=${vo.groIdx }">직원<span>${ecount }</span></a>
                 </p>
             </div>
         </div>

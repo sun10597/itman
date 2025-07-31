@@ -1,0 +1,26 @@
+package egovframework.itman.asset.service.impl;
+
+import java.util.List;
+
+import javax.annotation.Resource;
+
+import org.springframework.stereotype.Service;
+
+import egovframework.itman.asset.service.EgovItmanAssetService;
+import egovframework.itman.asset.service.EgovItmanAssetVO;
+import egovframework.itman.group.service.EgovItmanGroupVO;
+
+@Service("egovItmanAssetService")
+public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
+	
+	@Resource(name="egovItmanAssetDAO")
+	EgovItmanAssetDAO egovItmanAssetDAO;
+
+	@Override
+	public List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO) {
+		return egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
+	}
+	
+	
+
+}

@@ -11,9 +11,6 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 public class EgovItmanGroupDAO extends EgovAbstractMapper {
 
 	public List<EgovItmanGroupVO> selectGroupList(EgovItmanGroupVO egovItmanGroupVO) {
-		return selectList("selectGroupList", egovItmanGroupVO);
+		return selectList("egovItmanGroupDAO.selectGroupList", egovItmanGroupVO);
 	}
-	
-	
-
 }

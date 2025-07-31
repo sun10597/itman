@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovItmanEmployeeDAO">
+	<select id="selectEmployeeList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+	
+			SELECT
+				* 
+			FROM 
+				ITM_EMPLOYE
+			WHERE
+				GRO_IDX = #{groOwnerIdx}
+			AND DEL_YN = 'N'
+				
+	</select>
+
+</mapper>
