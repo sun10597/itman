@@ -67,25 +67,44 @@
 		<div class="tmn">
 			<p class="m_tit"></p>
 			<ul class="list">
-				<li class="dash"><a href="dashboard.do" <?if($page_num_depth_01 == "0"){?>class="on"<?}?>>대시보드</a></li>
-				<li><a href="assetsList.do" <?if($page_num_depth_01 == "1"){?>class="on"<?}?>>자산 관리<span><?= $ITM_ASSET_COUNT ?></span></a></li>
-				<li><a href="emploList.do" <?if($page_num_depth_01 == "2"){?>class="on"<?}?>>직원 관리<span><?= $ITM_EMPLOYEE_COUNT ?></span></a></li>
-				<li><a href="departList.do" <?if($page_num_depth_01 == "3"){?>class="on"<?}?>>부서 관리<span><?= $ITM_DIVISION_COUNT ?></span></a></li>
-				<li><a href="spotList.do" <?if($page_num_depth_01 == "4"){?>class="on"<?}?>>직위 관리<span><?= $ITM_POSITION_COUNT ?></span></a></li>
-				<li><a href="buyList.do" <?if($page_num_depth_01 == "5"){?>class="on"<?}?>>구매처 관리<span><?= $ITM_SUPPLIER_COUNT ?></span></a></li>
-				<li><a href="locList.do" <?if($page_num_depth_01 == "6"){?>class="on"<?}?>>위치 관리<span><?= $ITM_LOCATION_COUNT ?></span></a></li>
-				<li><a href="assetCategory.do" <?if($page_num_depth_01 == "11"){?>class="on"<?}?>>자산 분류 관리<span><?= $ITM_ASSET_CATEGORY_COUNT ?></span></a></li>
-				<li><a href="aStatList.do" <?if($page_num_depth_01 == "7"){?>class="on"<?}?>>자산 상태 관리<span><?= $ITM_STATE_COUNT ?></span></a></li>
-				<li><a href="eStatList.do" <?if($page_num_depth_01 == "8"){?>class="on"<?}?>>직원 상태 관리<span><?= $ITM_EMP_STATE_COUNT ?></span></a></li>
-				<li>
-					<!-- <a href="ahistory.php">히스토리</a> -->
-					<a href="ahistory.do" <?if($page_num_depth_01 == "9"){?>class="on"<?}?>>자산 히스토리</a>
-					<!-- <p class="depth">
-						<a href="ahistory.php" <?if($page_num_depth_01 == "9"){?>class="on"<?}?>>자산 히스토리</a>
-						<a href="shistory.php" <?if($page_num_depth_01 == "10"){?>class="on"<?}?>>시스템 히스토리</a>
-					</p> -->
-				</li>
-			</ul>
+    <%-- 
+        컨트롤러에서 Model 객체에 현재 페이지 번호(page_num_depth_01)와
+        각 메뉴의 카운트(itmAssetCount 등)를 담아서 전달해야 합니다.
+        model.addAttribute("page_num_depth_01", "2");
+        model.addAttribute("itmEmployeeCount", 10);
+     --%>
+    <li class="${page_num_depth_01 == '0' ? 'on' : ''}">
+        <a href="<c:url value='/dashboard.do'/>">대시보드</a>
+    </li>
+    <li class="${page_num_depth_01 == '1' ? 'on' : ''}">
+        <a href="<c:url value='/assetslist.do'/>">자산 관리 <span>${itmAssetCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '2' ? 'on' : ''}">
+        <a href="<c:url value='/emplolist.do'/>">직원 관리 <span>${itmEmployeeCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '3' ? 'on' : ''}">
+        <a href="<c:url value='/departlist.do'/>">부서 관리 <span>${itmDivisionCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '4' ? 'on' : ''}">
+        <a href="<c:url value='/spotlist.do'/>">직위 관리 <span>${itmPositionCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '5' ? 'on' : ''}">
+        <a href="<c:url value='/buylist.do'/>">구매처 관리 <span>${itmSupplierCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '6' ? 'on' : ''}">
+        <a href="<c:url value='/loclist.do'/>">위치 관리 <span>${itmLocationCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '11' ? 'on' : ''}">
+        <a href="<c:url value='/assetCategory.do'/>">자산 분류 관리 <span>${itmAssetCategoryCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '7' ? 'on' : ''}">
+        <a href="<c:url value='/dStatlist.do'/>">자산 상태 관리 <span>${itmStateCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '8' ? 'on' : ''}">
+        <a href="<c:url value='/eStatlist.do'/>">직원 상태 관리 <span>${itmEmpStateCount}</span></a>
+    </li>
+    <li></li>
+</ul>
 		</div>
 	</div>
 	<div class="h_right">
