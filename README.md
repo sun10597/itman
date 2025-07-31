@@ -12,8 +12,10 @@
 4. File > Open Projects from File System에서 import source의 Directory를 workspace의 DRINK로 선택한다.
 
 ## 작업 방식
-### 1. 작업 전 다음 명령어로 branch를 생성한다.
+### 1. 작업 전 다음 명령어로 dev branch를 최신화하고, branch를 생성한다.
 
+`git switch dev`
+`git pull origin dev`
 `git switch -c feature/<작업 명>`
 > ex) `git switch -c feature/<login>`
 
