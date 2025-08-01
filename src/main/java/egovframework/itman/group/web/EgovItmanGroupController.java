@@ -24,7 +24,7 @@ import egovframework.itman.member.service.EgovItmanMemberVO;
 @Controller
 public class EgovItmanGroupController {
 
-	@Resource(name = "egovItmanGroupService")
+	@Resource(name="egovItmanGroupService")
 	EgovItmanGroupService egovItmanGroupService;
 	
 	@Resource(name="egovItmanAssetService")
@@ -104,6 +104,19 @@ public class EgovItmanGroupController {
 
 	@RequestMapping("html/popup/addGroup.do")
 	public String addGroup() {
+		
+		return "itman/html/popup/addGroup";
+	}
+	
+	@RequestMapping("html/popup/ppProcess/addGroupProc.do")
+public String addGroupProc(EgovItmanGroupVO egovItmanGroupVO, HttpSession session, Model model) {
+		
+		EgovItmanMemberVO egovItmanMemberVo = (EgovItmanMemberVO) session.getAttribute("egovItmanMemberVo");
+		String groOwnerIDx = egovItmanMemberVo.getMemIdx();
+		egovItmanGroupVO.setGroOwnerIdx(groOwnerIDx);
+		
+		int result = egovItmanGroupService.insertGroup(egovItmanGroupVO);
+		model.addAttribute("result", result);
 		
 		return "itman/html/popup/addGroup";
 	}

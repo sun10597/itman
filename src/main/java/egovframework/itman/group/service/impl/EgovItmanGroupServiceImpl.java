@@ -40,4 +40,10 @@ public class EgovItmanGroupServiceImpl implements EgovItmanGroupService{
 		
 		return groupList;
 	}
+
+	@Override
+	public int insertGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		
+		return egovItmanGroupDAO.insertGroup(egovItmanGroupVO);
+	}
 }

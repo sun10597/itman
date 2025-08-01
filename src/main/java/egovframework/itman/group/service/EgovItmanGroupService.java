@@ -8,4 +8,6 @@ public interface EgovItmanGroupService {
 
 	List<EgovItmanGroupVO> selectGroupList(EgovItmanMemberVO egovItmanMemberVO);
 
+	int insertGroup(EgovItmanGroupVO egovItmanGroupVO);
+
 }

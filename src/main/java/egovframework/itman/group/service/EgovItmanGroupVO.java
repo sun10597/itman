@@ -20,7 +20,7 @@ public class EgovItmanGroupVO {
 	
 	private int assetCount;
 	private int employeeCount;
-
+	
 	public String getGroIdx() {
 		return groIdx;
 	}
