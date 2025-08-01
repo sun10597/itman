@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+    
 <?php $page_num_depth_01 = 1; ?>
 
 <?php
@@ -70,10 +72,10 @@
 <!doctype html>
 <html lang="ko">
  <head>
- <%@ include file="../../_inc/title.jsp" %>
+ <%@ include file="../_inc/title.jsp" %>
  </head>
 <body>
-<%@ include file="../../_inc/header.jsp" %>
+<%@ include file="../_inc/header.jsp" %>
 	<div id="contents">
 		<div class="tit_search">
 			<h2>자산 관리</h2>
@@ -136,26 +138,29 @@
 					$row_index = 0;
                     while($row = (mysqli_fetch_array($query))) {
                 ?>
-				<li onclick="location.href='assetsView.php?ASS_IDX=<?= $row['ASS_IDX']; ?>'">
-					<p class="num"><?=($count - ($page - 1) * $page_per_result - $row_index)?></p>
-					<p class="img"><span><img src="../upload/assetImg/<?= $row['IMAGE']?>" onerror = "this.src='../_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
-					<p class="num"><?= $row['ASS_ULID']; ?></p>
-					<p class="tit"><?= $row['ASS_NAME']; ?></p>
-					<p class="cate"><?= $row['ASS_CAT_NAME']; ?></p>
-					<p class="stat"><?= $row['STA_NAME']; ?></p>
-					<div class="nameLoc">
-						<p class="name"><?= $row['EMP_NAME']; ?></p>
-						<p class="loc"><?= $row['LOC_NAME']; ?></p>
-					</div>
-					<div class="purInfo">
-						<p class="p_info"><?if($row['SUP_NAME']==''){?>
-						-<?}else{?><?=$row['SUP_NAME']?><?}?></p>
-						<p class="p_date"><?if($row['BUY_DATE']=='0000-00-00'){?>
-						-<?}else{?><?=$row['BUY_DATE']?><?}?> </p>
-						<p class="p_pay"><?if($row['PRICE']==''){?>
-						-<?}else{?><?=$row['PRICE']?><?}?></p>
-					</div>
-				</li>
+                <c:forEach var="vo" items="${assetList }">
+					<li onclick="location.href='assetsView.php?ASS_IDX=<?= $row['ASS_IDX']; ?>'">
+					<li onclick="location.href='assetsView.php?ASS_IDX=${vo.assIdx}'">
+						<p class="num"><?=($count - ($page - 1) * $page_per_result - $row_index)?></p>
+						<p class="img"><span><img src="../upload/assetImg/<?= $row['IMAGE']?>" onerror = "this.src='../_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
+						<p class="num"><?= $row['ASS_ULID']; ?></p>
+						<p class="tit"><?= $row['ASS_NAME']; ?></p>
+						<p class="cate"><?= $row['ASS_CAT_NAME']; ?></p>
+						<p class="stat"><?= $row['STA_NAME']; ?></p>
+						<div class="nameLoc">
+							<p class="name"><?= $row['EMP_NAME']; ?></p>
+							<p class="loc"><?= $row['LOC_NAME']; ?></p>
+						</div>
+						<div class="purInfo">
+							<p class="p_info"><?if($row['SUP_NAME']==''){?>
+							-<?}else{?><?=$row['SUP_NAME']?><?}?></p>
+							<p class="p_date"><?if($row['BUY_DATE']=='0000-00-00'){?>
+							-<?}else{?><?=$row['BUY_DATE']?><?}?> </p>
+							<p class="p_pay"><?if($row['PRICE']==''){?>
+							-<?}else{?><?=$row['PRICE']?><?}?></p>
+						</div>
+					</li>
+				</c:forEach>
 
                 <?php $row_index++;} if($count == 0) { ?> 
                     <div style="text-align:center; margin-top:20px;">
@@ -176,7 +181,7 @@
                 <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.$total_page.'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word'] ;?>" class="next end"><img src='../_img/last.png' alt='맨마지막'></a>
             </p>
 	</div>
-	<%@ include file="../../_inc/footer.jsp" %>
+	<%@ include file="../_inc/footer.jsp" %>
 </body>
 <script>
 	$('#pageCount').on('change', function () {

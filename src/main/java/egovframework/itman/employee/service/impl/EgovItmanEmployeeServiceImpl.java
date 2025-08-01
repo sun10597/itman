@@ -21,4 +21,10 @@ public class EgovItmanEmployeeServiceImpl implements EgovItmanEmployeeService{
 		return egovItmanEmployeeDAO.selectEmployeeList(egovItmanGroupVO);
 	}
 
+	@Override
+	public int countEmployeeInGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeDAO.selectEmployeeList(egovItmanGroupVO);
+		return employeeList.size();
+	}
+
 }

@@ -7,4 +7,6 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 public interface EgovItmanAssetService {
 
 	List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO);
+
+	int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO);
 }

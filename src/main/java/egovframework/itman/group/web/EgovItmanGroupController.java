@@ -34,7 +34,7 @@ public class EgovItmanGroupController {
 	EgovItmanEmployeeService egovItmanEmployeeService;
 
 	@RequestMapping("/html/group.do")
-	public String group(EgovItmanGroupVO egovItmanGroupVO, Model model, HttpSession session) {
+	public String group(Model model, HttpSession session) {
 		
 //		user persona
 		EgovItmanMemberVO egovItmanMemberVoTemp = new EgovItmanMemberVO();
@@ -52,9 +52,10 @@ public class EgovItmanGroupController {
 		egovItmanMemberVoTemp.setDelYn("N");
 		egovItmanMemberVoTemp.setDelDate(null);
 		
-		session.setAttribute("egovItmanMemberVoTemp", egovItmanMemberVoTemp);
+//		user persona의 session 설정
+		session.setAttribute("egovItmanMemberVo", egovItmanMemberVoTemp);
 		
-		EgovItmanMemberVO egovItmanMemberVo = (EgovItmanMemberVO) session.getAttribute("egovItmanMemberVoTemp");
+		EgovItmanMemberVO egovItmanMemberVo = (EgovItmanMemberVO) session.getAttribute("egovItmanMemberVo");
 		
 //		null 처리 (유저가 로그인하지 않은 경우) 개선 필요
 //		if (egovItmanMemberVo == null) {
@@ -65,118 +66,9 @@ public class EgovItmanGroupController {
 //			egovItmanGroupVO.setGroOwnerIdx(egovItmanMemberVo.getMemIdx());
 //		}
 
-		if (egovItmanMemberVo != null) {
-			egovItmanGroupVO.setGroOwnerIdx(egovItmanMemberVo.getMemIdx());
-		}
-		
-		List<EgovItmanGroupVO> resultList = egovItmanGroupService.selectGroupList(egovItmanGroupVO);
-
-//		dummy group
-		if (resultList == null || resultList.isEmpty()) {
-			resultList = new ArrayList<EgovItmanGroupVO>();
-			EgovItmanGroupVO group1 = new EgovItmanGroupVO();
-			group1.setGroIdx("1");
-			group1.setGroName("Dummy Group 1");
-			group1.setGroImg("/img/dummy_sample_image-1.png");
-			group1.setRegDate(today);
-			group1.setRegIdx("888");
-			group1.setRegIp("192.168.0.171");
-			group1.setDelYn("N");
-
-			EgovItmanGroupVO group2 = new EgovItmanGroupVO();
-			group2.setGroIdx("2");
-			group2.setGroName("Dummy Group 2");
-			group2.setGroImg("/img/dummy_image-2.png");
-			group2.setRegDate(today);
-			group2.setRegIdx("888");
-			group2.setRegIp("192.168.0.171");
-			group2.setDelYn("N");
-
-			resultList.add(group1);
-			resultList.add(group2);
-		}
-		
-//		아래 코드에서 null에 대한 처리를 try-catch로 하는데, 다른 방법으로 개선할 수 있는지 확인 필요.
-//		null로 인해서 오류 발생한다는 로그를 확인하기 어려움. 오류를 발견하는 방법을 찾아야 함. 
-		int acount = 0;
-		try {
-			List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
-			acount = assetList.size();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-//		dummy asset
-		if (acount == 0) {
-			List<EgovItmanAssetVO> assetList = new ArrayList<>();
-
-			EgovItmanAssetVO asset1 = new EgovItmanAssetVO();
-			asset1.setGroIdx("1");
-			asset1.setAssCatIdx("CAT001");
-			asset1.setStaIdx("STA001");
-			asset1.setAssName("노트북 A");
-			asset1.setRegDate(today);
-			asset1.setRegIdx("888");
-			assetList.add(asset1);
-
-			EgovItmanAssetVO asset2 = new EgovItmanAssetVO();
-			asset2.setGroIdx("2");
-			asset2.setAssCatIdx("CAT002");
-			asset2.setStaIdx("STA002");
-			asset2.setAssName("모니터 B");
-			asset2.setRegDate(today);
-			asset2.setRegIdx("888");
-			assetList.add(asset2);
-
-			acount = assetList.size();
-		}
-
-		int ecount = 0;
-		try {
-			List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeService.selectEmployeeList(egovItmanGroupVO);
-			ecount = employeeList.size();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-//		dummy employee
-		if (ecount == 0) {
-			List<EgovItmanEmployeeVO> employeeList = new ArrayList<>();
-
-			EgovItmanEmployeeVO emp1 = new EgovItmanEmployeeVO();
-			emp1.setGroIdx("1");
-			emp1.setEmpNum("EMP001");
-			emp1.setDivIdx("DIV001");
-			emp1.setPosIdx("POS001");
-			emp1.setEmpStIdx("ST001");
-			emp1.setEmpName("홍길동");
-			emp1.setEmpTel("010-1234-5678");
-			emp1.setRegDate(today);
-			emp1.setRegIdx("888");
-			emp1.setDelYn("N");
-			employeeList.add(emp1);
-
-			EgovItmanEmployeeVO emp2 = new EgovItmanEmployeeVO();
-			emp2.setGroIdx("2");
-			emp2.setEmpNum("EMP002");
-			emp2.setDivIdx("DIV002");
-			emp2.setPosIdx("POS002");
-			emp2.setEmpStIdx("ST002");
-			emp2.setEmpName("김철수");
-			emp2.setEmpTel("010-5678-1234");
-			emp2.setRegDate(today);
-			emp2.setRegIdx("888");
-			emp2.setDelYn("N");
-			employeeList.add(emp2);
-
-			ecount = employeeList.size();
-		}
+		List<EgovItmanGroupVO> resultList = egovItmanGroupService.selectGroupList(egovItmanMemberVo);
 		
 		model.addAttribute("resultList", resultList);
-		model.addAttribute("acount", acount);
-		model.addAttribute("ecount", ecount);
 		
 		return "itman/html/group";
 	}
@@ -193,8 +85,26 @@ public class EgovItmanGroupController {
 		} else if ("2".equals(id)) {
 			
 			return "redirect:/html/ingroup/emploList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+		} else if ("3".equals(id)) {
+			
+			return "redirect:/html/ingroup/departList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+		} else if ("4".equals(id)) {
+			
+			return "redirect:/html/ingroup/spotList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+		} else if ("5".equals(id)) {
+			
+			return "redirect:/html/ingroup/buyList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+		} else if ("6".equals(id)) {
+			
+			return "redirect:/html/ingroup/locList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
 		}
 		
 		return "";
+	}
+
+	@RequestMapping("html/popup/addGroup.do")
+	public String addGroup() {
+		
+		return "itman/html/popup/addGroup";
 	}
 }

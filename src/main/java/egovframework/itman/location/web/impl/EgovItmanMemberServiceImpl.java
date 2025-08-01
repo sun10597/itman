@@ -1,0 +1,21 @@
+package egovframework.itman.location.web.impl;
+
+import javax.annotation.Resource;
+
+import org.springframework.stereotype.Service;
+
+import egovframework.itman.member.service.EgovItmanMemberService;
+import egovframework.itman.member.service.EgovItmanMemberVO;
+
+@Service("egovItmanMemberService")
+public class EgovItmanMemberServiceImpl implements EgovItmanMemberService {
+
+	@Resource(name = "egovItmanMemberDAO")
+	EgovItmanMemberDAO egovItmanMemberDAO;
+	
+	@Override
+	public EgovItmanMemberVO selectMember(EgovItmanMemberVO egovItmanMemberVO) {
+		return egovItmanMemberDAO.selectMember(egovItmanMemberVO);
+	}
+
+}

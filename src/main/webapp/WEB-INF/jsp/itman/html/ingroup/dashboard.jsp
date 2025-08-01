@@ -40,10 +40,10 @@ function staToAssetCount($sta_idx){
 <!doctype html>
 <html lang="ko">
  <head>
- <%@ include file="../../_inc/title.jsp" %>
+ <%@ include file="../_inc/title.jsp" %>
  </head>
 <body>
-	<%@ include file="../../_inc/header.jsp" %>
+	<%@ include file="../_inc/header.jsp" %>
 
 	<div id="contents" class="dashboard">
 		<div class="overflow">
@@ -131,7 +131,7 @@ function staToAssetCount($sta_idx){
 		</div> -->
 	</div>
 
-	<%@ include file="../../_inc/footer.jsp" %>
+	<%@ include file="../_inc/footer.jsp" %>
 
 	<!-- 자산 상태표 차트 -->
 	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>

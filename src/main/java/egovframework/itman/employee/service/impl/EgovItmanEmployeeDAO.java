@@ -9,7 +9,7 @@ import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Repository("egovItmanEmployeeDAO")
-public class EgovItmanEmployeeDAO extends EgovAbstractMapper{
+public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
 
 	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
 		return selectList("egovItmanEmployeeDAO.selectEmployeeList", egovItmanGroupVO);

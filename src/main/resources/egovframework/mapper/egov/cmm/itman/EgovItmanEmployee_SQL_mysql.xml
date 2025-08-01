@@ -9,7 +9,7 @@
 			FROM 
 				ITM_EMPLOYE
 			WHERE
-				GRO_IDX = #{groOwnerIdx}
+				GRO_IDX = #{groIdx}
 			AND DEL_YN = 'N'
 				
 	</select>

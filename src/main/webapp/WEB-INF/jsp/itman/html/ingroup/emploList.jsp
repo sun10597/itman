@@ -122,10 +122,10 @@
 <!doctype html>
 <html lang="ko">
  <head>
- <%@ include file="../../_inc/title.jsp" %>
+ <%@ include file="../_inc/title.jsp" %>
  </head>
 <body>
-<%@ include file="../../_inc/header.jsp" %>
+<%@ include file="../_inc/header.jsp" %>
 
     
 	<div id="contents">
@@ -201,7 +201,7 @@
                 <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.$total_page ;?>" class="next end"><img src='../_img/last.png' alt='맨마지막'></a>
             </p>
 	</div>
-	<%@ include file="../../_inc/footer.jsp" %>
+	<%@ include file="../_inc/footer.jsp" %>
     
 </body>
 <script language="javascript">

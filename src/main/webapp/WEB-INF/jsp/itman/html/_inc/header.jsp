@@ -93,9 +93,9 @@
 		<a href="#" class="hr_btn"><span></span><span></span><span></span></a>
 		<p class="hr_box">
 			<span><?= $_SESSION['username']; ?>님</span>
-			<a href="/html/user/mypage.do" class="mypage">마이페이지</a>
-			<a href="/html/user/logout_proc.do" class="logout">로그아웃</a>
-			<a href="/html/group.do" class="group">전체그룹메인</a>
+			<a href="<c:url value='/html/user/mypage.do'/>" class="mypage">마이페이지</a>
+			<a href="<c:url value='/html/user/logout_proc.do'/>" class="logout">로그아웃</a>
+			<a href="<c:url value='/html/group.do'/>" class="group">전체그룹메인</a>
 		</p>
 	</div>
 </header>
@@ -104,29 +104,18 @@
 <div class="smn">
 	<ul class="smn_list">
 		<li>
-<!-- 			<?php -->
-<!-- 				while(($smn_row = mysqli_fetch_array($smn_result))) { -->
-<!-- 			?> -->
 			<c:forEach var="vo" items="${resultList }">
 				<li>
 					<p><a href="#">${vo.groName }</a></p>
 					<ul>
                         <!-- post로 group_proc에 값보내기 -->
-						<!-- <li><a href="javascript:movePage(<?= $smn_row['GRO_IDX']; ?>,0);">대시보드</a></li> -->
-                        <li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=0">대시보드</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=1">자산 관리</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=2">직원 관리</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=3">부서 관리</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=4">직위 관리</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=5">구매처 관리</a></li>
-						<li><a href="/html/group_proc.do?group=<?= $smn_row['GRO_IDX']; ?>&id=6">위치 관리</a></li>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=0">대시보드</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=1">자산 관리</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=2">직원 관리</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=3">부서 관리</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=4">직위 관리</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=5">구매처 관리</a></li> --%>
-<%-- 						<li><a href="/html/group_proc.do?group=${vo.groIdx }&id=6">위치 관리</a></li> --%>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=0'/>">대시보드</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=1'/>">자산 관리</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=2'/>">직원 관리</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=3'/>">부서 관리</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=4'/>">직위 관리</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=5'/>">구매처 관리</a></li>
+						<li><a href="<c:url value='/html/groupProc.do?groIdx=${vo.groIdx }&id=6'/>">위치 관리</a></li>
 					</ul>
 				</li>
 			</c:forEach>

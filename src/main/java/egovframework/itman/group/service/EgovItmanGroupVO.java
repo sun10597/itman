@@ -17,6 +17,9 @@ public class EgovItmanGroupVO {
 	private String delDate;
 	private String delIdx;
 	private String delIp;
+	
+	private int assetCount;
+	private int employeeCount;
 
 	public String getGroIdx() {
 		return groIdx;
@@ -136,6 +139,22 @@ public class EgovItmanGroupVO {
 
 	public void setDelIp(String delIp) {
 		this.delIp = delIp;
+	}
+	
+	public int getAssetCount() {
+		return assetCount;
+	}
+
+	public void setAssetCount(int assetCount) {
+		this.assetCount = assetCount;
+	}
+
+	public int getEmployeeCount() {
+		return employeeCount;
+	}
+
+	public void setEmployeeCount(int employeeCount) {
+		this.employeeCount = employeeCount;
 	}
 
 }

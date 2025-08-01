@@ -6,11 +6,12 @@ import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
 import egovframework.itman.group.service.EgovItmanGroupVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Repository("egovItmanGroupDAO")
 public class EgovItmanGroupDAO extends EgovAbstractMapper {
 
-	public List<EgovItmanGroupVO> selectGroupList(EgovItmanGroupVO egovItmanGroupVO) {
-		return selectList("egovItmanGroupDAO.selectGroupList", egovItmanGroupVO);
+	public List<EgovItmanGroupVO> selectGroupList(EgovItmanMemberVO egovItmanMemberVO) {
+		return selectList("egovItmanGroupDAO.selectGroupList", egovItmanMemberVO);
 	}
 }
