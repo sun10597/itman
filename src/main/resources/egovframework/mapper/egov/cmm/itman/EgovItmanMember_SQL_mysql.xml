@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovItmanMemberDAO">
+	<select id="selectMember" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.member.service.EgovItmanMemberVO">
+	
+			SELECT
+				* 
+			FROM 
+				ITM_MEMBER
+			WHERE
+				MEM_IDX = #{memIdx}
+			AND DEL_YN = 'N'
+				
+	</select>
+
+</mapper>

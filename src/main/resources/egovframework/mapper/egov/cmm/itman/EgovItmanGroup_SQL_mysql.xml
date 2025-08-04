@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovItmanGroupDAO">
+	<select id="selectGroupList" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
+	
+			SELECT
+				* 
+			FROM 
+				ITM_GROUP
+			WHERE
+				GRO_OWNER_IDX = #{memIdx}
+			AND DEL_YN = 'N'
+				
+	</select>
+	
+	<insert id="insertGroup" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">
+	
+			INSERT INTO
+				ITM_GROUP
+				(GRO_NAME, GRO_OWNER_IDX, GRO_NOTE, GRO_IMG, REG_DATE, REG_IDX, REG_IP)
+			VALUES
+				(#{groName}, #{groOwnerIdx}, #{groNote}, #{groImg}, now(), #{groOwnerIdx}, '111.111.111.1')
+				
+	</insert>
+
+</mapper>
