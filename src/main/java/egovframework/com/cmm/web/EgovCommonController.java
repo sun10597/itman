@@ -17,7 +17,7 @@ import egovframework.com.cmm.ComDefaultVO;
 @SessionAttributes(types = {ComDefaultVO.class})
 public class EgovCommonController {
 	
-  @RequestMapping(value = "/index.do")
+  @RequestMapping(value = "/index1.do")
   public String login(HttpServletRequest request, ModelMap model) throws Exception {
     System.err.println("herere index");
     return "/index";

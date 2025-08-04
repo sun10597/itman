@@ -9,7 +9,7 @@
 	<div id="contents">
 		<div class="user_box join">
 			<p class="tit">
-				<a href="${pageContext.request.contextPath}/itman/index.do">
+				<a href="${pageContext.request.contextPath}/index.do">
           			<img src="${pageContext.request.contextPath}/itman_static/_img/itman_logo.png" alt="아이티맨"/>
         		</a></p>
 			<p class="find_tit">

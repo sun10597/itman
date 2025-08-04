@@ -20,7 +20,7 @@ public class EgovItmanDashboardController {
 	@Resource(name = "egovItmanDashboardService")
 	EgovItmanDashboardService egovItmanDashboardService;
 	
-	@RequestMapping("html/ingroup/dashboard.do")
+	@RequestMapping("ingroup/dashboard.do")
 	public String dashboard(EgovItmanGroupVO egovItmanGroupVO, Model model) {
 		
 		if (egovItmanGroupVO == null) {
@@ -34,6 +34,6 @@ public class EgovItmanDashboardController {
 		model.addAttribute("egovItmanAssetLogList", egovItmanAssetLogList);
 		
 		
-		return "itman/html/ingroup/dashboard";
+		return "itman/ingroup/dashboard";
 	}
 }

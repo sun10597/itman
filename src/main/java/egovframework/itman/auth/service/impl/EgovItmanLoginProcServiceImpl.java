@@ -1,4 +1,4 @@
-package egovframework.itman.login.service.impl;
+package egovframework.itman.auth.service.impl;
 
 import java.io.UnsupportedEncodingException;
 import java.time.LocalDateTime;
@@ -14,9 +14,9 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import egovframework.itman.login.service.EgovItmanLoginProcService;
-import egovframework.itman.login.service.EgovItmanMemberVO;
-import egovframework.itman.login.service.EgovitmanEmailCodeVO;
+import egovframework.itman.auth.service.EgovItmanLoginProcService;
+import egovframework.itman.auth.service.EgovitmanEmailCodeVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
 
 
 @Service("egovItmanLoginProcService")

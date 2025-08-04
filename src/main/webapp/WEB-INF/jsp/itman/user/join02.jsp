@@ -11,7 +11,7 @@
     <div id="contents">
         <div class="user_box join">
             <p class="tit">
-               	<a href="${pageContext.request.contextPath}/itman/index.do">
+               	<a href="${pageContext.request.contextPath}/index.do">
           			<img src="${pageContext.request.contextPath}/itman_static/_img/itman_logo.png" alt="아이티맨"/>
         		</a>
             </p>
@@ -20,7 +20,7 @@
                 <li class="on"><span>2</span>가입 정보 입력 및 인증</li>
                 <li><span>3</span></li>
             </ul>
-            <form action="${pageContext.request.contextPath}/itman/user/sendEmailProc.do" name="frm" id="frm" method="post">
+            <form action="${pageContext.request.contextPath}/user/sendEmailProc.do" name="frm" id="frm" method="post">
                 <ul class="mem">
                     <li>
                         <p>사용자 이름</p>
@@ -68,7 +68,7 @@
         $(document).ready(function(){
         	$(".fadeInfirst").on("keyup", function(){
         	    var id = $(this).val();
-        	    $.post("${pageContext.request.contextPath}/itman/user/idCheck.do", { id: id }, function(data){
+        	    $.post("${pageContext.request.contextPath}/user/idCheck.do", { id: id }, function(data){
         	        if(data == "0"){
         	            $("#idcheck").html("<span class='true'>사용가능한 이메일입니다</span>");
         	        } else if(data == "1"){

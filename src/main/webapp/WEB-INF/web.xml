@@ -71,13 +71,13 @@
     <error-code>500</error-code>
     <location>/common/error.jsp</location>
   </error-page>
-  <servlet>
-    <servlet-name>Faces Servlet</servlet-name>
-    <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
-    <load-on-startup>1</load-on-startup>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>Faces Servlet</servlet-name>
-    <url-pattern>/faces/*</url-pattern>
-  </servlet-mapping>
+<!--   <servlet> -->
+<!--     <servlet-name>Faces Servlet</servlet-name> -->
+<!--     <servlet-class>javax.faces.webapp.FacesServlet</servlet-class> -->
+<!--     <load-on-startup>1</load-on-startup> -->
+<!--   </servlet> -->
+<!--   <servlet-mapping> -->
+<!--     <servlet-name>Faces Servlet</servlet-name> -->
+<!--     <url-pattern>/faces/*</url-pattern> -->
+<!--   </servlet-mapping> -->
 </web-app>
