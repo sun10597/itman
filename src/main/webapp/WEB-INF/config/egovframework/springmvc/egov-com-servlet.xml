@@ -32,6 +32,10 @@
             <bean class="egovframework.com.cmm.web.EgovBindingInitializer"/>
         </property>
     </bean>
+    
+    <!-- 비밀번호 암호화를 위한 PasswordEncoder Bean 등록 -->
+    <bean id="passwordEncoder" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+    
     <!-- 화면처리용 JSP 파일명의  prefix, suffix 처리에 대한 mvc 설정  -->
     <bean class="org.springframework.web.servlet.view.UrlBasedViewResolver" p:order="1"
 	    p:viewClass="org.springframework.web.servlet.view.JstlView"
