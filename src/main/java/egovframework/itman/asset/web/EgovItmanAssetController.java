@@ -18,13 +18,13 @@ public class EgovItmanAssetController {
 	@Resource(name = "egovItmanAssetService")
 	EgovItmanAssetService egovItmanAssetService;
 	
-	@RequestMapping("html/ingroup/assetsList.do")
+	@RequestMapping("ingroup/assetsList.do")
 	public String assetsList(EgovItmanGroupVO egovItmanGroupVO, Model model) {
 		
 		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
 		
 		model.addAttribute("assetList", assetList);
 		
-		return "itman/html/ingroup/assetsList";
+		return "itman/ingroup/assetsList";
 	}
 }

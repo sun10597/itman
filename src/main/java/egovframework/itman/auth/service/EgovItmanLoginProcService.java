@@ -1,4 +1,6 @@
-package egovframework.itman.login.service;
+package egovframework.itman.auth.service;
+
+import egovframework.itman.member.service.EgovItmanMemberVO;
 
 public interface EgovItmanLoginProcService {
 	

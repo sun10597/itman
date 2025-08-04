@@ -1,11 +1,10 @@
-package egovframework.itman.login.service.impl;
+package egovframework.itman.auth.service.impl;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
-
 import org.springframework.stereotype.Repository;
 
-import egovframework.itman.login.service.EgovItmanMemberVO;
-import egovframework.itman.login.service.EgovitmanEmailCodeVO;
+import egovframework.itman.auth.service.EgovitmanEmailCodeVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Repository("egovItmanLoginProcServiceDAO")
 public class EgovItmanLoginProcServiceDAO extends EgovAbstractMapper{

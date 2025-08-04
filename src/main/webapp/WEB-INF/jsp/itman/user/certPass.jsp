@@ -9,7 +9,7 @@
 	<div id="contents">
     <div class="user_box join">
         <p class="tit">
-            <a href="${pageContext.request.contextPath}/itman/index.do">
+            <a href="${pageContext.request.contextPath}/index.do">
           		<img src="${pageContext.request.contextPath}/itman_static/_img/itman_logo.png" alt="아이티맨"/>
         	</a>
         </p>
@@ -19,9 +19,9 @@
             입력해주세요.
         </p>
         
-        <c:set var="nextPage" value="${pageContext.request.contextPath}/itman/user/joinProc.do" />
+        <c:set var="nextPage" value="${pageContext.request.contextPath}/user/joinProc.do" />
     	<c:if test="${mode eq '비밀번호찾기'}">
-        	<c:set var="nextPage" value="${pageContext.request.contextPath}/itman/user/compPass.do" />
+        	<c:set var="nextPage" value="${pageContext.request.contextPath}/user/compPass.do" />
     	</c:if>
     
     

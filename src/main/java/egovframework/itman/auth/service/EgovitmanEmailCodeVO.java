@@ -1,4 +1,4 @@
-package egovframework.itman.login.service;
+package egovframework.itman.auth.service;
 
 public class EgovitmanEmailCodeVO {
 	private String exIdx;

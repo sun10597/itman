@@ -12,7 +12,7 @@
 <header>
     <div class="h_left">
         <p class="ham"><a href="#none"><span></span><span></span><span></span></a></p>
-        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/html/groupImage/${groupImage}" alt="그룹 로고" /></a></h1>
+        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/groupImage/${groupImage}" alt="그룹 로고" /></a></h1>
         <div class="tmn">
             <p class="m_tit"></p>
             <ul class="list">
@@ -34,9 +34,9 @@
         <a href="#" class="hr_btn"><span></span><span></span><span></span></a>
         <p class="hr_box">
             <span>${sessionScope.memName}님</span>
-            <a href="mypage.do" class="mypage">마이페이지</a>
+            <a href="${ctx}/user/mypage.do" class="mypage">마이페이지</a>
             <a href="logoutProc.do" class="logout">로그아웃</a>
-            <a href="${ctx}/group/main.do" class="group">전체그룹메인</a>
+            <a href="${ctx}/group.do" class="group">전체그룹메인</a>
         </p>
     </div>
 </header>

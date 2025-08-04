@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class EgovItmanSupplierController {
 
-	@RequestMapping("html/ingroup/buyList.do")
+	@RequestMapping("ingroup/buyList.do")
 	public String buyList(@RequestParam("groIdx") String groIdx, Model model) {
 		
 //		groIdx -> service -> model
-		return "itman/html/ingroup/buyList";
+		return "itman/ingroup/buyList";
 	}
 }
