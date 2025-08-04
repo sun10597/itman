@@ -38,7 +38,7 @@
                     <span><?php echo $_SESSION["username"]; ?>님</span>
                     <a href="./user/mypage.do" class="btn mypage">마이페이지</a>
                     <a href="./user/logout_proc.do" class="btn logout">로그아웃</a>
-                    <a href="group.do" class="btn group">전체그룹메인</a>
+                    <a href="./html/group.do" class="btn group">전체그룹메인</a>
                        
                 </p>
             </div>

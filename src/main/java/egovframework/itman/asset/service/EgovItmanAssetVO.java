@@ -20,7 +20,7 @@ public class EgovItmanAssetVO {
 	private String image;
 	private String delYn;
 	private String uuid;
-
+	
 	public String getAssIdx() {
 		return assIdx;
 	}

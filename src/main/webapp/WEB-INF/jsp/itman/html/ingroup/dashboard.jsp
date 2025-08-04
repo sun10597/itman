@@ -1,35 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
 <?php $page_num_depth_01 = 0; 
 
-include("../_inc/dbconn.php");
 
-/**  히스토리는 최신순 10개만 뜨게 설정해 놓았습니다. */
 
-/** group 불러오기 */
-session_start();
-$group = $_SESSION['group'];
-$state_count_sql = ""; 
-
-$asset_SQL = "SELECT *,(SELECT count(*) FROM ITM_ASSET WHERE GRO_IDX = '{$group}' AND STA_IDX = '{$sta_idx}') as cnt FROM ITM_ASS_LOG log 
-	LEFT JOIN ITM_ASSET asset ON log.ASS_IDX = asset.ASS_IDX
-	LEFT JOIN ITM_MEMBER member ON log.REG_IDX = member.MEM_IDX
-	WHERE asset.GRO_IDX = $group ORDER BY AL_IDX DESC
-	limit 0, 10 ";
-$asset_query = mysqli_query($dbconn, $asset_SQL);
-
-$sys_SQL = "SELECT * FROM ITM_SYS_LOG log
-	LEFT JOIN ITM_MEMBER member ON log.REG_IDX = member.MEM_IDX
-	WHERE log.REG_IDX = $group ORDER BY SL_IDX DESC
-	limit 0, 10";
-$sys_query = mysqli_query($dbconn, $sys_SQL);
-
-$state_SQL = "SELECT *,(SELECT COUNT(*) FROM ITM_ASSET WHERE GRO_IDX = $group and STA_IDX = ITS.STA_IDX and DEL_YN = 'N') as STA_CNT FROM ITM_STATE ITS WHERE GRO_IDX = $group AND DEL_YN = 'N'";
-$sta_query = mysqli_query($dbconn, $state_SQL);
-
-function staToAssetCount($sta_idx){
-	$state_count_sql = "SELECT count(*) FROM ITM_ASSET WHERE GRO_IDX = '{$group}' AND STA_IDX = '{$sta_idx}'";
-	$state_count_query = mysqli_query($dbconn, $state_count_sql);
 	$result = mysqli_fetch_array($state_count_query);
 	return $result[0];
 }
@@ -39,40 +15,42 @@ function staToAssetCount($sta_idx){
 
 <!doctype html>
 <html lang="ko">
- <head>
- <%@ include file="../_inc/title.jsp" %>
- </head>
+<head>
+<%@ include file="../_inc/title.jsp"%>
+</head>
 <body>
-	<%@ include file="../_inc/header.jsp" %>
+	<%@ include file="../_inc/header.jsp"%>
 
 	<div id="contents" class="dashboard">
 		<div class="overflow">
 			<div class="Basic f_r">
 				<div class="base_tit">
 					<p class="tit">자산 상태표</p>
-					<p class="more"><a href="aStatList.php"><img src="../_img/more.png" alt="더보기" /></a></p>
+					<p class="more">
+						<a href="aStatList.php"><img src="../_img/more.png" alt="더보기" /></a>
+					</p>
 				</div>
 				<ul class="adminList history">
 					<li class="tit">
 						<p class="admin">상태값</p>
 						<p class="date">수량</p>
 					</li>
-					
-					<?php 
-						while($row = (mysqli_fetch_array($sta_query))){
-					?>
-					<li>
-						<p class="admin"><?=$row['STA_NAME']?></p>
-						<p class="date"><?=$row['STA_CNT']?></p>
-					</li>
-				<?php }; ?>
+
+					<c:forEach var="assetState" items="${assetStateList }">
+						<li>
+							<p class="admin">${assetState.staName }</p>
+							<p class="date">${assetState.staCnt }</p>
+						</li>
+					</c:forEach>
 				</ul>
 			</div>
 
 			<div class="Basic f_l">
 				<div class="base_tit mt">
 					<p class="tit">자산 히스토리</p>
-					<p class="more"><a href="ahistory.php"><img src="../_img/more.png" alt="더보기" /></a></p>
+					<p class="more">
+						<a href="ahistory.php"><img src="../_img/more.png" alt="더보기" /></a>
+					</p>
 				</div>
 				<ul class="adminList history">
 					<li class="tit">
@@ -83,20 +61,22 @@ function staToAssetCount($sta_idx){
 						<p class="type">분류</p>
 						<p class="change">내용</p>
 					</li>
-					
+
 					<?php 
 						while($row = (mysqli_fetch_array($asset_query))){
 					?>
+					<c:forEach var="egovItmanAssetLog" items="${egovItmanAssetLogList }">
 					<li>
-						<p class="admin"><?=$row['MEM_NAME']?></p>
-						<p class="date"><?=$row['REG_DATE']?></p>
-						<p class="tit"><?=$row['ASS_NAME']?></p>
-						<p class="stat02"><?=$row['AL_TYPE']?></p>
+						<p class="admin">${egovItmanAssetLog.egovItmanMemberVO.memName}<?=$row['MEM_NAME']?></p>
+						<p class="date">${egovItmanAssetLog.regDate}<?=$row['REG_DATE']?></p>
+						<p class="tit">${egovItmanAssetLog.egovItmanAssetVO.assName}<?=$row['ASS_NAME']?></p>
+						<p class="stat02">${egovItmanAssetLog.alType}<?=$row['AL_TYPE']?></p>
 						<div class="typeChange">
-							<p class="type"><?=$row['AL_CAT']?></p>
-							<p class="change"><?=$row['AL_CONT']?></p>
+							<p class="type">${egovItmanAssetLog.alCat}<?=$row['AL_CAT']?></p>
+							<p class="change">${egovItmanAssetLog.alCont}<?=$row['AL_CONT']?></p>
 						</div>
 					</li>
+					</c:forEach>
 					<?php }; ?>
 				</ul>
 			</div>
@@ -131,13 +111,16 @@ function staToAssetCount($sta_idx){
 		</div> -->
 	</div>
 
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="../_inc/footer.jsp"%>
 
 	<!-- 자산 상태표 차트 -->
-	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    <script type="text/javascript">
-      google.charts.load('current', {'packages':['corechart']});
-      google.charts.setOnLoadCallback(drawChart);
-    </script>
+	<script type="text/javascript"
+		src="https://www.gstatic.com/charts/loader.js"></script>
+	<script type="text/javascript">
+		google.charts.load('current', {
+			'packages' : [ 'corechart' ]
+		});
+		google.charts.setOnLoadCallback(drawChart);
+	</script>
 </body>
 </html>
