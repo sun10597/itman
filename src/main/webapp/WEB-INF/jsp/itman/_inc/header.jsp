@@ -35,7 +35,7 @@
         <p class="hr_box">
             <span>${sessionScope.memName}님</span>
             <a href="${ctx}/user/mypage.do" class="mypage">마이페이지</a>
-            <a href="logoutProc.do" class="logout">로그아웃</a>
+            <a href="${ctx}/user/logoutProc.do" class="logout">로그아웃</a>
             <a href="${ctx}/group.do" class="group">전체그룹메인</a>
         </p>
     </div>

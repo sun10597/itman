@@ -33,7 +33,7 @@ public class EgovItmanLoginProcController {
 			@RequestParam(value="userphone1", required=false) String p1,
             @RequestParam(value="userphone2", required=false) String p2,
             @RequestParam(value="userphone3", required=false) String p3,
-            Model model, HttpSession hsession) {
+            Model model, HttpSession session) {
 		
 		// 번호 등록
 	    if (vo.getMemTel()==null || vo.getMemTel().isEmpty()) {
@@ -75,7 +75,7 @@ public class EgovItmanLoginProcController {
 	    return exists ? "1" : "0"; // 1=중복, 0=사용 가능
 	}
 
-	@RequestMapping("user/joinProc.do")
+	@RequestMapping("/user/joinProc.do")
 	public String joinProc(EgovItmanMemberVO vo, RedirectAttributes rdab,
 			  @RequestParam("verCode") String verCode,
               @RequestParam("ecNum") String ecNum,
@@ -120,14 +120,14 @@ public class EgovItmanLoginProcController {
 	public String loginProc(
 			@RequestParam String memMail,
 			@RequestParam String memPw,
-			HttpSession hSession,
+			HttpSession session,
 			RedirectAttributes rdab) {
 		EgovItmanMemberVO vo = egovItmanLoginProcService.loginProc(memMail, memPw);
 		if(vo != null) {
-			hSession.setAttribute("memMail", vo.getMemMail());
-			hSession.setAttribute("memPW", vo.getMemPw());
-			hSession.setAttribute("memIdx", vo.getMemIdx());
-			hSession.setAttribute("memName", vo.getMemName());
+			session.setAttribute("memMail", vo.getMemMail());
+			session.setAttribute("memPW", vo.getMemPw());
+			session.setAttribute("memIdx", vo.getMemIdx());
+			session.setAttribute("memName", vo.getMemName());
 			return "redirect:/index.do";
 		} else {
 			rdab.addFlashAttribute("error", "아이디 또는 패스워드가 일치하지 않습니다.");
@@ -139,8 +139,8 @@ public class EgovItmanLoginProcController {
 	
 	
 	@RequestMapping("/user/logoutProc.do")
-	public String logout(HttpSession hsession) {
-		hsession.invalidate();
+	public String logout(HttpSession session) {
+		session.invalidate();
 		return "redirect:/index.do";
 	}
 	
@@ -172,7 +172,7 @@ public class EgovItmanLoginProcController {
             @RequestParam(value="userphone2") String p2,
             @RequestParam(value="userphone3") String p3,
             RedirectAttributes rdab,
-            HttpSession hSession) {
+            HttpSession session) {
 		
 		String memTel = (p1 + p2 + p3);
 		EgovItmanMemberVO vo = egovItmanLoginProcService.findPass(memName, memMail, memTel);
@@ -182,7 +182,7 @@ public class EgovItmanLoginProcController {
 			rdab.addAttribute("memMail", memMail);
 			rdab.addAttribute("memTel", memTel);
 			rdab.addAttribute("mode", mode);
-			hSession.setAttribute("memIdx", vo.getMemIdx());
+			session.setAttribute("memIdx", vo.getMemIdx());
 			
 			return "redirect:/user/sendEmailProc.do";
 		} else {
@@ -195,7 +195,7 @@ public class EgovItmanLoginProcController {
 	    @RequestParam("memPw") String memPw,
 	    @RequestParam("memPwCh") String memPwCh,
 	    @RequestParam("memIdx") String memIdx,
-	    HttpSession hSession,
+	    HttpSession session,
 	    RedirectAttributes rdab) {
 
 		if(!memPw.equals(memPwCh)) {

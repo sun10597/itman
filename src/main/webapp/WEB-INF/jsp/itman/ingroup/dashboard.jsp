@@ -27,7 +27,7 @@
 				<div class="base_tit">
 					<p class="tit">자산 상태표</p>
 					<p class="more">
-						<a href="aStatList.php"><img src="../_img/more.png" alt="더보기" /></a>
+						<a href="aStatList.php"><img src="<c:url value='/itman_static/_img/more.png'/>" alt="더보기" /></a>
 					</p>
 				</div>
 				<ul class="adminList history">
@@ -49,7 +49,7 @@
 				<div class="base_tit mt">
 					<p class="tit">자산 히스토리</p>
 					<p class="more">
-						<a href="ahistory.php"><img src="../_img/more.png" alt="더보기" /></a>
+						<a href="ahistory.php"><img src="<c:url value='/itman_static/_img/more.png'/>" alt="더보기" /></a>
 					</p>
 				</div>
 				<ul class="adminList history">
