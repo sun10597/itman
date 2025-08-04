@@ -45,7 +45,7 @@
         $EMPLO = "SELECT * FROM ITM_EMPLOYE WHERE GRO_IDX={$row['GRO_IDX']} AND DEL_YN = 'N'";
     ?>
      --%>
-			<c:forEach var="vo" items="${resultList}">
+			<c:forEach var="vo" items="${groupList}">
 				<div class="groupItem">
 					<div class="Box c01">
 						<p class="name">

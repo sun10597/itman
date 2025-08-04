@@ -17,9 +17,9 @@ public class EgovItmanMemberController {
 	private EgovItmanLoginProcService egovItmanLoginProcService;
 	
 	@RequestMapping("/user/mypage.do")
- 	public String mypage(HttpSession hSession, Model model) {
+ 	public String mypage(HttpSession session, Model model) {
 	 
-     String memIdx = (String) hSession.getAttribute("memIdx");
+     String memIdx = (String) session.getAttribute("memIdx");
         if (memIdx != null) {
             EgovItmanMemberVO vo = egovItmanLoginProcService.mypageSelectUser(memIdx);
             model.addAttribute("memName", vo.getMemName());
