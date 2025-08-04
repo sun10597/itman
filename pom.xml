@@ -45,6 +45,27 @@
     </repositories>
 
 	<dependencies>
+		
+		<!-- 1) JavaMailSenderImpl을 제공하는 스프링 지원 라이브러리 -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context-support</artifactId>
+      <version>${spring.maven.artifact.version}</version>
+    </dependency>
+
+    <!-- 2) 실제 SMTP 통신을 처리하는 JavaMail 구현체 -->
+    <dependency>
+      <groupId>com.sun.mail</groupId>
+      <artifactId>javax.mail</artifactId>
+      <version>1.6.2</version>
+    </dependency>
+    
+    <dependency>
+ 		<groupId>org.springframework.security</groupId>
+		<artifactId>spring-security-core</artifactId>
+  		<version>5.8.5</version> <!-- 안정적인 최신 버전 중 하나 -->
+	</dependency>
+		
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
 			<artifactId>org.egovframe.rte.ptl.mvc</artifactId>
