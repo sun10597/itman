@@ -8,4 +8,6 @@ public interface EgovItmanStateService {
 
 	List<EgovItmanStateVO> selectStateList(EgovItmanGroupVO egovItmanGroupVO);
 
+	int insertState(EgovItmanStateVO egovItmanStateVO);
+
 }

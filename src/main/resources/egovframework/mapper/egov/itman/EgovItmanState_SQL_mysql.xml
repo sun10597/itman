@@ -13,5 +13,13 @@
 			AND DEL_YN = 'N'
 				
 	</select>
+	
+	<insert id="insertState" parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+		INSERT INTO
+			ITM_STATE
+			(GRO_IDX, STA_CODE, STA_NAME, STA_YN, STA_NOTE, REG_DATE, REG_IDX)
+        VALUES
+        	(#{groIdx}, #{staCode}, #{staName}, 'Y', #{staNote}, now(), #{regIdx})
+	</insert>
 
 </mapper>

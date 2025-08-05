@@ -21,7 +21,8 @@ public class EgovItmanAssetCategoryController {
 	@RequestMapping("/popup/contWriteAssetCategory.do")
 	public String contWriteAssetCategory(
 			@RequestParam("groIdx") String groIdx,
-			Model model) {
+			Model model
+			) {
 		
 		model.addAttribute("groIdx", groIdx);
 		
@@ -36,13 +37,6 @@ public class EgovItmanAssetCategoryController {
 			RedirectAttributes redirectAttribute) {
 		
 		String memIdx = (String) session.getAttribute("memIdx");
-		
-		System.err.println("memIdx: " + memIdx);
-		System.err.println("memIdx: " + memIdx);
-		System.err.println("memIdx: " + memIdx);
-		System.err.println("memIdx: " + memIdx);
-		System.err.println("memIdx: " + memIdx);
-		
 		egovItmanAssetCategoryVO.setRegIdx(memIdx);
 		egovItmanAssetCategoryVO.setGroIdx(groIdx);
 		int result = egovItmanAssetCategoryService.insertAssetCategory(egovItmanAssetCategoryVO);

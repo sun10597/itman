@@ -9,13 +9,13 @@ public class EgovItmanStateVO {
 	private String staYn;
 	private String staNote;
 	private String regDate;
-	private String reg_idx;
+	private String regIdx;
 	private String modDate;
 	private String modIdx;
 	private String delYn;
 	private String delIdx;
 	private String delDate;
-	
+
 	private String staCnt;
 
 	public String getStaCnt() {
@@ -82,12 +82,12 @@ public class EgovItmanStateVO {
 		this.regDate = regDate;
 	}
 
-	public String getReg_idx() {
-		return reg_idx;
+	public String getRegIdx() {
+		return regIdx;
 	}
 
-	public void setReg_idx(String reg_idx) {
-		this.reg_idx = reg_idx;
+	public void setRegIdx(String regIdx) {
+		this.regIdx = regIdx;
 	}
 
 	public String getModDate() {

@@ -21,5 +21,10 @@ public class EgovItmanStateServiceImpl implements EgovItmanStateService{
 		return egovItmanStateDAO.selectStateList(egovItmanGroupVO);
 	}
 
+	@Override
+	public int insertState(EgovItmanStateVO egovItmanStateVO) {
+		return egovItmanStateDAO.insertState(egovItmanStateVO);
+	}
+
 	
 }
