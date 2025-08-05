@@ -11,10 +11,10 @@
 		<div class="mypage_box">
 			<h2><a href="mypage.do">비밀번호 변경</a></h2>
 			<ul class="myinfo pass">
-			<form action="changePassProc.do" name="frm" id="frm" method="post">
+			<form action="mypage/changePassProc.do" name="frm" id="frm" method="post">
 				<li>
 					<p>현재 비밀번호</p>
-					<div><input id="beforepw" name="beforepw" type="password"/></div>
+					<div><input id="beforePw" name="beforePw" type="password"/></div>
 				</li>
 				<li>
 					<p>변경 비밀번호</p>
@@ -33,9 +33,9 @@
 </body>
 <script>
 	function form_submit(){
-			if($("#beforepw").val().trim() == ""){
+			if($("#beforePw").val().trim() == ""){
 			alert("현재 비밀번호를 입력해주세요.");
-			$("#beforepw").focus();
+			$("#beforePw").focus();
 			return false;
 			}
 		    // userpw_ch값이 비어있으면 실행.
@@ -69,5 +69,10 @@
 		
 	}
 	</script>
+	<c:if test="${!empty msg}">
+	<script>
+		alert("${msg}");
+	</script>
+	</c:if>
 </html>
 
