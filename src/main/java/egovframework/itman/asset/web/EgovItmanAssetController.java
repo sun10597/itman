@@ -16,9 +16,13 @@ import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
+import egovframework.itman.location.service.EgovItmanLocationService;
+import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
+import egovframework.itman.supplier.service.EgovItmanSupplierService;
+import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Controller
 public class EgovItmanAssetController {
@@ -34,6 +38,12 @@ public class EgovItmanAssetController {
 	
 	@Resource(name = "egovItmanStateService")
 	EgovItmanStateService egovItmanStateService;
+	
+	@Resource(name = "egovItmanLocationService")
+	EgovItmanLocationService egovItmanLocationService;
+	
+	@Resource(name = "egovItmanSupplierService")
+	EgovItmanSupplierService egovItmanSupplierService;
 	
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
@@ -60,7 +70,7 @@ public class EgovItmanAssetController {
 		return "itman/ingroup/assetList";
 	}
 	
-	@RequestMapping("ingroup/assetsWrite.do")
+	@RequestMapping("ingroup/assetWrite.do")
 	public String assetsWrite(Model model, @RequestParam("groIdx") String groIdx) {
 		
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
@@ -72,13 +82,17 @@ public class EgovItmanAssetController {
 		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
 		model.addAttribute("stateList", stateList);
 		
-		// 위치, 구매처도 해야함.
+		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanGroupVO);
+		model.addAttribute("locationList", locationList);
 		
-		return "itman/ingroup/assetsWrite";
+		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
+		model.addAttribute("supplierList", supplierList);
+		
+		return "itman/ingroup/assetWrite";
 	}
 	
-	@RequestMapping("ingroup/igProcess/assetsWriteProc.do")
-	public String assetsWriteProc(
+	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
+	public String assetWriteProc(
 			@RequestParam("file") MultipartFile file,
 			EgovItmanAssetVO egovItmanAssetVO
 			) {

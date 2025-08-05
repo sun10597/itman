@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="egovItmanStateDAO">
-	<select id="selectStateList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.state.service.EgovItmanStateVO">
+<mapper namespace="egovItmanAssetDAO">
+	<select id="selectAssetList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
 	
 			SELECT
 				* 

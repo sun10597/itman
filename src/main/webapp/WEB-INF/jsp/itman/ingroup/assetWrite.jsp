@@ -44,7 +44,7 @@
 		<div class="tit_search">
 			<h2>자산 관리</h2>
 		</div>
-		<form action="./igProcess/assetsWriteProc.do" method="post" id="frm" enctype="multipart/form-data">
+		<form action="./igProcess/assetWriteProc.do" method="post" id="frm" enctype="multipart/form-data">
 		<ul class="adminView Write">
 			<li>
 				<p class="tit">일련번호(ULID)</p>

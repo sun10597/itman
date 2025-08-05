@@ -7,7 +7,7 @@
 			SELECT
 				*
 			FROM
-				ITM_STATE
+				ITM_ASSET_CATEGORY
 			WHERE
 				GRO_IDX = ${groIdx}
 				
