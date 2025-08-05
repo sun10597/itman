@@ -37,9 +37,6 @@ public class EgovItmanGroupController {
 	@RequestMapping("/group.do")
 	public String group(Model model, HttpSession session) {
 
-		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-		String today = sdf.format(new Date());
-
 		String memIdx = (String) session.getAttribute("memIdx");
 		EgovItmanMemberVO egovItmanMemberVO = new EgovItmanMemberVO();
 		egovItmanMemberVO.setMemIdx(memIdx);

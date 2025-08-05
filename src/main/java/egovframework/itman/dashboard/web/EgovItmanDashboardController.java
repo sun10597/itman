@@ -27,13 +27,13 @@ public class EgovItmanDashboardController {
 	@RequestMapping("ingroup/dashboard.do")
 	public String dashboard(EgovItmanGroupVO egovItmanGroupVO, Model model, @RequestParam("groIdx") String groIdx) {
 		
-		egovItmanGroupVO.setGroOwnerIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		
 		List<EgovItmanStateVO> assetStateList = egovItmanDashboardService.selectAssetStateList(egovItmanGroupVO);
 		List<EgovItmanAssetLogVO> egovItmanAssetLogList = egovItmanDashboardService.selectAssetLogList(egovItmanGroupVO);
 		
+		egovItmanGroupVO.setGroOwnerIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
 		model.addAttribute("groupImage", groupImage);
+		
 		model.addAttribute("assetStateList", assetStateList);
 		model.addAttribute("egovItmanAssetLogList", egovItmanAssetLogList);
 		

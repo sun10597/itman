@@ -17,13 +17,13 @@
         <div class="tmn">
             <p class="m_tit"></p>
             <ul class="list">
-                <li class="dash"><a href="${ctx}/dashboard.do" class="${pageNumDepth01 == 0 ? 'on' : ''}">대시보드</a></li>
-                <li><a href="${ctx}/assetsList.do" class="${pageNumDepth01 == 1 ? 'on' : ''}">자산 관리<span>${assetCount}</span></a></li>
-                <li><a href="${ctx}/emploList.do" class="${pageNumDepth01 == 2 ? 'on' : ''}">직원 관리<span>${employeeCount}</span></a></li>
-                <li><a href="${ctx}/departList.do" class="${pageNumDepth01 == 3 ? 'on' : ''}">부서 관리<span>${divisionCount}</span></a></li>
-                <li><a href="${ctx}/spotList.do" class="${pageNumDepth01 == 4 ? 'on' : ''}">직위 관리<span>${positionCount}</span></a></li>
-                <li><a href="${ctx}/buyList.do" class="${pageNumDepth01 == 5 ? 'on' : ''}">구매처 관리<span>${supplierCount}</span></a></li>
-                <li><a href="${ctx}/locList.do" class="${pageNumDepth01 == 6 ? 'on' : ''}">위치 관리<span>${locationCount}</span></a></li>
+                <li class="dash"><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=0" class="${pageNumDepth01 == 0 ? 'on' : ''}">대시보드</a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=1" class="${pageNumDepth01 == 1 ? 'on' : ''}">자산 관리<span>${assetCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=2" class="${pageNumDepth01 == 2 ? 'on' : ''}">직원 관리<span>${employeeCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=3" class="${pageNumDepth01 == 3 ? 'on' : ''}">부서 관리<span>${divisionCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=4" class="${pageNumDepth01 == 4 ? 'on' : ''}">직위 관리<span>${positionCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=5" class="${pageNumDepth01 == 5 ? 'on' : ''}">구매처 관리<span>${supplierCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=6" class="${pageNumDepth01 == 6 ? 'on' : ''}">위치 관리<span>${locationCount}</span></a></li>
                 <li><a href="${ctx}/assetCategory.do" class="${pageNumDepth01 == 11 ? 'on' : ''}">자산 분류 관리<span>${assetCategoryCount}</span></a></li>
                 <li><a href="${ctx}/aStatList.do" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 상태 관리<span>${stateCount}</span></a></li>
                 <li><a href="${ctx}/eStatList.do" class="${pageNumDepth01 == 8 ? 'on' : ''}">직원 상태 관리<span>${empStateCount}</span></a></li>
