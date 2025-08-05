@@ -7,6 +7,7 @@ import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
+import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 
@@ -17,8 +18,13 @@ public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategory
 	EgovItmanAssetCategoryDAO egovItmanAssetCategoryDAO;
 
 	@Override
-	public List<EgovItmanAssetVO> selectAssetCategoryList(EgovItmanGroupVO egovItmanGroupVO) {
+	public List<EgovItmanAssetCategoryVO> selectAssetCategoryList(EgovItmanGroupVO egovItmanGroupVO) {
 		return egovItmanAssetCategoryDAO.selectAssetCategoryList(egovItmanGroupVO);
+	}
+
+	@Override
+	public int insertAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
+		return egovItmanAssetCategoryDAO.insertAssetCategory(egovItmanAssetCategoryVO);
 	}
 	
 	

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="egovItmanAssetCategoryDAO">
-	<select id="selectAssetCategoryList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
+	<select id="selectAssetCategoryList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO">
 
 			SELECT
 				*
@@ -12,5 +12,15 @@
 				GRO_IDX = ${groIdx}
 				
 	</select>
+	
+	<insert id="insertAssetCategory" parameterType="egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO">
+		
+		INSERT INTO
+			ITM_ASSET_CATEGORY
+			(GRO_IDX, ASS_CAT_CODE, ASS_CAT_NAME, REG_DATE, REG_IDX, SL_NOTE)
+		VALUES
+			(#{groIdx}, #{assCatCode}, #{assCatName}, now(), #{regIdx}, #{slNote})
+		
+	</insert>
 
 </mapper>

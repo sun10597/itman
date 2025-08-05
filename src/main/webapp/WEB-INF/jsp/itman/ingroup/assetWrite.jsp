@@ -68,12 +68,12 @@
 				<p class="cont">
 					<select id="assCat" name = "assCatIdx">
 						<option value="">분류선택</option>
-                        <?php while($cate_row = (mysqli_fetch_array($ITM_ASSET_CATEGORY_result))) { ?>
-						    <option name="<?=$cate_row['ASS_CAT_CODE']?>" value="<?=$cate_row['ASS_CAT_IDX']?>"><?= $cate_row['ASS_CAT_NAME']; ?></option>
-                        <?php }; ?>
+                        <c:forEach var="vo" items="${assetCategoryList }">
+                        	<option name="${vo.assCatCode }" value="${vo.assCatIdx }">${vo.assCatName }</option>
+                        </c:forEach>
 					</select>
 				</p>
-				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do?groIdx=${groIdx}', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">상태 <span>*</span></p>

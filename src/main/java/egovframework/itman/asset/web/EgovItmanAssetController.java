@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
+import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
@@ -75,8 +76,9 @@ public class EgovItmanAssetController {
 		
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
 		egovItmanGroupVO.setGroIdx(groIdx);
+		model.addAttribute("groIdx", groIdx);
 		
-		List<EgovItmanAssetVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
+		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
 		model.addAttribute("assetCategoryList", assetCategoryList);
 		
 		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
