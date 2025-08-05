@@ -63,4 +63,10 @@ public class EgovItmanAuthController {
 		
 		return "itman/user/compPass";
 	}
+	
+	@RequestMapping("/user/changePass.do")
+	public String changePass() {
+		
+		return "itman/user/changePass";
+	}
 }

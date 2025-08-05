@@ -220,5 +220,32 @@ public class EgovItmanAuthProcController {
 			return "redirect:/user/compPass.do";
 		}
 	}
+	
+	@RequestMapping("/user/mypage/changePassProc.do")
+	public String changePassProc(
+			@RequestParam("beforePw") String beforePw,
+			@RequestParam("memPw") String memPw,
+			HttpSession session,
+			RedirectAttributes rdab
+			) {
+		
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		String MemPwInDB = vo.getMemPw();
+		if(pEncoder.matches(beforePw, MemPwInDB)) {
+				
+			String hash = pEncoder.encode(memPw);
+			int result = egovItmanLoginProcService.updateUserPw(memIdx, hash);
+			
+			if(result > 0) {
+				rdab.addFlashAttribute("msg", "비밀번호 변경이 완료되었습니다.");
+			}
+			return "redirect:/user/login.do";
+			
+		} else {
+			rdab.addFlashAttribute("msg", "현재 비밀번호가 맞지 않습니다.");
+			return "redirect:/user/changePass.do";
+		}
+	}
 	 
 }
