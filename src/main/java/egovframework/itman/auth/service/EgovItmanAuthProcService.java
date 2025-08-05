@@ -2,7 +2,7 @@ package egovframework.itman.auth.service;
 
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
-public interface EgovItmanLoginProcService {
+public interface EgovItmanAuthProcService {
 	
 	boolean isEmailExists(String memMail);
 	

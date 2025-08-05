@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Controller
-public class EgovItmanLoginController {
+public class EgovItmanAuthController {
 
     @RequestMapping("/user/login.do")
 	public String userLogin() {

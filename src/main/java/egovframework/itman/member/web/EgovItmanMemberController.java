@@ -7,14 +7,14 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import egovframework.itman.auth.service.EgovItmanLoginProcService;
+import egovframework.itman.auth.service.EgovItmanAuthProcService;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Controller
 public class EgovItmanMemberController {
 
 	@Autowired
-	private EgovItmanLoginProcService egovItmanLoginProcService;
+	private EgovItmanAuthProcService egovItmanLoginProcService;
 	
 	@RequestMapping("/user/mypage.do")
  	public String mypage(HttpSession session, Model model) {

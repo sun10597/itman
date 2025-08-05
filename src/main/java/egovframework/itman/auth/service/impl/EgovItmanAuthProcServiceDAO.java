@@ -7,7 +7,7 @@ import egovframework.itman.auth.service.EgovitmanEmailCodeVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Repository("egovItmanLoginProcServiceDAO")
-public class EgovItmanLoginProcServiceDAO extends EgovAbstractMapper{
+public class EgovItmanAuthProcServiceDAO extends EgovAbstractMapper{
 
 	public int isEmailExists(String memMail) {
 		return selectOne("isEmailExists", memMail);

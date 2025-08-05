@@ -14,15 +14,15 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import egovframework.itman.auth.service.EgovItmanLoginProcService;
+import egovframework.itman.auth.service.EgovItmanAuthProcService;
 import egovframework.itman.auth.service.EgovitmanEmailCodeVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
 
 @Service("egovItmanLoginProcService")
-public class EgovItmanLoginProcServiceImpl implements EgovItmanLoginProcService{
+public class EgovItmanAuthProcServiceImpl implements EgovItmanAuthProcService{
 	@Autowired
-    private EgovItmanLoginProcServiceDAO egovItmanLoginProcServiceDAO;
+    private EgovItmanAuthProcServiceDAO egovItmanLoginProcServiceDAO;
 	
 	@Autowired
 	private JavaMailSender mailSender;

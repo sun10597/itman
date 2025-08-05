@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import egovframework.itman.auth.service.EgovItmanLoginProcService;
+import egovframework.itman.auth.service.EgovItmanAuthProcService;
 import egovframework.itman.auth.service.EgovitmanEmailCodeVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Controller
-public class EgovItmanLoginProcController {
+public class EgovItmanAuthProcController {
 	
 	@Autowired
-	private EgovItmanLoginProcService egovItmanLoginProcService;
+	private EgovItmanAuthProcService egovItmanLoginProcService;
 	
 	@Autowired
 	private PasswordEncoder pEncoder;
@@ -220,7 +220,5 @@ public class EgovItmanLoginProcController {
 			return "redirect:/user/compPass.do";
 		}
 	}
-
-	
 	 
 }
