@@ -2,6 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="egovItmanGroupDAO">
+
 	<select id="selectGroupList" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
 	
 			SELECT
@@ -24,4 +25,16 @@
 				
 	</insert>
 
+	<select id="selectGroupImage" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="String">
+	
+			SELECT
+				GRO_IMG 
+			FROM 
+				ITM_GROUP
+			WHERE
+				GRO_IDX = #{groIdx}
+			AND DEL_YN = 'N'
+				
+	</select>
+	
 </mapper>

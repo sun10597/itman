@@ -46,4 +46,11 @@ public class EgovItmanGroupServiceImpl implements EgovItmanGroupService{
 		
 		return egovItmanGroupDAO.insertGroup(egovItmanGroupVO);
 	}
+
+	@Override
+	public String selectGroupImage(EgovItmanGroupVO egovItmanGroupVO) {
+		return egovItmanGroupDAO.selectGroupImage(egovItmanGroupVO);
+	}
+	
+	
 }
