@@ -28,8 +28,8 @@
 				<li>
 					<p class="tit">그룹 이미지</p>
 					<div class="cont filebox">
-					  <label for="ex_filename">파일찾기</label> 
-					  <input type="text" id="exFilename" name="groImg" class="upload-hidden">
+					  <label for="uploadFile">파일찾기</label> 
+					  <input type="file" id="uploadFile" name=uploadFile class="upload-hidden">
 					  <input class="upload-name" value="파일선택" disabled="disabled">
 					</div>
 				</li>

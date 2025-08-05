@@ -12,7 +12,7 @@
 <header>
     <div class="h_left">
         <p class="ham"><a href="#none"><span></span><span></span><span></span></a></p>
-        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/groupImage/${groupImage}" alt="그룹 로고" /></a></h1>
+        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/itman_static/_img/groupImage/${groupImage}" alt="그룹 로고" /></a></h1>
         <div class="tmn">
             <p class="m_tit"></p>
             <ul class="list">
