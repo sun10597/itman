@@ -1,0 +1,19 @@
+package egovframework.itman.asset.category.service.impl;
+
+import java.util.List;
+
+import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
+import org.springframework.stereotype.Repository;
+
+import egovframework.itman.asset.service.EgovItmanAssetVO;
+import egovframework.itman.group.service.EgovItmanGroupVO;
+
+@Repository("egovItmanAssetCategoryDAO")
+public class EgovItmanAssetCategoryDAO extends EgovAbstractMapper{
+
+	public List<EgovItmanAssetVO> selectAssetCategoryList(EgovItmanGroupVO egovItmanGroupVO) {
+		return selectList("egovItmanAssetCategoryDAO.selectAssetCategoryList", egovItmanGroupVO);
+	}
+
+	
+}

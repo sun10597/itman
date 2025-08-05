@@ -56,7 +56,7 @@ public class EgovItmanGroupController {
 			return "redirect:/ingroup/dashboard.do?groIdx=" + egovItmanGroupVO.getGroIdx();
 		} else if ("1".equals(id)) {
 
-			return "redirect:/ingroup/assetsList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/assetList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
 		} else if ("2".equals(id)) {
 
 			return "redirect:/ingroup/emploList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
@@ -92,7 +92,6 @@ public class EgovItmanGroupController {
             HttpServletRequest request) throws Exception{
 
 		if (!file.isEmpty()) {
-			
 			// 이미지 업로드 경로: C:\eGovFrameDev-4.3.1-64bit\workspace-egov\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\DRINK\upload\group
 	        String uploadPath = request.getServletContext().getRealPath("/upload/group");
 	        File uploadDir = new File(uploadPath);

@@ -79,7 +79,7 @@
 	<div id="contents">
 		<div class="tit_search">
 			<h2>자산 관리</h2>
-			<form id="frmSubmit" method="get" action="assetsList.do" >
+			<form id="frmSubmit" method="get" action="assetList.do" >
 				<p class="list_search">
 					<select name="rangeOption">
 						<option value="all" <? if($_GET['rangeOption'] == 'all'){ ?> selected <? } ?>>전체</option>
@@ -108,7 +108,7 @@
 		</form>
 		
 		<!-- 글쓰기 버튼-->
-		<p class="addContent"><a href="assetsWrite..do"><span></span><span></span><span></span></a></p>
+		<p class="addContent"><a href="assetsWrite.do?groIdx=${groIdx }"><span></span><span></span><span></span></a></p>
 
 		<div class="Basic">
 			<!-- 검색결과가 없을때
@@ -139,8 +139,8 @@
                     while($row = (mysqli_fetch_array($query))) {
                 ?>
                 <c:forEach var="vo" items="${assetList }">
-					<li onclick="location.href='assetsView..do?ASS_IDX=<?= $row['ASS_IDX']; ?>'">
-					<li onclick="location.href='assetsView..do?ASS_IDX=${vo.assIdx}'">
+					<li onclick="location.href='assetsView.do?ASS_IDX=<?= $row['ASS_IDX']; ?>'">
+					<li onclick="location.href='assetsView.do?ASS_IDX=${vo.assIdx}'">
 						<p class="num"><?=($count - ($page - 1) * $page_per_result - $row_index)?></p>
 						<p class="img"><span><img src="../upload/assetImg/<?= $row['IMAGE']?>" onerror = "this.src='../_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
 						<p class="num"><?= $row['ASS_ULID']; ?></p>
