@@ -4,9 +4,13 @@
 <html lang="ko">
 <head>
     <%@ include file="../_inc/title.jsp" %>
+    <c:if test="${not empty msg}">
+  		<script>
+   			alert('${msg}');
+  		</script>
+	</c:if>
 </head>
 <body id="mypage">
-<%@ include file="../_inc/header.jsp" %>
 <%
     String tel = (String) request.getAttribute("memTel");
     String memTel = "";
@@ -23,8 +27,9 @@
     }
     request.setAttribute("memTel", memTel);
 %>
+<input type="hidden" name="memIdx" value="${sessionScope.memIdx}">
 
-	<input type="hidden" name="memIdx" value="${sessionScope.memIdx}">
+<%@ include file="../_inc/header.jsp" %>
     <div id="contents">
         <div class="mypage_box">
             <h2>마이페이지</h2>
@@ -40,7 +45,7 @@
                 <li>
                     <p>휴대폰 번호</p>
                     <div>${memTel} 
-                        <a onclick="window.open('../popup/phoneEdit.jsp', '수정팝업', 'width=500, height=335')" href="#none">수정</a>
+                        <a onclick="window.open('../popup/phoneEdit.do', '수정팝업', 'width=500, height=335')" href="#none">수정</a>
                     </div>
                 </li>
                 <li>
