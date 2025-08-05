@@ -45,17 +45,17 @@
 <!-- 사이드메뉴 -->
 <div class="smn">
     <ul class="smn_list">
-        <c:forEach var="g" items="${groupList}">
+        <c:forEach var="vo" items="${groupList}">
             <li>
-                <p><a href="#">${g.groName}</a></p>
+                <p><a href="#">${vo.groName}</a></p>
                 <ul>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=0">대시보드</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=1">자산 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=2">직원 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=3">부서 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=4">직위 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=5">구매처 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?group=${g.groIdx}&id=6">위치 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=0">대시보드</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=1">자산 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=2">직원 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=3">부서 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=4">직위 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=5">구매처 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=6">위치 관리</a></li>
                 </ul>
             </li>
         </c:forEach>

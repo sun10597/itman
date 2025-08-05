@@ -3,14 +3,9 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
 <?php $page_num_depth_01 = 0; 
-
-
-
 	$result = mysqli_fetch_array($state_count_query);
 	return $result[0];
 }
-
-
 ?>
 
 <!doctype html>
