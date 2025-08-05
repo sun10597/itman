@@ -47,11 +47,12 @@
     function fn_submit() {
       document.getElementById('frm').submit();
     }
-    
-    <c:if test="${not empty error}">
-    alert("${error}");
-    </c:if>
-  </script>
+</script>
+ <c:if test="${not empty msg}">
+  	<script>
+   		alert('${msg}');
+  	</script>
+</c:if>
 
 </body>
 </html>

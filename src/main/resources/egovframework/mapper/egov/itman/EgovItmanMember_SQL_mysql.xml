@@ -12,6 +12,23 @@
 				MEM_IDX = #{memIdx}
 			AND DEL_YN = 'N'
 				
-	</select>
 
+	</select>
+	<select id="selectPhoneNumber" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.member.service.EgovItmanMemberVO">
+			SELECT
+				MEM_TEL 
+			FROM 
+				ITM_MEMBER
+			WHERE
+				MEM_IDX = #{memIdx}
+			AND DEL_YN = 'N'
+	</select>
+	<update id="updateMemTel" parameterType="egovframework.itman.member.service.EgovItmanMemberVO">
+		UPDATE 
+			ITM_MEMBER
+    	SET 
+    		MEM_TEL = #{memTel}
+    	WHERE 
+    		MEM_IDX = #{memIdx}
+	</update>
 </mapper>

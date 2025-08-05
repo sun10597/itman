@@ -18,4 +18,14 @@ public class EgovItmanMemberServiceImpl implements EgovItmanMemberService {
 		return egovItmanMemberDAO.selectMember(egovItmanMemberVO);
 	}
 
+	@Override
+	public EgovItmanMemberVO selectPhoneEdit(String memIdx) {
+		return egovItmanMemberDAO.selectPhoneNumber(memIdx);
+	}
+
+	@Override
+	public void updateMember(EgovItmanMemberVO memberVO) {
+		egovItmanMemberDAO.updateMemTel(memberVO);
+	}
+
 }

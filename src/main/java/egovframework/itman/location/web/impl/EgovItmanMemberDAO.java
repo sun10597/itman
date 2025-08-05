@@ -11,4 +11,12 @@ public class EgovItmanMemberDAO extends EgovAbstractMapper {
 	public EgovItmanMemberVO selectMember(EgovItmanMemberVO egovItmanMemberVO) {
 		return selectOne("egovItmanMemberDAO.selectMember", egovItmanMemberVO);
 	}
+
+	public EgovItmanMemberVO selectPhoneNumber(String memIdx) {
+		return selectOne("selectPhoneNumber", memIdx);
+	}
+
+	public void updateMemTel(EgovItmanMemberVO memberVO) {
+		update("updateMemTel", memberVO);
+	}
 }
