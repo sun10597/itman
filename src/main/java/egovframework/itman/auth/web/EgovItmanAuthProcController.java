@@ -130,7 +130,7 @@ public class EgovItmanAuthProcController {
 			session.setAttribute("memName", vo.getMemName());
 			return "redirect:/index.do";
 		} else {
-			rdab.addFlashAttribute("error", "아이디 또는 패스워드가 일치하지 않습니다.");
+			rdab.addFlashAttribute("msg", "아이디 또는 패스워드가 일치하지 않습니다.");
 			return "redirect:/user/login.do";
 		}
 		
