@@ -1,0 +1,84 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<!-- 컨텍스트 경로 설정 -->
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<!-- 그룹 이미지가 없을 경우 기본 이미지로 설정 -->
+<c:if test="${empty groupImage}">
+    <c:set var="groupImage" value="no_img.png" />
+</c:if>
+
+<header>
+    <div class="h_left">
+        <p class="ham"><a href="#none"><span></span><span></span><span></span></a></p>
+<%--         <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/itman_static/_img/groupImage/${groupImage}" alt="그룹 로고" /></a></h1> --%>
+        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/upload/group/${groupImage}" alt="그룹 로고" /></a></h1>
+        <div class="tmn">
+            <p class="m_tit"></p>
+            <ul class="list">
+                <li class="dash"><a href="${ctx}/dashboard.do" class="${pageNumDepth01 == 0 ? 'on' : ''}">대시보드</a></li>
+                <li><a href="${ctx}/assetsList.do" class="${pageNumDepth01 == 1 ? 'on' : ''}">자산 관리<span>${assetCount}</span></a></li>
+                <li><a href="${ctx}/emploList.do" class="${pageNumDepth01 == 2 ? 'on' : ''}">직원 관리<span>${employeeCount}</span></a></li>
+                <li><a href="${ctx}/departList.do" class="${pageNumDepth01 == 3 ? 'on' : ''}">부서 관리<span>${divisionCount}</span></a></li>
+                <li><a href="${ctx}/spotList.do" class="${pageNumDepth01 == 4 ? 'on' : ''}">직위 관리<span>${positionCount}</span></a></li>
+                <li><a href="${ctx}/buyList.do" class="${pageNumDepth01 == 5 ? 'on' : ''}">구매처 관리<span>${supplierCount}</span></a></li>
+                <li><a href="${ctx}/locList.do" class="${pageNumDepth01 == 6 ? 'on' : ''}">위치 관리<span>${locationCount}</span></a></li>
+                <li><a href="${ctx}/assetCategory.do" class="${pageNumDepth01 == 11 ? 'on' : ''}">자산 분류 관리<span>${assetCategoryCount}</span></a></li>
+                <li><a href="${ctx}/aStatList.do" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 상태 관리<span>${stateCount}</span></a></li>
+                <li><a href="${ctx}/eStatList.do" class="${pageNumDepth01 == 8 ? 'on' : ''}">직원 상태 관리<span>${empStateCount}</span></a></li>
+                <li><a href="${ctx}/ahistory.do" class="${pageNumDepth01 == 9 ? 'on' : ''}">자산 히스토리</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="h_right">
+        <a href="#" class="hr_btn"><span></span><span></span><span></span></a>
+        <p class="hr_box">
+            <span>${sessionScope.memName}님</span>
+            <a href="${ctx}/user/mypage.do" class="mypage">마이페이지</a>
+            <a href="${ctx}/user/logoutProc.do" class="logout">로그아웃</a>
+            <a href="${ctx}/group.do" class="group">전체그룹메인</a>
+        </p>
+    </div>
+</header>
+
+<!-- 사이드메뉴 -->
+<div class="smn">
+    <ul class="smn_list">
+        <c:forEach var="vo" items="${groupList}">
+            <li>
+                <p><a href="#">${vo.groName}</a></p>
+                <ul>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=0">대시보드</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=1">자산 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=2">직원 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=3">부서 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=4">직위 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=5">구매처 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=6">위치 관리</a></li>
+                </ul>
+            </li>
+        </c:forEach>
+    </ul>
+    <p class="go_itman"><a href="${ctx}/index.do"><span><img src="${ctx}/itman_static/_img/_favicon/apple-icon-180x180.png" alt="아이티맨 메인 아이콘" /></span>아이티맨 메인으로가기</a></p>
+</div>
+
+<script>
+    function movePage(groupIDX, pageIDX) {
+        location.href='${ctx}/groupProc.do?group=' + groupIDX + '&id=' + pageIDX;
+    }
+</script>
+
+<!-- 비고팝업 -->
+<div class="more_layer">
+    <div class="bg"></div>
+    <div class="pop-layer">
+        <div class="pop_tit">
+            <p class="title">비고</p>
+            <p class="close"><a class="cbtn" href="#none"><img src="${ctx}/itman_static/_img/close.png" alt="닫기" /></a></p>
+        </div>
+        <div class="pop_cont">
+        </div>
+    </div>
+</div>
+<!-- 비고팝업 끝 -->

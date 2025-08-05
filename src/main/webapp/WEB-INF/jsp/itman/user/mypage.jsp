@@ -50,15 +50,15 @@
                 </li>
                 <li>
                     <p>비밀번호</p>
-                    <div class="full"><a href="changePass.jsp">변경</a></div>
+                    <div class="full"><a href="changePass.do">변경</a></div>
                 </li>
             </ul>
 
             <h3>계정관리</h3>
             <ul class="boxlist">
-                <li><a href="myGroup.jsp">그룹관리</a></li>
-                <li><a href="privacy.jsp">서비스 이용약관</a></li>
-                <li><a href="accDel.jsp">계정탈퇴</a></li>
+                <li><a href="myGroup.do">그룹관리</a></li>
+                <li><a href="privacy.do">서비스 이용약관</a></li>
+                <li><a href="accDel.do">계정탈퇴</a></li>
             </ul>
         </div>
     </div>
