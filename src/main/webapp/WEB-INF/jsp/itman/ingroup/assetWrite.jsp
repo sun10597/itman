@@ -68,24 +68,27 @@
 				<p class="cont">
 					<select id="assCat" name = "assCatIdx">
 						<option value="">분류선택</option>
-                        <c:forEach var="vo" items="${assetCategoryList }">
-                        	<option name="${vo.assCatCode }" value="${vo.assCatIdx }">${vo.assCatName }</option>
+                        <c:forEach var="assetCategoryVO" items="${assetCategoryList }">
+                        	<option name="${assetCategoryVO.assCatCode }" value="${assetCategoryVO.assCatIdx }">${assetCategoryVO.assCatName }</option>
                         </c:forEach>
 					</select>
 				</p>
 				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do?groIdx=${groIdx}', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
 			</li>
 			<li>
-				<p class="tit">상태 <span>*</span></p>
+				<p class="tit">상태<span>*</span></p>
 				<p class="cont">
 					<select id="staIdx" name="staIdx">
 						<?php 
 							while($row = (mysqli_fetch_array($STATE_RESULT))) { ?>
 								<option value="<?= $row['STA_IDX']; ?>"><?= $row['STA_NAME']; ?></option>
 						<?php } ?>
+						<c:forEach var="stateListVO" items="${stateList }">
+                        	<option value="${stateListVO.staIdx }">${stateListVO.staName }</option>
+                        </c:forEach>
 					</select>
 				</p>
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmState.do', '자산상태등록팝업', 'width=500, height=335')" href="#none">상태 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmState.do?groIdx=${groIdx}', '자산상태등록팝업', 'width=500, height=335')" href="#none">상태 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">위치 <span>*</span></p>
