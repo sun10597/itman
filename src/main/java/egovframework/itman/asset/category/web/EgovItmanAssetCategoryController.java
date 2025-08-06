@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
@@ -33,8 +32,9 @@ public class EgovItmanAssetCategoryController {
 	public String writeAssetCategoryProc(
 			@RequestParam("groIdx") String groIdx,
 			EgovItmanAssetCategoryVO egovItmanAssetCategoryVO,
-			HttpSession session,
-			RedirectAttributes redirectAttribute) {
+			Model model,
+			HttpSession session
+			) {
 		
 		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanAssetCategoryVO.setRegIdx(memIdx);
@@ -42,11 +42,11 @@ public class EgovItmanAssetCategoryController {
 		int result = egovItmanAssetCategoryService.insertAssetCategory(egovItmanAssetCategoryVO);
 		
 		if (result == 1) {
-			redirectAttribute.addFlashAttribute("msg", "추가되었습니다.");
+			model.addAttribute("msg", "추가되었습니다.");
 		} else if (result == 0){
-			redirectAttribute.addFlashAttribute("msg", "취소되었습니다.");
+			model.addAttribute("msg", "취소되었습니다.");
 		}
 		
-		return "itman/common/close";
+		return "itman/common/msgAlertReload";
 	}
 }
