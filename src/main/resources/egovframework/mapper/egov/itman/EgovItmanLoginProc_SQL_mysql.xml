@@ -49,9 +49,13 @@
           AND DEL_YN = 'N'
     </select>
     <update id="updateUserPw" parameterType="egovframework.itman.member.service.EgovItmanMemberVO">
-        UPDATE ITM_MEMBER
-        SET MEM_PW = #{memPw}
-        WHERE MEM_IDX = #{memIdx}
+        UPDATE 
+        	ITM_MEMBER
+        SET 
+        	MEM_PW = #{memPw},
+        	MOD_DATE = now()
+        WHERE 
+        	MEM_IDX = #{memIdx}
     </update>
     <select id="mypageSelectUser" parameterType="string" resultType="egovframework.itman.member.service.EgovItmanMemberVO">
         SELECT MEM_IDX AS memIdx,

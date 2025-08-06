@@ -5,6 +5,7 @@ import java.util.List;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,6 +31,9 @@ public class EgovItmanMemberController {
 	
 	@Autowired
 	private EgovItmanMemberService egovItmanMemberService;
+	
+	@Autowired
+	private PasswordEncoder pEncoder;
 	
 	@RequestMapping("/user/mypage.do")
  	public String mypage(HttpSession session, Model model) {
@@ -98,10 +102,61 @@ public class EgovItmanMemberController {
 	        egovItmanMemberService.updateMember(memberVO);
 	        
 	        rdab.addFlashAttribute("msg", "수정이 완료되었습니다.");
-	        System.err.println("||||||||||||||||||||||||||||||||||||");
-	        
 	        return "redirect:/popup/phoneEdit.do";
 	        		
+	}
+	
+	@RequestMapping("/user/privacy.do")
+	public String privacy(Model model, HttpSession hsession) {
+		String memIdx = (String) hsession.getAttribute("memIdx");
+        if (memIdx != null) {
+            EgovItmanMemberVO vo = egovItmanLoginProcService.mypageSelectUser(memIdx);            
+    		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(vo);
+            model.addAttribute("groupList", groupList);
+        }
+		return "itman/user/privacy";
+	}
+	
+	@RequestMapping("/user/accDel.do")
+	public String accDel(HttpSession session, Model model) {
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		
+		model.addAttribute("memName", vo.getMemName());
+		return "itman/user/accDel";
+	}
+	
+	@RequestMapping("/user/accDelProc.do")
+	public String accDelProc(
+			@RequestParam("memPw") String memPw,
+			HttpSession session,
+			RedirectAttributes rdab) {
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		String MemPwInDB = vo.getMemPw();
+		if(pEncoder.matches(memPw, MemPwInDB)) {
+			
+			int result = egovItmanMemberService.updateDelYn(memIdx);//del yn
+			
+			if(result > 0) {
+				rdab.addFlashAttribute("msg", "계정 탈퇴되었습니다.");// 삭제 메세지
+			}
+			return "redirect:/user/logoutProc.do";
+		} else {
+			rdab.addFlashAttribute("msg", "패스워드가 일치하지 않습니다.");//패스워드 일치하지 않는다는 메세
+			return "redirect:/user/accDel.do";
+		} 
+	} 
+	
+	@RequestMapping("/user/myGroup.do")
+	public String myGroup(Model model, HttpSession hsession) {
+		String memIdx = (String) hsession.getAttribute("memIdx");
+        if (memIdx != null) {
+            EgovItmanMemberVO vo = egovItmanLoginProcService.mypageSelectUser(memIdx);            
+    		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(vo);
+            model.addAttribute("groupList", groupList);
+        }
+		return "itman/user/myGroup";
 	}
 }
 	
