@@ -98,7 +98,7 @@
 			<li>
 				<p class="tit">사용직원 <span>*</span></p>
 				<input type="hidden" id= "empIdx" name="empIdx" value="" />
-				<p class="cont"><a onclick="window.open('../popup/searchPop.do', '직원등록팝업', 'width=500, height=335')" href="#none" class="popbtn">직원 선택</a><span class="name" id="emp_name" value=""></span></p>
+				<p class="cont"><a onclick="window.open('../popup/searchPop.do?groIdx=${groIdx}', '직원등록팝업', 'width=500, height=335')" href="#none" class="popbtn">직원 선택</a><span class="name" id="emp_name" value=""></span></p>
 			</li>
 		</ul>
 		
