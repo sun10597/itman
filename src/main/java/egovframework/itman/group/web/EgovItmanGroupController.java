@@ -116,7 +116,7 @@ public class EgovItmanGroupController {
             HttpServletRequest request) throws Exception{
 
 		if (!file.isEmpty()) {
-			// 이미지 업로드 경로: C:\eGovFrameDev-4.3.1-64bit\workspace-egov\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\DRINK\upload\group
+			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
 	        String uploadPath = request.getServletContext().getRealPath("/upload/group");
 	        File uploadDir = new File(uploadPath);
 	        if (!uploadDir.exists()) uploadDir.mkdirs();
