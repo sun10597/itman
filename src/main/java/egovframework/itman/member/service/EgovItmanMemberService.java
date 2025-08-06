@@ -1,5 +1,7 @@
 package egovframework.itman.member.service;
 
+import egovframework.itman.group.service.EgovItmanGroupVO;
+
 public interface EgovItmanMemberService {
 
 	EgovItmanMemberVO selectMember(EgovItmanMemberVO egovItmanMemberVO);
@@ -9,4 +11,6 @@ public interface EgovItmanMemberService {
 	void updateMember(EgovItmanMemberVO memberVO);
 
 	int updateDelYn(String memIdx);
+
+	EgovItmanGroupVO selectGroupByIdx(String groIdx);
 }

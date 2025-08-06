@@ -165,5 +165,38 @@ public class EgovItmanMemberController {
         }
 		return "itman/user/myGroup";
 	}
+	
+	@RequestMapping("/user/groupWrite.do")
+	public String groupWrite(@RequestParam("idx") String groIdx, Model model) throws Exception {
+		EgovItmanGroupVO valueRow = egovItmanMemberService.selectGroupByIdx(groIdx);
+        model.addAttribute("valueRow", valueRow);
+        return "itman/user/groupWrite";
+	}
+	
+	@RequestMapping("/user/updateGroupProc.do")
+	public String updateGroupProc(
+			@RequestParam("groName") String groName,
+			@RequestParam("groNote") String groNote,
+			@RequestParam("groImg") String groImg) {
+		
+		return null;
+	}
+	
+//    @RequestMapping(value = "/user/updateGroupProc.do", method = RequestMethod.POST)
+//    public String updateGroupProc(@ModelAttribute GroupVO groupVO,
+//                                  @RequestParam(value = "image", required = false) MultipartFile imageFile,
+//                                  RedirectAttributes redirectAttributes) throws Exception {
+//        // 이미지가 있다면 파일 처리
+//        if (imageFile != null && !imageFile.isEmpty()) {
+//            String fileName = imageFile.getOriginalFilename();
+//            groupVO.setGroImg(fileName);
+//            // TODO: 파일 실제 저장 로직 필요
+//        }
+//
+//        groupService.updateGroup(groupVO); // 서비스에 VO 통째로 전달
+//
+//        redirectAttributes.addFlashAttribute("message", "수정 완료되었습니다.");
+//        return "redirect:/mypage.do";
+//    }
 }
 	

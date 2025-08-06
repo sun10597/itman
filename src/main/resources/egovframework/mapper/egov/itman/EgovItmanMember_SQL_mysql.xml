@@ -41,4 +41,14 @@
     	WHERE 
     		MEM_IDX = #{memIdx}
 	</update>
+	<select id="selectGroupByIdx" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
+		SELECT
+			* 
+		FROM 
+			ITM_GROUP
+		WHERE
+			GRO_IDX = #{groIdx}
+		AND 
+			DEL_YN = 'N'
+	</select>
 </mapper>
