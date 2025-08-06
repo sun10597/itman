@@ -7,4 +7,6 @@ public interface EgovItmanMemberService {
 	EgovItmanMemberVO selectPhoneEdit(String memIdx);
 
 	void updateMember(EgovItmanMemberVO memberVO);
+
+	int updateDelYn(String memIdx);
 }

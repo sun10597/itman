@@ -27,7 +27,17 @@
 		UPDATE 
 			ITM_MEMBER
     	SET 
-    		MEM_TEL = #{memTel}
+    		MEM_TEL = #{memTel},
+    		MOD_DATE = now()
+    	WHERE 
+    		MEM_IDX = #{memIdx}
+	</update>
+	<update id="updateDelYn" parameterType="egovframework.itman.member.service.EgovItmanMemberVO">
+		UPDATE 
+			ITM_MEMBER
+    	SET 
+    		DEL_YN = 'Y',
+    		DEL_DATE = now()
     	WHERE 
     		MEM_IDX = #{memIdx}
 	</update>

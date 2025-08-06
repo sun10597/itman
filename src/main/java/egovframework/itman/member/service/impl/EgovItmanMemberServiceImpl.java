@@ -28,4 +28,9 @@ public class EgovItmanMemberServiceImpl implements EgovItmanMemberService {
 		egovItmanMemberDAO.updateMemTel(memberVO);
 	}
 
+	@Override
+	public int updateDelYn(String memIdx) {
+		return egovItmanMemberDAO.updateDelYn(memIdx);
+	}
+
 }
