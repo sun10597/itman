@@ -19,4 +19,8 @@ public class EgovItmanMemberDAO extends EgovAbstractMapper {
 	public void updateMemTel(EgovItmanMemberVO memberVO) {
 		update("updateMemTel", memberVO);
 	}
+
+	public int updateDelYn(String memIdx) {
+		return update("updateDelYn", memIdx);
+	}
 }

@@ -31,4 +31,12 @@
     	WHERE 
     		MEM_IDX = #{memIdx}
 	</update>
+	<update id="updateDelYn" parameterType="egovframework.itman.member.service.EgovItmanMemberVO">
+		UPDATE 
+			ITM_MEMBER
+    	SET 
+    		DEL_YN = 'Y'
+    	WHERE 
+    		MEM_IDX = #{memIdx}
+	</update>
 </mapper>
