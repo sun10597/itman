@@ -19,6 +19,25 @@ public class EgovItmanEmployeeVO {
 	private String delIdx;
 	private String delDate;
 	private String posTitle;
+	
+	private String divName;
+	private String posName;
+	
+	public String getDivName() {
+		return divName;
+	}
+
+	public void setDivName(String divName) {
+		this.divName = divName;
+	}
+
+	public String getPosName() {
+		return posName;
+	}
+
+	public void setPosName(String posName) {
+		this.posName = posName;
+	}
 
 	public String getEmpIdx() {
 		return empIdx;
