@@ -84,9 +84,6 @@ public class EgovItmanAssetController {
 		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
 		model.addAttribute("stateList", stateList);
 		
-		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanGroupVO);
-		model.addAttribute("locationList", locationList);
-		
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
 		model.addAttribute("supplierList", supplierList);
 		
