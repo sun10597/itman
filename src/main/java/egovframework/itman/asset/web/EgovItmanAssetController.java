@@ -1,8 +1,11 @@
 package egovframework.itman.asset.web;
 
+import java.io.File;
 import java.util.List;
+import java.util.UUID;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
@@ -18,7 +21,6 @@ import egovframework.itman.asset.service.EgovItmanAssetVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
-import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
@@ -90,26 +92,27 @@ public class EgovItmanAssetController {
 		return "itman/ingroup/assetWrite";
 	}
 	
-	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
-	public String assetWriteProc(
-			@RequestParam("file") MultipartFile file,
-			EgovItmanAssetVO egovItmanAssetVO
-			) {
+//	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
+//	public String assetWriteProc(
+//			@RequestParam("file") MultipartFile file,
+//			EgovItmanAssetVO egovItmanAssetVO,
+//			HttpServletRequest request
+//			) {
+//		
+//		if (!file.isEmpty()) {
+//			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
+//			String uploadPath = request.getServletContext().getRealPath("/upload/asset");
+//	        File uploadDir = new File(uploadPath);
+//	        if (!uploadDir.exists()) uploadDir.mkdirs();
+//
+//	        String originalFilename = file.getOriginalFilename();
+//	        String savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
+//	        File target = new File(uploadPath, savedFileName);
+//	        file.transferTo(target);
+//
+//	        egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
+//	    }
 		
-		if (!file.isEmpty()) {
-			// 이미지 업로드 경로: C:\eGovFrameDev-4.3.1-64bit\workspace-egov\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\DRINK\upload\asset
-			String uploadPath = request.getServletContext().getRealPath("/upload/asset");
-	        File uploadDir = new File(uploadPath);
-	        if (!uploadDir.exists()) uploadDir.mkdirs();
-
-	        String originalFilename = file.getOriginalFilename();
-	        String savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
-	        File target = new File(uploadPath, savedFileName);
-	        file.transferTo(target);
-
-	        egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
-	    }
-		
-		return "";
-	}
+//		return "";
+//	}
 }
