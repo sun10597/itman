@@ -1,4 +1,4 @@
-package egovframework.itman.location.web.impl;
+package egovframework.itman.member.service.impl;
 
 import javax.annotation.Resource;
 

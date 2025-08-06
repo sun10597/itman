@@ -67,7 +67,7 @@
 				<p class="tit">분류 <span>*</span></p>
 				<p class="cont">
 					<select id="assCat" name = "assCatIdx">
-						<option value="">분류선택</option>
+						<option value="">분류 선택</option>
                         <c:forEach var="assetCategoryVO" items="${assetCategoryList }">
                         	<option name="${assetCategoryVO.assCatCode }" value="${assetCategoryVO.assCatIdx }">${assetCategoryVO.assCatName }</option>
                         </c:forEach>
@@ -76,13 +76,10 @@
 				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do?groIdx=${groIdx}', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
 			</li>
 			<li>
-				<p class="tit">상태<span>*</span></p>
+				<p class="tit">상태 <span>*</span></p>
 				<p class="cont">
 					<select id="staIdx" name="staIdx">
-						<?php 
-							while($row = (mysqli_fetch_array($STATE_RESULT))) { ?>
-								<option value="<?= $row['STA_IDX']; ?>"><?= $row['STA_NAME']; ?></option>
-						<?php } ?>
+						<option value="">상태 선택</option>
 						<c:forEach var="stateListVO" items="${stateList }">
                         	<option value="${stateListVO.staIdx }">${stateListVO.staName }</option>
                         </c:forEach>
@@ -93,10 +90,10 @@
 			<li>
 				<p class="tit">위치 <span>*</span></p>
 				<p class="cont">
-				<input style="display:none" id = "locIdx" name="locIdx" value="" />
-				<a onclick="window.open('../popup/LocationPop.do', '위치등록팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="loc_name"></span></p>
+				<input style="display:none" id="locIdx" name="locIdx" value="" />
+				<a onclick="window.open('../popup/locationPop.do?groIdx=${groIdx}', '위치등록팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="locName"></span></p>
 
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmLocation.do', '직원등록팝업', 'width=500, height=335')" href="#none">위치 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmLocation.do?groIdx=${groIdx}', '직원등록팝업', 'width=500, height=335')" href="#none">위치 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">사용직원 <span>*</span></p>
@@ -137,7 +134,7 @@
 	<script>
 		function formSubmit(){
 			$assName_empty = $("#assName").val().trim()
-			$loc_name_empty = $("#loc_name").html().trim();
+			$locName_empty = $("#locName").html().trim();
 			if(!$assName_empty){
 				alert("자산명을 입력해 주세요!");
 			}else if(!$assName_empty){
@@ -303,7 +300,8 @@
 					url: "./ig_process/assetsChangeBy.php",
 					data : {which : 'loca' ,
 							ulid_cat : $ulid_cat,
-							locIdx : $("#locIdx").val()},
+							locIdx : $("#
+").val()},
 					method : "GET",
 				})
 				.done(function(data){

@@ -15,5 +15,9 @@ public class EgovItmanLocationDAO extends EgovAbstractMapper{
 		return selectList("egovItmanLocationDAO.selectLocationList", egovItmanGroupVO);
 	}
 
+	public int insertLocation(EgovItmanLocationVO egovItmanLocationVO) {
+		return insert("egovItmanLocationDAO.insertLocation", egovItmanLocationVO);
+	}
+
 	
 }

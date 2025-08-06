@@ -20,5 +20,10 @@ public class EgovItmanLocationServiceImpl implements EgovItmanLocationService{
 	public List<EgovItmanLocationVO> selectLocationList(EgovItmanGroupVO egovItmanGroupVO) {
 		return egovItmanLocationDAO.selectLocationList(egovItmanGroupVO);
 	}
+
+	@Override
+	public int insertLocation(EgovItmanLocationVO egovItmanLocationVO) {
+		return egovItmanLocationDAO.insertLocation(egovItmanLocationVO);
+	}
 	
 }

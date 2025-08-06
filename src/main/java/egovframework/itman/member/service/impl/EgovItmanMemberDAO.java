@@ -1,4 +1,4 @@
-package egovframework.itman.location.web.impl;
+package egovframework.itman.member.service.impl;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;

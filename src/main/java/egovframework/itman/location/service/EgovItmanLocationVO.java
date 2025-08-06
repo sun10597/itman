@@ -13,7 +13,7 @@ public class EgovItmanLocationVO {
 	private String delYn;
 	private String delIdx;
 	private String delDate;
-	private String slNode;
+	private String slNote;
 
 	public String getLocIdx() {
 		return locIdx;
@@ -103,12 +103,12 @@ public class EgovItmanLocationVO {
 		this.delDate = delDate;
 	}
 
-	public String getSlNode() {
-		return slNode;
+	public String getSlNote() {
+		return slNote;
 	}
 
-	public void setSlNode(String slNode) {
-		this.slNode = slNode;
+	public void setSlNote(String slNote) {
+		this.slNote = slNote;
 	}
 
 }

@@ -8,4 +8,6 @@ public interface EgovItmanLocationService {
 
 	List<EgovItmanLocationVO> selectLocationList(EgovItmanGroupVO egovItmanGroupVO);
 
+	int insertLocation(EgovItmanLocationVO egovItmanLocationVO);
+
 }
