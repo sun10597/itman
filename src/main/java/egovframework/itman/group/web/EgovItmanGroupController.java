@@ -90,6 +90,8 @@ public class EgovItmanGroupController {
 			Model model,
 			@RequestParam("uploadFile") MultipartFile file,
             HttpServletRequest request) throws Exception{
+		
+		String savedFileName = "";
 
 		if (!file.isEmpty()) {
 			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
@@ -98,12 +100,12 @@ public class EgovItmanGroupController {
 	        if (!uploadDir.exists()) uploadDir.mkdirs();
 
 	        String originalFilename = file.getOriginalFilename();
-	        String savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
+	        savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
 	        File target = new File(uploadPath, savedFileName);
 	        file.transferTo(target);
-
-	        egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
 	    }
+		
+		egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
 		
 		String groOwnerIDx = (String) session.getAttribute("memIdx");
 		egovItmanGroupVO.setGroOwnerIdx(groOwnerIDx);
