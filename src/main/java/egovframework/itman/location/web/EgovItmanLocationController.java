@@ -1,5 +1,7 @@
 package egovframework.itman.location.web;
 
+import java.util.List;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
@@ -8,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
 
@@ -54,6 +57,19 @@ public class EgovItmanLocationController {
 			model.addAttribute("msg", "취소되었습니다.");
 		}
 		
-		return "/itman/common/msgAlertReload";
+		return "itman/common/msgAlertReload";
 	}
+	
+	@RequestMapping("/popup/locationPop.do")
+	public String locationPop(
+			EgovItmanGroupVO egovItmanGroupVO,
+			Model model
+			) {
+		
+		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanGroupVO);
+		model.addAttribute("locationList", locationList);
+		
+		return "itman/popup/locationPop";
+	}
+	
 }

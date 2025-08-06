@@ -90,8 +90,8 @@
 			<li>
 				<p class="tit">위치 <span>*</span></p>
 				<p class="cont">
-				<input style="display:none" id = "locIdx" name="locIdx" value="" />
-				<a onclick="window.open('../popup/LocationPop.do', '위치등록팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="loc_name"></span></p>
+				<input style="display:none" id="locIdx" name="locIdx" value="" />
+				<a onclick="window.open('../popup/locationPop.do?groIdx=${groIdx}', '위치등록팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="locName"></span></p>
 
 				<p class="edit"><a onclick="window.open('../popup/contWriteItmLocation.do?groIdx=${groIdx}', '직원등록팝업', 'width=500, height=335')" href="#none">위치 추가</a></p>
 			</li>
@@ -134,7 +134,7 @@
 	<script>
 		function formSubmit(){
 			$assName_empty = $("#assName").val().trim()
-			$loc_name_empty = $("#loc_name").html().trim();
+			$locName_empty = $("#locName").html().trim();
 			if(!$assName_empty){
 				alert("자산명을 입력해 주세요!");
 			}else if(!$assName_empty){
@@ -300,7 +300,8 @@
 					url: "./ig_process/assetsChangeBy.php",
 					data : {which : 'loca' ,
 							ulid_cat : $ulid_cat,
-							locIdx : $("#locIdx").val()},
+							locIdx : $("#
+").val()},
 					method : "GET",
 				})
 				.done(function(data){
