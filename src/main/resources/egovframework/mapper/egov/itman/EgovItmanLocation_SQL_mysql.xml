@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovItmanLocationDAO">
+	<select id="selectLocationList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.location.service.EgovItmanLocationVO">
+	
+			SELECT
+				* 
+			FROM 
+				ITM_LOCATION
+			WHERE
+				GRO_IDX = #{groIdx}
+			AND DEL_YN = 'N'
+				
+	</select>
+	
+	<insert id="insertLocation" parameterType="egovframework.itman.location.service.EgovItmanLocationVO">
+		
+		INSERT INTO
+			ITM_LOCATION
+			(GRO_IDX, LOC_CODE, LOC_NAME, SL_NOTE, REG_DATE, REG_IDX)
+        VALUES
+        	(#{groIdx}, #{locCode}, #{locName}, #{slNote}, now(), #{regIdx})
+			
+		
+	</insert>
+
+</mapper>
