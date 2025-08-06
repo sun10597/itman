@@ -13,7 +13,7 @@
 		<div class="user_box join">
 			<h2><a href="mypage.do">계정 탈퇴</a></h2>
 			<p class="find_tit mt40">
-                ${username}님의<br/>
+                ${memName}님의<br/>
 				계정을 삭제<br/>
 				하시겠습니까?
 			</p>
@@ -37,7 +37,7 @@ function fn_submit(){
     frm.submit();
 }
 </script>
-<c:if test="${not empty msg}">
+<c:if test="${not empty msg}s">
 	<script type="text/javascript">
 		alert('${msg}');
 	</script>

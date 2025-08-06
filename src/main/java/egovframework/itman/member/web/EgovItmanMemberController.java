@@ -118,7 +118,11 @@ public class EgovItmanMemberController {
 	}
 	
 	@RequestMapping("/user/accDel.do")
-	public String accDel() {
+	public String accDel(HttpSession session, Model model) {
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		
+		model.addAttribute("memName", vo.getMemName());
 		return "itman/user/accDel";
 	}
 	
@@ -145,7 +149,13 @@ public class EgovItmanMemberController {
 	} 
 	
 	@RequestMapping("/user/myGroup.do")
-	public String myGroup() {
+	public String myGroup(Model model, HttpSession hsession) {
+		String memIdx = (String) hsession.getAttribute("memIdx");
+        if (memIdx != null) {
+            EgovItmanMemberVO vo = egovItmanLoginProcService.mypageSelectUser(memIdx);            
+    		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(vo);
+            model.addAttribute("groupList", groupList);
+        }
 		return "itman/user/myGroup";
 	}
 }

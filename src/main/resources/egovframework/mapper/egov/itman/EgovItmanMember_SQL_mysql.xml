@@ -27,7 +27,8 @@
 		UPDATE 
 			ITM_MEMBER
     	SET 
-    		MEM_TEL = #{memTel}
+    		MEM_TEL = #{memTel},
+    		MOD_DATE = now()
     	WHERE 
     		MEM_IDX = #{memIdx}
 	</update>
@@ -35,7 +36,8 @@
 		UPDATE 
 			ITM_MEMBER
     	SET 
-    		DEL_YN = 'Y'
+    		DEL_YN = 'Y',
+    		DEL_DATE = now()
     	WHERE 
     		MEM_IDX = #{memIdx}
 	</update>
