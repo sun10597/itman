@@ -86,7 +86,7 @@ public class EgovItmanGroupController {
         if (memIdx != null) {
             return "itman/popup/addGroup";
         } else {
-        	rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");//패스워드 일치하지 않는다는 메세
+        	rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");
 			return "redirect:/user/login.do";
         }
 	}

@@ -118,12 +118,19 @@ public class EgovItmanMemberController {
 	}
 	
 	@RequestMapping("/user/accDel.do")
-	public String accDel(HttpSession session, Model model) {
+	public String accDel(
+			HttpSession session,
+			Model model,
+			RedirectAttributes rdab) {
 		String memIdx = (String) session.getAttribute("memIdx");
 		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
-		
+		if (memIdx != null) {
 		model.addAttribute("memName", vo.getMemName());
 		return "itman/user/accDel";
+		} else {
+			rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");
+			return "redirect:/user/login.do";
+		}
 	}
 	
 	@RequestMapping("/user/accDelProc.do")
