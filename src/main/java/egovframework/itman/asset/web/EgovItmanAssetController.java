@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
@@ -41,9 +42,6 @@ public class EgovItmanAssetController {
 	
 	@Resource(name = "egovItmanStateService")
 	EgovItmanStateService egovItmanStateService;
-	
-	@Resource(name = "egovItmanLocationService")
-	EgovItmanLocationService egovItmanLocationService;
 	
 	@Resource(name = "egovItmanSupplierService")
 	EgovItmanSupplierService egovItmanSupplierService;
@@ -92,27 +90,44 @@ public class EgovItmanAssetController {
 		return "itman/ingroup/assetWrite";
 	}
 	
-//	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
-//	public String assetWriteProc(
-//			@RequestParam("file") MultipartFile file,
-//			EgovItmanAssetVO egovItmanAssetVO,
-//			HttpServletRequest request
-//			) {
-//		
-//		if (!file.isEmpty()) {
-//			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
-//			String uploadPath = request.getServletContext().getRealPath("/upload/asset");
-//	        File uploadDir = new File(uploadPath);
-//	        if (!uploadDir.exists()) uploadDir.mkdirs();
-//
-//	        String originalFilename = file.getOriginalFilename();
-//	        String savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
-//	        File target = new File(uploadPath, savedFileName);
-//	        file.transferTo(target);
-//
-//	        egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
-//	    }
+	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
+	public String assetWriteProc(
+			EgovItmanAssetVO egovItmanAssetVO,
+			@RequestParam("groIdx") String groIdx,
+			HttpSession session,
+			RedirectAttributes redirectAttributes,
+			@RequestParam("uploadFile") MultipartFile file,
+            HttpServletRequest request
+            ) throws Exception{
 		
-//		return "";
-//	}
+		String savedFileName = "";
+
+		if (!file.isEmpty()) {
+			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
+	        String uploadPath = request.getServletContext().getRealPath("/upload/asset");
+	        File uploadDir = new File(uploadPath);
+	        if (!uploadDir.exists()) uploadDir.mkdirs();
+
+	        String originalFilename = file.getOriginalFilename();
+	        savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
+	        File target = new File(uploadPath, savedFileName);
+	        file.transferTo(target);
+	    }
+		
+		egovItmanAssetVO.setImage(savedFileName); // DB에는 파일명만 저장
+		
+		String regIdx = (String) session.getAttribute("memIdx");
+		egovItmanAssetVO.setRegIdx(regIdx);
+		egovItmanAssetVO.setGroIdx(groIdx);
+		
+		int result = egovItmanAssetService.insertAsset(egovItmanAssetVO);
+		
+		if (result == 1) {
+			redirectAttributes.addFlashAttribute("msg", "자산이 추가되었습니다.");
+		} else if (result == 0) {
+			redirectAttributes.addFlashAttribute("msg", "자산 추가가 취소되었습니다.");
+		}
+		redirectAttributes.addAttribute("groIdx", groIdx);
+		return "redirect:/ingroup/assetWrite.do";
+	}
 }

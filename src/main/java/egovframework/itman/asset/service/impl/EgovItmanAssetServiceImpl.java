@@ -26,4 +26,9 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 		List<EgovItmanAssetVO> assetList = egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
 		return assetList.size();
 	}
+
+	@Override
+	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.insertAsset(egovItmanAssetVO);
+	}
 }

@@ -13,5 +13,15 @@
 			AND DEL_YN = 'N'
 				
 	</select>
+	
+	<insert id="insertAsset" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">
+		
+		INSERT INTO
+			ITM_ASSET
+			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE)
+		VALUES
+			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image})
+		
+	</insert>
 
 </mapper>

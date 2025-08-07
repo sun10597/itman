@@ -14,4 +14,8 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public List<EgovItmanAssetVO> selectAssetList (EgovItmanGroupVO egovItmanGroupVO) {
 		return selectList("egovItmanAssetDAO.selectAssetList", egovItmanGroupVO);
 	}
+
+	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {
+		return insert("egovItmanAssetDAO.insertAsset", egovItmanAssetVO);
+	}
 }
