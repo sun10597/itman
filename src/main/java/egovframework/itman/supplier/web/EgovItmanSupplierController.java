@@ -1,5 +1,7 @@
 package egovframework.itman.supplier.web;
 
+import java.util.List;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
@@ -8,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.group.service.EgovItmanGroupVO;
+import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
@@ -56,5 +60,17 @@ public class EgovItmanSupplierController {
 		}
 		
 		return "itman/common/msgAlertReload";
+	}
+	
+	@RequestMapping("popup/supplierPop.do")
+	public String supplierPop(
+			EgovItmanGroupVO egovItmanGroupVO,
+			Model model
+			) {
+		
+		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
+		model.addAttribute("supplierList", supplierList);
+		
+		return "itman/popup/supplierPop";
 	}
 }
