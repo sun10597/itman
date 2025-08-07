@@ -15,4 +15,6 @@ public interface EgovItmanMemberService {
 	EgovItmanGroupVO selectGroupByIdx(String groIdx);
 
 	int updateGroup(EgovItmanGroupVO egovItmanGroupVO);
+
+	int updateGroupDelYn(EgovItmanGroupVO groupVO);
 }

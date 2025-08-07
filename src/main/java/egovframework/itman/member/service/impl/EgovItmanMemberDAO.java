@@ -1,5 +1,8 @@
 package egovframework.itman.member.service.impl;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
@@ -31,5 +34,9 @@ public class EgovItmanMemberDAO extends EgovAbstractMapper {
 
 	public int updateGroup(EgovItmanGroupVO egovItmanGroupVO) {
 		return update("updateGroup", egovItmanGroupVO);
+	}
+
+	public int updateGroupDelYn(EgovItmanGroupVO groupVO) {
+		return update("updateGroupDelYn", groupVO);
 	}
 }

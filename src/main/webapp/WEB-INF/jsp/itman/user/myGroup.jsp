@@ -17,7 +17,7 @@
 					<p class="name">${row.groName}</p>
 					<p class="btn">
                         <a onclick="window.open('../user/groupWrite.do?idx=${row.groIdx}', 'EditPopUp', 'width=500, height=500', 'status=no,toolbar=no,scrollbars=no')" class="edit">수정</a>
-						<a onclick="window.open('../user/groupDel.do?id=gro_del&target=${row.groIdx}', 'EditPopUp', 'width=500, height=500', 'status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+						<a onclick="window.open('../user/groupDel.do?idx=${row.groIdx}', 'EditPopUp', 'width=500, height=500', 'status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
                         
                     </p>
 				</li>

@@ -3,10 +3,12 @@ package egovframework.itman.member.web;
 import java.io.File;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -204,6 +206,7 @@ public class EgovItmanMemberController {
 		
 		String groOwnerIDx = (String) session.getAttribute("memIdx");
 		egovItmanGroupVO.setGroOwnerIdx(groOwnerIDx);
+		egovItmanGroupVO.setRegIdx(groOwnerIDx);
 		String ip = EgovItmanIpUtil.getClientIP(request);
 		egovItmanGroupVO.setModIp(ip);
 
@@ -219,5 +222,45 @@ public class EgovItmanMemberController {
 		return "itman/common/msgAlertReload";
 		
 	}
+	
+	@RequestMapping("/user/groupDel.do")
+	public String groupDel(@RequestParam("idx") String groIdx, Model model) {
+	    model.addAttribute("groIdx", groIdx);
+	    return "itman/user/groupDel";
+	}
+	
+	@RequestMapping("/user/groupDelProc.do")
+	public String groupDelProc(
+			@RequestParam("memPw") String memPw,
+			@RequestParam("groIdx") String groIdx,
+			HttpSession session,
+			RedirectAttributes rdab,
+			Model model,
+			HttpServletRequest request) {
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		String MemPwInDB = vo.getMemPw();
+		if(pEncoder.matches(memPw, MemPwInDB)) {
+			EgovItmanGroupVO groupVO = new EgovItmanGroupVO();
+		    groupVO.setGroIdx(groIdx);
+		    groupVO.setDelIdx(memIdx);
+		    
+		    String ip = EgovItmanIpUtil.getClientIP(request);
+			groupVO.setDelIp(ip);
+			
+		    int result = egovItmanMemberService.updateGroupDelYn(groupVO);//del yn
+		    
+			if(result > 0) {
+				model.addAttribute("msg", "삭제되었습니다.");
+			}
+//			model.addAttribute("msg","Love");
+			return "itman/common/msgAlertReload";
+		} else {
+			rdab.addFlashAttribute("msg", "비밀번호가 일치하지 않습니다!");//패스워드 일치하지 않는다는 메세
+			return "redirect:/user/groupDel.do?idx=" + groIdx;
+		}  
+	}
+		
+	
 }
 	
