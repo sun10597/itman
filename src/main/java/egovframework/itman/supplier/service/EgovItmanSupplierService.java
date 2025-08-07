@@ -8,4 +8,6 @@ public interface EgovItmanSupplierService {
 
 	List<EgovItmanSupplierVO> selectSupplierList(EgovItmanGroupVO egovItmanGroupVO);
 
+	int insertSupplier(EgovItmanSupplierVO egovItmanSupplierVO);
+
 }
