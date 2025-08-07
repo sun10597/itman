@@ -83,14 +83,14 @@
                while($row = (mysqli_fetch_array($result))) {
             ?>
             <c:forEach var="employeeVO" items="${employeeList }">
-	            <li><a href="javascript:onClick(${employeeVO.empIdx });"><span class="tit" id="emp_name${employeeVO.empIdx }">${employeeVO.empName }</span>
+	            <li><a href="javascript:onClick(${employeeVO.empIdx });"><span class="tit" id="empName${employeeVO.empIdx }">${employeeVO.empName }</span>
 	            <span class="sub" id="${posIdx }">${employeeVO.divName } / ${employeeVO.posName} / ${employeeVO.empMail }</spen></span>
 	            </a></li>
-	            <input type="hidden" id="<?=$row['EMP_IDX'];?>" value="<?=$row['EMP_IDX'];?>"/>
+	            <input type="hidden" id="${employeeVO.empIdx }" value="${employeeVO.empIdx }"/>
             </c:forEach>
             <?php };?>
          </ul>
-         <p class="paging">
+         <%-- <p class="paging">
             <a href="searchPop.do?page=1" class="first"><img src="../_img/first.png"></a>
             <a href="<?=(!$_GET['page']||$_GET['page']==1)?"searchPop.do?page=1":"searchPop.do?page=".$i?>" class="prev"><img src="../_img/prev.png"></a>
             <?php
@@ -100,7 +100,7 @@
             <?php }; ?>
             <a href="<?=$_GET['page']>=$total_page?"searchPop.do?page=".$total_page:"searchPop.do?page=".($_GET['page']+1)?>" class="next"><img src="../_img/next.png"></a>
             <a href="<?="searchPop.do?page=".$total_page?>" class="last"><img src="../_img/last.png"></a>
-         </p>
+         </p>--%>
 
          <p class="pop_btn"><a href="javascript:window.close();" class="del">취소</a></p>
       </div>
@@ -120,9 +120,11 @@ function onClick(idx){
    //    result.push(item);
    // }
 
-
-   opener.$("#emp_idx").val(idx).trigger("change");
-   opener.document.getElementById("emp_name").innerHTML = document.getElementById("emp_name"+idx).innerHTML;
+   opener.document.getElementById("empIdx").value = idx;
+   window.opener.empIdx = idx;
+//    opener.$("#empIdx").val(idx).trigger("change");
+console.log(document.getElementById("empName"+idx).innerHTML)
+   opener.document.getElementById("empName").innerHTML = document.getElementById("empName"+idx).innerHTML;
    window.close();
 
 }

@@ -9,4 +9,6 @@ public interface EgovItmanAssetService {
 	List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO);
 
 	int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO);
+
+	int insertAsset(EgovItmanAssetVO egovItmanAssetVO);
 }

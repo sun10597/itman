@@ -89,7 +89,8 @@ public class EgovItmanGroupController {
 			HttpSession session,
 			Model model,
 			@RequestParam("uploadFile") MultipartFile file,
-            HttpServletRequest request) throws Exception{
+            HttpServletRequest request
+            ) throws Exception{
 		
 		String savedFileName = "";
 
