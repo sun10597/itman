@@ -16,8 +16,9 @@
 				<li>
 					<p class="name">${row.groName}</p>
 					<p class="btn">
-                        <a onclick="window.open('../user/groupWrite.php?idx=<?= $row['GRO_IDX']; ?>', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a>
-                        <a onclick="window.open('../user/groupDel.php?id=gro_del&target=<?= $row['GRO_IDX'] ?>', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+                        <a onclick="window.open('../user/groupWrite.do?idx=${row.groIdx}', 'EditPopUp', 'width=500, height=500', 'status=no,toolbar=no,scrollbars=no')" class="edit">수정</a>
+						<a onclick="window.open('../user/groupDel.do?idx=${row.groIdx}', 'EditPopUp', 'width=500, height=500', 'status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+                        
                     </p>
 				</li>
             </c:forEach>
@@ -25,15 +26,6 @@
 		</div>
 	</div>
 <%@include file="../_inc/footer.jsp"%>
-
-    <!-- <form method=post action="certPass.php" name="frm">
-        <input type="hidden" name="username" value=<?=$username;?>>
-        <input type="hidden" name="useremail" value=<?=$useremail;?>>
-        <input type="hidden" name="userpw" value=<?=$userpw;?>>
-        <input type="hidden" name="userphone" value=<?=$userphone;?>>
-        <input type="hidden" name="rand_num" value=<?=$rand_num;?>>
-        <input type="hidden" name="mode" value=<?=$mode;?>>
-    </form> -->
 </body>
 <script language="javascript">
 
