@@ -15,4 +15,8 @@ public class EgovItmanSupplierDAO extends EgovAbstractMapper{
 		return selectList("egovItmanSupplierDAO.selectSupplierList", egovItmanGroupVO);
 	}
 
+	public int insertSupplier(EgovItmanSupplierVO egovItmanSupplierVO) {
+		return insert("egovItmanSupplierDAO.insertSupplier", egovItmanSupplierVO);
+	}
+
 }

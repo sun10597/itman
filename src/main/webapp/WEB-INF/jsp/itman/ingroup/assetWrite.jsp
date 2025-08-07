@@ -110,7 +110,7 @@
 				<input style="display:none" id = "supIdx" name="supIdx" value="" />
 				<a onclick="window.open('../popup/supplierPop.do', '구매처팝업', 'width=500, height=335')" href="#none" class="popbtn">구매처 선택</a><span class="name" id="sup_name"></span></p>
 			
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do', '구매처팝업', 'width=500, height=335')" href="#none">구매처 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do?groIdx=${groIdx}', '구매처팝업', 'width=700, height=435')" href="#none">구매처 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">최초 구매일</p>
