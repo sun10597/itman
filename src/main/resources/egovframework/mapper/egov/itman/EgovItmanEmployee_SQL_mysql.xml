@@ -4,6 +4,7 @@
 
 <mapper namespace="EgovItmanEmployeeDAO">
 
+
 	<select id="selectEmploList" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="egovMap">
 		SELECT
 			A.EMP_IDX,
@@ -36,6 +37,7 @@
 		ORDER BY
 			A.EMP_IDX DESC
 		LIMIT #{firstIndex}, #{recordCountPerPage}
+		
 	</select>
 	
 	<select id="selectEmploListTotCnt" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="int">
@@ -59,5 +61,58 @@
 			</if>
 		</if>
     </select>
+    <insert id="insertPosition" parameterType="egovframework.itman.employee.service.EgovItmanEmployeePositionVO">
+    INSERT INTO ITM_POSITION (
+        GRO_IDX,
+        POS_NAME,
+        POS_CODE,
+        DEL_YN,
+        REG_IDX,
+        REG_DATE
+    ) VALUES (
+        #{groIdx},
+        #{posName},
+        #{posCode},
+        'N',
+        #{regIdx},
+        NOW()
+    )
+</insert>
+<insert id="insertDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
+    INSERT INTO ITM_DIVISION (
+        GRO_IDX,
+        DIV_NAME,
+        DIV_CODE,
+        USE_YN,
+        DEL_YN,
+        REG_IDX,
+        REG_DATE
+    ) VALUES (
+        #{groIdx},
+        #{divName},
+        #{divCode},
+        #{useYn},
+        'N',
+        #{regIdx},
+        NOW()
+    )
+</insert>
+<insert id="insertState" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeStateVO">
+    INSERT INTO ITM_EMP_STATE (
+        GRO_IDX,
+        EMP_ST_NAME,
+        EMP_ST_CODE,
+        DEL_YN,
+        REG_IDX,
+        REG_DATE
+    ) VALUES (
+        #{groIdx},
+        #{empStName},
+        #{empStCode},
+        'N',
+        #{regIdx},
+        NOW()
+    )
+</insert>
     
 </mapper>

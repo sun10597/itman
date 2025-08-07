@@ -4,7 +4,10 @@ import java.util.List;
 import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
+import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
+import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
@@ -25,6 +28,7 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
     public int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) throws Exception {
         return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
     }
+    
 
     // group 기능이 정상 동작하기 위해 필요한 메서드입니다.
     @Override
@@ -41,4 +45,18 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
             return 0; // 또는 throw new EgovBizException("에러 메시지"); 와 같이 런타임 예외로 전환
         }
     }
+    @Override
+    public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
+        // 실제 DB insert 처리 (예: DAO 호출)
+        egovItmanEmployeeDAO.insertDivision(divisionVO);
+    }
+    @Override
+    public void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception {
+        egovItmanEmployeeDAO.insertPosition(positionVO);
+    }
+    @Override
+    public void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception {
+        egovItmanEmployeeDAO.insertState(stateVO);
+    }
+
 }

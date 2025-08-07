@@ -12,5 +12,9 @@ public interface EgovItmanEmployeeService {
     int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) throws Exception;
 
     /** 그룹 내 직원 수 조회 */
-    int countEmployeeInGroup(EgovItmanGroupVO groupVO);;
+    int countEmployeeInGroup(EgovItmanGroupVO groupVO);
+    
+    void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception;
+    void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception;
+    void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception;
 }
