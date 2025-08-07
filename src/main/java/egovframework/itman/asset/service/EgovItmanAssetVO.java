@@ -21,6 +21,52 @@ public class EgovItmanAssetVO {
 	private String delYn;
 	private String uuid;
 	
+	private String assCatName;
+	private String staName;
+	private String empName;
+	private String locName;
+	private String supName;
+	
+	public String getAssCatName() {
+		return assCatName;
+	}
+
+	public void setAssCatName(String assCatName) {
+		this.assCatName = assCatName;
+	}
+
+	public String getStaName() {
+		return staName;
+	}
+
+	public void setStaName(String staName) {
+		this.staName = staName;
+	}
+
+	public String getEmpName() {
+		return empName;
+	}
+
+	public void setEmpName(String empName) {
+		this.empName = empName;
+	}
+
+	public String getLocName() {
+		return locName;
+	}
+
+	public void setLocName(String locName) {
+		this.locName = locName;
+	}
+
+	public String getSupName() {
+		return supName;
+	}
+
+	public void setSupName(String supName) {
+		this.supName = supName;
+	}
+
 	public String getAssIdx() {
 		return assIdx;
 	}
