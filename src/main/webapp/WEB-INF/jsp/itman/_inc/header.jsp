@@ -16,6 +16,42 @@
         <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/upload/group/${groupImage}" alt="그룹 로고" /></a></h1>
         <div class="tmn">
             <p class="m_tit"></p>
+            <%-- 
+        컨트롤러에서 Model 객체에 현재 페이지 번호(page_num_depth_01)와
+        각 메뉴의 카운트(itmAssetCount 등)를 담아서 전달해야 합니다.
+        model.addAttribute("page_num_depth_01", "2");
+        model.addAttribute("itmEmployeeCount", 10);
+     --%>
+    <!-- <li class="${page_num_depth_01 == '0' ? 'on' : ''}">
+        <a href="<c:url value='/dashboard.do'/>">대시보드</a>
+    </li>
+    <li class="${page_num_depth_01 == '1' ? 'on' : ''}">
+        <a href="<c:url value='/assetslist.do'/>">자산 관리 <span>${itmAssetCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '2' ? 'on' : ''}">
+        <a href="<c:url value='/emplolist.do'/>">직원 관리 <span>${itmEmployeeCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '3' ? 'on' : ''}">
+        <a href="<c:url value='/departlist.do'/>">부서 관리 <span>${itmDivisionCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '4' ? 'on' : ''}">
+        <a href="<c:url value='/spotlist.do'/>">직위 관리 <span>${itmPositionCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '5' ? 'on' : ''}">
+        <a href="<c:url value='/buylist.do'/>">구매처 관리 <span>${itmSupplierCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '6' ? 'on' : ''}">
+        <a href="<c:url value='/loclist.do'/>">위치 관리 <span>${itmLocationCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '11' ? 'on' : ''}">
+        <a href="<c:url value='/assetCategory.do'/>">자산 분류 관리 <span>${itmAssetCategoryCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '7' ? 'on' : ''}">
+        <a href="<c:url value='/dStatlist.do'/>">자산 상태 관리 <span>${itmStateCount}</span></a>
+    </li>
+    <li class="${page_num_depth_01 == '8' ? 'on' : ''}">
+        <a href="<c:url value='/eStatlist.do'/>">직원 상태 관리 <span>${itmEmpStateCount}</span></a>
+    </li> -->
             <ul class="list">
                 <li class="dash"><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=0" class="${pageNumDepth01 == 0 ? 'on' : ''}">대시보드</a></li>
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=1" class="${pageNumDepth01 == 1 ? 'on' : ''}">자산 관리<span>${assetCount}</span></a></li>
