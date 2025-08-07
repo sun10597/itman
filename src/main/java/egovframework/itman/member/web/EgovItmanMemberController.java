@@ -253,7 +253,6 @@ public class EgovItmanMemberController {
 			if(result > 0) {
 				model.addAttribute("msg", "삭제되었습니다.");
 			}
-//			model.addAttribute("msg","Love");
 			return "itman/common/msgAlertReload";
 		} else {
 			rdab.addFlashAttribute("msg", "비밀번호가 일치하지 않습니다!");//패스워드 일치하지 않는다는 메세
