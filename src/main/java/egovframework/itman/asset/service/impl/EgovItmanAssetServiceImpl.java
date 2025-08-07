@@ -19,17 +19,7 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	@Override
 	public List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO) {
 		
-		List<EgovItmanAssetVO> assetList = egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
-		
-		for (EgovItmanAssetVO assetVO: assetList) {
-			System.err.println("assetVO.getAssName(): " + assetVO.getAssName());
-			System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-			System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-			System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-			System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-		}
-		
-		return assetList;
+		return egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
 	}
 
 	@Override
