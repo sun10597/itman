@@ -28,4 +28,8 @@ public class EgovItmanMemberDAO extends EgovAbstractMapper {
 	public EgovItmanGroupVO selectGroupByIdx(String groIdx) {
 		return selectOne("selectGroupByIdx", groIdx);
 	}
+
+	public int updateGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		return update("updateGroup", egovItmanGroupVO);
+	}
 }

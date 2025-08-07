@@ -39,4 +39,9 @@ public class EgovItmanMemberServiceImpl implements EgovItmanMemberService {
 		return egovItmanMemberDAO.selectGroupByIdx(groIdx);
 	}
 
+	@Override
+	public int updateGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		return egovItmanMemberDAO.updateGroup(egovItmanGroupVO);
+	}
+
 }

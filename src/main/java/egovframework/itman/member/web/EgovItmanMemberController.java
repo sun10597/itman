@@ -1,7 +1,10 @@
 package egovframework.itman.member.web;
 
+import java.io.File;
 import java.util.List;
+import java.util.UUID;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.auth.service.EgovItmanAuthProcService;
@@ -175,28 +179,45 @@ public class EgovItmanMemberController {
 	
 	@RequestMapping("/user/updateGroupProc.do")
 	public String updateGroupProc(
-			@RequestParam("groName") String groName,
-			@RequestParam("groNote") String groNote,
-			@RequestParam("groImg") String groImg) {
+			EgovItmanGroupVO egovItmanGroupVO,
+			HttpSession session,
+			Model model,
+			@RequestParam("image") MultipartFile file,
+            HttpServletRequest request,
+            RedirectAttributes rdab) throws Exception{
 		
-		return null;
+		String savedFileName = "";
+
+		if (!file.isEmpty()) {
+			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
+	        String uploadPath = request.getServletContext().getRealPath("/upload/group");
+	        File uploadDir = new File(uploadPath);
+	        if (!uploadDir.exists()) uploadDir.mkdirs();
+
+	        String originalFilename = file.getOriginalFilename();
+	        savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
+	        File target = new File(uploadPath, savedFileName);
+	        file.transferTo(target);
+	    }
+		
+		egovItmanGroupVO.setGroImg(savedFileName); // DB에는 파일명만 저장
+		
+		String groOwnerIDx = (String) session.getAttribute("memIdx");
+		egovItmanGroupVO.setGroOwnerIdx(groOwnerIDx);
+		String ip = EgovItmanIpUtil.getClientIP(request);
+		egovItmanGroupVO.setModIp(ip);
+
+		int result = egovItmanMemberService.updateGroup(egovItmanGroupVO);
+		model.addAttribute("result", result);
+				
+		if (result == 1) {
+			model.addAttribute("msg", "그룹이 성공적으로 수정되었습니다!");
+		} else if (result == 0){
+			model.addAttribute("msg", "수정이 실패되었습니다.");
+		}
+		
+		return "itman/common/msgAlertReload";
+		
 	}
-	
-//    @RequestMapping(value = "/user/updateGroupProc.do", method = RequestMethod.POST)
-//    public String updateGroupProc(@ModelAttribute GroupVO groupVO,
-//                                  @RequestParam(value = "image", required = false) MultipartFile imageFile,
-//                                  RedirectAttributes redirectAttributes) throws Exception {
-//        // 이미지가 있다면 파일 처리
-//        if (imageFile != null && !imageFile.isEmpty()) {
-//            String fileName = imageFile.getOriginalFilename();
-//            groupVO.setGroImg(fileName);
-//            // TODO: 파일 실제 저장 로직 필요
-//        }
-//
-//        groupService.updateGroup(groupVO); // 서비스에 VO 통째로 전달
-//
-//        redirectAttributes.addFlashAttribute("message", "수정 완료되었습니다.");
-//        return "redirect:/mypage.do";
-//    }
 }
 	

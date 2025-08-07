@@ -51,4 +51,12 @@
 		AND 
 			DEL_YN = 'N'
 	</select>
+	<update id="updateGroup" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">
+		UPDATE
+			ITM_GROUP
+        SET  
+         	GRO_NAME = #{groName}, GRO_NOTE = #{groNote}, GRO_IMG = #{groImg}, MOD_IDX = #{regIdx}, MOD_DATE = now(),  MOD_IP = #{modIp}
+		WHERE 
+			GRO_IDX = #{groIdx}
+	</update>
 </mapper>
