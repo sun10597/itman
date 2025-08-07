@@ -18,6 +18,7 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 
 	@Override
 	public List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO) {
+		
 		return egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
 	}
 
