@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <?php
     include "../_inc/dbconn.php";
@@ -45,6 +46,7 @@
 			<h2>자산 관리</h2>
 		</div>
 		<form action="./igProcess/assetWriteProc.do" method="post" id="frm" enctype="multipart/form-data">
+		<input type="hidden" name="groIdx" value="${groIdx}" />
 		<ul class="adminView Write">
 			<li>
 				<p class="tit">일련번호(ULID)</p>
@@ -53,8 +55,8 @@
 			<li>
 				<p class="tit">자산이미지</p>
 				<div class="cont filebox">
-					<label for="exFilename">파일찾기</label> 
-					<input type="file" name="file" id="exFilename" class="upload-hidden">
+					<label for="uploadFile">파일찾기</label> 
+					<input type="file" name="uploadFile" id="uploadFile" class="upload-hidden">
 					<input class="upload-name" id="showExFilename"  value="파일선택" disabled="disabled">
 					<input type="hidden" name="fileName" id="fileName" />
 				</div>
@@ -98,7 +100,7 @@
 			<li>
 				<p class="tit">사용직원 <span>*</span></p>
 				<input type="hidden" id= "empIdx" name="empIdx" value="" />
-				<p class="cont"><a onclick="window.open('../popup/searchPop.do', '직원등록팝업', 'width=500, height=335')" href="#none" class="popbtn">직원 선택</a><span class="name" id="emp_name" value=""></span></p>
+				<p class="cont"><a onclick="window.open('../popup/searchPop.do?groIdx=${groIdx}', '직원등록팝업', 'width=700, height=435')" href="#none" class="popbtn">직원 선택</a><span class="name" id="empName" value=""></span></p>
 			</li>
 		</ul>
 		
@@ -108,9 +110,9 @@
 				<p class="tit">구매처 </p>
 				<p class="cont">
 				<input style="display:none" id = "supIdx" name="supIdx" value="" />
-				<a onclick="window.open('../popup/supplierPop.do', '구매처팝업', 'width=500, height=335')" href="#none" class="popbtn">구매처 선택</a><span class="name" id="sup_name"></span></p>
+				<a onclick="window.open('../popup/supplierPop.do?groIdx=${groIdx}', '구매처팝업', 'width=500, height=335')" href="#none" class="popbtn">구매처 선택</a><span class="name" id="supName"></span></p>
 			
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do', '구매처팝업', 'width=500, height=335')" href="#none">구매처 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do?groIdx=${groIdx}', '구매처팝업', 'width=700, height=435')" href="#none">구매처 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">최초 구매일</p>
@@ -130,6 +132,13 @@
 	</form>
 	</div>
 	<%@ include file="../_inc/footer.jsp" %>
+	
+	<c:if test="${!empty msg }">
+		<script>
+			alert("${msg }");
+		</script>
+	</c:if>
+	
 </body>
 	<script>
 		function formSubmit(){
@@ -209,88 +218,88 @@
 			var assName = getSavedValue("assName");
 			$("#assName").val(assName);
 
-			$("#exFilename").on('change', function (e) {
-				e.preventDefault();
+// 			$("#uploadFile").on('change', function (e) {
+// 				e.preventDefault();
 				
-				var val = $("#upload-image").val();
-				if (val=="") {
-					alert("이미지 파일을 선택하여 주십시오.");
-					return false;
-				}
+// 				var val = $("#upload-image").val();
+// 				if (val=="") {
+// 					alert("이미지 파일을 선택하여 주십시오.");
+// 					return false;
+// 				}
 
-				var fd = new FormData($("#frm")[0]);
-				console.log(fd.get('file'));
-				fd.append("file",$("input[name=file]")[0].files[0]);
+// 				var fd = new FormData($("#frm")[0]);
+// 				console.log(fd.get('file'));
+// 				fd.append("file",$("input[name=file]")[0].files[0]);
 
-				$.ajax({
-					type : "post",
-					url : "./igProcess/formImgTemporarySave.do",
-					data: fd,
-					processData: false,
-					contentType: false,
-				})
-				.done(function(data){
-					sessionStorage.setItem("showExFilename", data);
-					$("#fileName").val(data);
-				})
-			  })
+// 				$.ajax({
+// 					type : "post",
+// 					url : "./igProcess/formImgTemporarySave.do",
+// 					data: fd,
+// 					processData: false,
+// 					contentType: false,
+// 				})
+// 				.done(function(data){
+// 					sessionStorage.setItem("showExFilename", data);
+// 					$("#fileName").val(data);
+// 				})
+// 			  })
 
 
-			$('#assCat').on('change', function () {
-				console.log("2");
-				console.log(<?=$group?>);
-				console.log($("#assCat").val());
-				console.log($("#empIdx").val());
-				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
-					$.ajax({
-					  url: "./igProcess/assetAutoULIDProc.do",
-					  type: 'POST',
-					  data: {
-						gro_idx: <?=$group?>,
-						ASS_CAT_IDX: $(this).val(),
-						empIdx:  $("#empIdx").val()
-					  },
-					  dataType: 'json',
-					  success: function(res) {
-						if (res.status === 'success') {
-						  console.log("생성된 ULID:", res.ulid);
-						  $("#ULID").val(res.ulid);
-						} else {
-						  alert('ULID 생성 실패: ' + res.message);
-						}
-					  },
-					  error: function(xhr, status, error) {
-						console.error('AJAX 오류:', status, error);
-					  }
-					});		
-				}
-        	})
+// 			$('#assCat').on('change', function () {
+// 				console.log("2");
+// 				console.log(<?=$group?>);
+// 				console.log($("#assCat").val());
+// 				console.log($("#empIdx").val());
+// 				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
+// 					$.ajax({
+// 					  url: "./igProcess/assetAutoULIDProc.do",
+// 					  type: 'POST',
+// 					  data: {
+// 						gro_idx: <?=$group?>,
+// 						ASS_CAT_IDX: $(this).val(),
+// 						empIdx:  $("#empIdx").val()
+// 					  },
+// 					  dataType: 'json',
+// 					  success: function(res) {
+// 						if (res.status === 'success') {
+// 						  console.log("생성된 ULID:", res.ulid);
+// 						  $("#ULID").val(res.ulid);
+// 						} else {
+// 						  alert('ULID 생성 실패: ' + res.message);
+// 						}
+// 					  },
+// 					  error: function(xhr, status, error) {
+// 						console.error('AJAX 오류:', status, error);
+// 					  }
+// 					});		
+// 				}
+//         	})
 			
-			$('#empIdx').on('change', function () {
-				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
-					$.ajax({
-					  url: "./igProcess/assetAutoULIDProc.do",
-					  type: 'POST',
-					  data: {
-						gro_idx: <?=$group?>,
-						ASS_CAT_IDX: $("#assCat").val(),
-						empIdx:  $("#empIdx").val()
-					  },
-					  dataType: 'json',
-					  success: function(res) {
-						if (res.status === 'success') {
-						  console.log("생성된 ULID:", res.ulid);
-						  $("#ULID").val(res.ulid);
-						} else {
-						  alert('ULID 생성 실패: ' + res.message);
-						}
-					  },
-					  error: function(xhr, status, error) {
-						console.error('AJAX 오류:', status, error);
-					  }
-					});		
-				}
-        	})
+// 			$('#empIdx').on('change', function () {
+// 				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
+// 					$.ajax({
+// 					  url: "./igProcess/assetAutoULIDProc.do",
+// 					  type: 'POST',
+// 					  data: {
+// 						gro_idx: <?=$group?>,
+// 						ASS_CAT_IDX: $("#assCat").val(),
+// 						empIdx:  $("#empIdx").val()
+// 					  },
+// 					  dataType: 'json',
+// 					  success: function(res) {
+// 						if (res.status === 'success') {
+// 						  console.log("생성된 ULID:", res.ulid);
+// 						  $("#ULID").val(res.ulid);
+// 						} else {
+// 						  alert('ULID 생성 실패: ' + res.message);
+// 						}
+// 					  },
+// 					  error: function(xhr, status, error) {
+// 						console.error('AJAX 오류:', status, error);
+// 					  }
+// 					});		
+// 				}
+//         	})
 
 		 	/*const changeLocation = document.querySelector("#loc_name");
 

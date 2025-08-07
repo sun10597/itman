@@ -5,13 +5,33 @@
 	<select id="selectAssetList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
 	
 			SELECT
-				* 
-			FROM 
-				ITM_ASSET
-			WHERE
-				GRO_IDX = #{groIdx}
-			AND DEL_YN = 'N'
+		        ASS.*,
+		        ASS_CAT.ASS_CAT_NAME AS assCatName,
+		        STA.STA_NAME AS staName,
+		        EMP.EMP_NAME AS empName,
+		        LOC.LOC_NAME AS locName,
+		        SUP.SUP_NAME AS supName
+		    FROM 
+		    	ITM_ASSET ASS
+		    LEFT JOIN ITM_ASSET_CATEGORY ASS_CAT ON ASS.ASS_CAT_IDX = ASS_CAT.ASS_CAT_IDX
+		    LEFT JOIN ITM_STATE STA ON ASS.STA_IDX = STA.STA_IDX
+		    LEFT JOIN ITM_EMPLOYE EMP ON ASS.EMP_IDX = EMP.EMP_IDX
+		    LEFT JOIN ITM_LOCATION LOC ON ASS.LOC_IDX = LOC.LOC_IDX
+		    LEFT JOIN ITM_SUPPLIER SUP ON ASS.SUP_IDX = SUP.SUP_IDX
+		    WHERE
+		    	ASS.GRO_IDX = #{groIdx}
+		    AND ASS.DEL_YN = 'N'
 				
 	</select>
+	
+	<insert id="insertAsset" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">
+		
+		INSERT INTO
+			ITM_ASSET
+			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE)
+		VALUES
+			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image})
+		
+	</insert>
 
 </mapper>

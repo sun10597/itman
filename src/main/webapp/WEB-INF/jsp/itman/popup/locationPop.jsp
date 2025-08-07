@@ -64,7 +64,7 @@
 
 	<div id="popup">
 		<div class="pop_tit">
-			<p class="title"></p>
+			<p class="title">위치 찾기</p>
 		</div>
 		<div class="pop_cont">
 			<ul class="contEdit">
@@ -81,7 +81,7 @@
 				<c:forEach var="locationVO" items="${locationList }">
 					<li>
 						<a href="javascript:onClick(${locationVO.locIdx });">
-						<span class="tit" id=locName${locationVO.locIdx }>
+						<span class="tit" id="locName${locationVO.locIdx }">
 						${locationVO.locName } / ${locationVO.locCode }
 						</a>
 					</li>

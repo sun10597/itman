@@ -4,6 +4,7 @@ import javax.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 
+import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberService;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
@@ -31,6 +32,21 @@ public class EgovItmanMemberServiceImpl implements EgovItmanMemberService {
 	@Override
 	public int updateDelYn(String memIdx) {
 		return egovItmanMemberDAO.updateDelYn(memIdx);
+	}
+
+	@Override
+	public EgovItmanGroupVO selectGroupByIdx(String groIdx) {
+		return egovItmanMemberDAO.selectGroupByIdx(groIdx);
+	}
+
+	@Override
+	public int updateGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		return egovItmanMemberDAO.updateGroup(egovItmanGroupVO);
+	}
+
+	@Override
+	public int updateGroupDelYn(EgovItmanGroupVO groupVO) {
+		return egovItmanMemberDAO.updateGroupDelYn(groupVO);
 	}
 
 }

@@ -20,5 +20,10 @@ public class EgovItmanSupplierServiceImpl implements EgovItmanSupplierService{
 	public List<EgovItmanSupplierVO> selectSupplierList(EgovItmanGroupVO egovItmanGroupVO) {
 		return egovItmanSupplierDAO.selectSupplierList(egovItmanGroupVO);
 	}
+
+	@Override
+	public int insertSupplier(EgovItmanSupplierVO egovItmanSupplierVO) {
+		return egovItmanSupplierDAO.insertSupplier(egovItmanSupplierVO);
+	}
 	
 }

@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
@@ -102,9 +103,16 @@ public class EgovItmanGroupController {
 	}
 
 	@RequestMapping("/popup/addGroup.do")
-	public String addGroup() {
-
-		return "itman/popup/addGroup";
+	public String addGroup(
+			HttpSession hsession,
+			RedirectAttributes rdab) {
+		String memIdx = (String) hsession.getAttribute("memIdx");
+        if (memIdx != null) {
+            return "itman/popup/addGroup";
+        } else {
+        	rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");
+			return "redirect:/user/login.do";
+        }
 	}
 
 	@RequestMapping("/popup/ppProcess/addGroupProc.do")
@@ -113,7 +121,8 @@ public class EgovItmanGroupController {
 			HttpSession session,
 			Model model,
 			@RequestParam("uploadFile") MultipartFile file,
-            HttpServletRequest request) throws Exception{
+            HttpServletRequest request
+            ) throws Exception{
 		
 		String savedFileName = "";
 

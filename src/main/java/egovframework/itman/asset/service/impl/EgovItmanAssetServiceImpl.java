@@ -18,6 +18,7 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 
 	@Override
 	public List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO) {
+		
 		return egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
 	}
 
@@ -25,5 +26,10 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO) {
 		List<EgovItmanAssetVO> assetList = egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
 		return assetList.size();
+	}
+
+	@Override
+	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.insertAsset(egovItmanAssetVO);
 	}
 }

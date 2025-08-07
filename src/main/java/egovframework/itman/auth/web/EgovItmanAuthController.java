@@ -4,6 +4,7 @@ import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.member.service.EgovItmanMemberVO;
 
@@ -65,8 +66,15 @@ public class EgovItmanAuthController {
 	}
 	
 	@RequestMapping("/user/changePass.do")
-	public String changePass() {
-		
+	public String changePass(
+			RedirectAttributes rdab,
+			HttpSession hsession) {
+		String memIdx = (String) hsession.getAttribute("memIdx");
+		 if (memIdx == null) {
+	           	rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");
+				return "redirect:/user/login.do";
+	        } else {
 		return "itman/user/changePass";
+	        }
 	}
 }

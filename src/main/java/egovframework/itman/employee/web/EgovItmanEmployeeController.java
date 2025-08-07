@@ -20,9 +20,14 @@ import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
+import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Controller
 public class EgovItmanEmployeeController {
+	
+	@Resource(name = "egovItmanEmployeeService")
+	EgovItmanEmployeeService egovItmanEmployeeService;
 
     @Resource(name = "egovItmanEmployeeService")
     private EgovItmanEmployeeService egovItmanEmployeeService;
@@ -185,4 +190,24 @@ public String stateWriteProc(@ModelAttribute("stateVO") EgovItmanEmployeeStateVO
 
 
     // --- 여기서부터 필요하면 추가 기능 구현 ---
+	@RequestMapping("ingroup/emploList.do")
+	public String emploList(@RequestParam("groIdx") String groIdx, Model model) {
+		
+		// groIdx -> service -> model
+		return "itman/ingroup/emploList";
+	}
+	
+	@RequestMapping("popup/searchPop.do")
+	public String searchPop(
+			@RequestParam("groIdx") String groIdx,
+			Model model
+			) {
+		
+		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
+		egovItmanGroupVO.setGroIdx(groIdx);
+		List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeService.selectEmployeeList(egovItmanGroupVO);
+		model.addAttribute("employeeList", employeeList);
+		
+		return "itman/popup/searchPop";
+	}
 }

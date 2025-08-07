@@ -80,29 +80,29 @@
 		<div class="tit_search">
 			<h2>자산 관리</h2>
 			<form id="frmSubmit" method="get" action="assetList.do" >
-				<p class="list_search">
-					<select name="rangeOption">
-						<option value="all" <? if($_GET['rangeOption'] == 'all'){ ?> selected <? } ?>>전체</option>
-						<option value="ASS_ULID" <? if($_GET['rangeOption'] == 'ASS_ULID'){ ?> selected <? } ?>>일련번호</option>
-						<option value="ASS_NAME" <? if($_GET['rangeOption'] == 'ASS_NAME'){ ?> selected <? } ?>>자산명</option>
-						<option value="ASS_CAT_NAME" <? if($_GET['rangeOption'] == 'ASS_CAT_NAME'){ ?> selected <? } ?>>분류</option>
-					</select>
-					<input type="hidden" value=<?= $post_num ?> name="post_num">
-					<input type="text" name="sch_word"  value="<? echo $_GET['sch_word']; ?>" placeholder="검색어를 입력해주세요.">
-					<!-- <a href="javascript:frm.submit()" class="dark_btn"></a>  -->
-					<!-- 임시 생성 -->
-					<input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;"></input>
-				</p>
+<!-- 				<p class="list_search"> -->
+<!-- 					<select name="rangeOption"> -->
+<!-- 						<option value="all" <? if($_GET['rangeOption'] == 'all'){ ?> selected <? } ?>>전체</option> -->
+<!-- 						<option value="ASS_ULID" <? if($_GET['rangeOption'] == 'ASS_ULID'){ ?> selected <? } ?>>일련번호</option> -->
+<!-- 						<option value="ASS_NAME" <? if($_GET['rangeOption'] == 'ASS_NAME'){ ?> selected <? } ?>>자산명</option> -->
+<!-- 						<option value="ASS_CAT_NAME" <? if($_GET['rangeOption'] == 'ASS_CAT_NAME'){ ?> selected <? } ?>>분류</option> -->
+<!-- 					</select> -->
+<!-- 					<input type="hidden" value=<?= $post_num ?> name="post_num"> -->
+<%-- 					<input type="text" name="sch_word"  value="<? echo $_GET['sch_word']; ?>" placeholder="검색어를 입력해주세요."> --%>
+<!-- 					<a href="javascript:frm.submit()" class="dark_btn"></a>  -->
+<!-- 					임시 생성 -->
+<!-- 					<input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;"></input> -->
+<!-- 				</p> -->
 		</div>
 		<div class="num_list">
 			<p class="total">총 <span><?= $count; ?></span>건의 결과가 있습니다.</p>
 			<p class="view">
-				<select id="pageCount" name="pageCount" >
-					<option value="" <? if($_GET['pageCount'] == ''){ ?> selected <? } ?>>페이지 설정</option>
-					<option value="10" <? if($_GET['pageCount'] == '10'){ ?> selected <? } ?>>10개씩보기</option>
-					<option value="20" <? if($_GET['pageCount'] == '20'){ ?> selected <? } ?>>20개씩보기</option>
-					<option value="40" <? if($_GET['pageCount'] == '40'){ ?> selected <? } ?>>40개씩보기</option>
-				</select>
+<!-- 				<select id="pageCount" name="pageCount" > -->
+<!-- 					<option value="" <? if($_GET['pageCount'] == ''){ ?> selected <? } ?>>페이지 설정</option> -->
+<!-- 					<option value="10" <? if($_GET['pageCount'] == '10'){ ?> selected <? } ?>>10개씩보기</option> -->
+<!-- 					<option value="20" <? if($_GET['pageCount'] == '20'){ ?> selected <? } ?>>20개씩보기</option> -->
+<!-- 					<option value="40" <? if($_GET['pageCount'] == '40'){ ?> selected <? } ?>>40개씩보기</option> -->
+<!-- 				</select> -->
 			</p>
 		</div>
 		</form>
@@ -134,44 +134,63 @@
 					<p class="p_pay">가격(원)</p>
 				</li>
 
-                <?php 
-					$row_index = 0;
-                    while($row = (mysqli_fetch_array($query))) {
-                ?>
-                <c:forEach var="vo" items="${assetList }">
-					<li onclick="location.href='assetsView.do?ASS_IDX=<?= $row['ASS_IDX']; ?>'">
-					<li onclick="location.href='assetsView.do?ASS_IDX=${vo.assIdx}'">
-						<p class="num"><?=($count - ($page - 1) * $page_per_result - $row_index)?></p>
-						<p class="img"><span><img src="../upload/assetImg/<?= $row['IMAGE']?>" onerror = "this.src='../_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
-						<p class="num"><?= $row['ASS_ULID']; ?></p>
-						<p class="tit"><?= $row['ASS_NAME']; ?></p>
-						<p class="cate"><?= $row['ASS_CAT_NAME']; ?></p>
-						<p class="stat"><?= $row['STA_NAME']; ?></p>
+                <c:forEach var="assetVO" items="${assetList }" varStatus="status">
+					<li onclick="location.href='assetsView.do?ASS_IDX=${assetVO.assIdx}'">
+						<p class="num">${status.count }</p>
+						<p class="img"><span><img src="<c:url value='/upload/asset/${assetVO.image }'/>" onerror = "this.src='../itman_static/_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
+						<p class="num">${assetVO.assUlid }</p>
+						<p class="tit">${assetVO.assName }</p>
+						<p class="cate">${assetVO.assCatName }</p>
+						<p class="stat">${assetVO.staName }</p>
 						<div class="nameLoc">
-							<p class="name"><?= $row['EMP_NAME']; ?></p>
-							<p class="loc"><?= $row['LOC_NAME']; ?></p>
+							<p class="name">${assetVO.empName }</p>
+							<p class="loc">${assetVO.locName }</p>
 						</div>
 						<div class="purInfo">
-							<p class="p_info"><?if($row['SUP_NAME']==''){?>
-							-<?}else{?><?=$row['SUP_NAME']?><?}?></p>
-							<p class="p_date"><?if($row['BUY_DATE']=='0000-00-00'){?>
-							-<?}else{?><?=$row['BUY_DATE']?><?}?> </p>
-							<p class="p_pay"><?if($row['PRICE']==''){?>
-							-<?}else{?><?=$row['PRICE']?><?}?></p>
+							<p class="p_info">
+								<c:choose>
+									<c:when test="${not empty assetVO.supName }">
+										${assetVO.supName }
+									</c:when>
+									<c:otherwise>
+										-
+									</c:otherwise>
+								</c:choose>
+							</p>
+							<p class="p_date">
+								<c:choose>
+									<c:when test="${not empty assetVO.buyDate }">
+										${assetVO.buyDate }
+									</c:when>
+									<c:otherwise>
+										-
+									</c:otherwise>
+								</c:choose>
+							</p>
+							<p class="p_pay">
+								<c:choose>
+									<c:when test="${not empty assetVO.price }">
+										${assetVO.price }
+									</c:when>
+									<c:otherwise>
+										-
+									</c:otherwise>
+								</c:choose>
+							</p>
 						</div>
 					</li>
 				</c:forEach>
 
-                <?php $row_index++;} if($count == 0) { ?> 
+                <%--<?php $row_index++;} if($count == 0) { ?> 
                     <div style="text-align:center; margin-top:20px;">
                         일치하는 자료가 없습니다.
                     </div>    
-                <?php }?>
+                <?php }?> --%>
 				
 			</ul>
 		</div>
 
-		<p class="paging">
+		<%-- <p class="paging">
                 <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.'1'.'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word'] ;?>" class="prev end"><img src='../_img/first.png' alt='맨처음'></a>
                 <a href="<?php echo ($page <= 2) ? $_SERVER["PHP_SELF"].'?page=1'.'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word']: $_SERVER["PHP_SELF"].'?page='.($page-1).'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word'] ;?>" class="prev"><img src='../_img/prev.png' alt='이전으로'></a>
                 <?php for ($i = 1; $i <= $total_page ; $i++) {   ?>
@@ -179,7 +198,7 @@
                 <?php  }?>
                 <a href="<?= $total_page <= $page?$_SERVER["PHP_SELF"].'?page='.$total_page.'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word']:$_SERVER["PHP_SELF"].'?page='.($page+1).'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word'];?>" class="next"><img src='../_img/next.png' alt='다음으로'></a>
                 <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.$total_page.'&rangeOption='.$_GET['rangeOption'].'&sch_word='.$_GET['sch_word'] ;?>" class="next end"><img src='../_img/last.png' alt='맨마지막'></a>
-            </p>
+            </p>--%>
 	</div>
 	<%@ include file="../_inc/footer.jsp" %>
 </body>

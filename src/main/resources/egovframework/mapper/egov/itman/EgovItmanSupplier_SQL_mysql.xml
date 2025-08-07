@@ -13,5 +13,15 @@
 			AND DEL_YN = 'N'
 				
 	</select>
+	
+	<insert id="insertSupplier" parameterType="egovframework.itman.supplier.service.EgovItmanSupplierVO">
+		
+		INSERT INTO
+			ITM_SUPPLIER
+			(GRO_IDX, SUP_NAME, SUP_BNUM, SUP_MAIL, SUP_TEL, REG_DATE, REG_IDX, SUP_MEMO)
+		VALUES
+			(#{groIdx}, #{supName}, #{supBnum}, #{supMail}, #{supTel}, NOW(), #{regIdx}, #{supMemo})
+		
+	</insert>
 
 </mapper>
