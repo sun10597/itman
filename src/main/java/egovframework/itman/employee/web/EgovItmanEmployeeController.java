@@ -29,9 +29,6 @@ public class EgovItmanEmployeeController {
 	@Resource(name = "egovItmanEmployeeService")
 	EgovItmanEmployeeService egovItmanEmployeeService;
 
-    @Resource(name = "egovItmanEmployeeService")
-    private EgovItmanEmployeeService egovItmanEmployeeService;
-
     // ========================================
     // 직원 목록 조회 (페이징)
     // ========================================
@@ -190,13 +187,6 @@ public String stateWriteProc(@ModelAttribute("stateVO") EgovItmanEmployeeStateVO
 
 
     // --- 여기서부터 필요하면 추가 기능 구현 ---
-	@RequestMapping("ingroup/emploList.do")
-	public String emploList(@RequestParam("groIdx") String groIdx, Model model) {
-		
-		// groIdx -> service -> model
-		return "itman/ingroup/emploList";
-	}
-	
 	@RequestMapping("popup/searchPop.do")
 	public String searchPop(
 			@RequestParam("groIdx") String groIdx,

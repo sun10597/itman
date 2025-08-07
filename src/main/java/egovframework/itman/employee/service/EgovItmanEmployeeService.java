@@ -17,4 +17,6 @@ public interface EgovItmanEmployeeService {
     void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception;
     void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception;
     void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception;
+
+	List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO);
 }
