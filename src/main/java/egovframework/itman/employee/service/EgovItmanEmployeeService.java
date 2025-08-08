@@ -25,4 +25,16 @@ public interface EgovItmanEmployeeService {
     void insertEmplo(EgovItmanEmployeeVO emploVO) throws Exception;
 
 	List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO);
+
+    EgovItmanEmployeeVO selectEmploView(String empIdx) throws Exception;
+    
+    List<?> selectEmploAssetList(String empIdx) throws Exception;
+    void updateEmploNum(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploName(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploMail(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploTel(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploDivision(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploPos(EgovItmanEmployeeVO emploVO) throws Exception;
+    void updateEmploState(EgovItmanEmployeeVO emploVO) throws Exception;
+    void deleteEmplo(EgovItmanEmployeeVO emploVO) throws Exception;
 }
