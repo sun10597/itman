@@ -24,4 +24,8 @@ public class EgovItmanSupplierDAO extends EgovAbstractMapper{
 		return selectOne("egovItmanSupplierDAO.selectSupplierCount", paramMap);
 	}
 
+	public int updateSupplier(EgovItmanSupplierVO egovItmanSupplierVO) {
+		return update("updateSupplier",egovItmanSupplierVO);
+	}
+
 }

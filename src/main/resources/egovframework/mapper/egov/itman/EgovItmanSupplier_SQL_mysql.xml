@@ -38,7 +38,14 @@
 	</if>
 	ORDER BY SUP_IDX DESC
     
-    LIMIT #{start}, #{pageResult}
+    <choose>
+    	<when test="start != null and pageResult != null">
+      		LIMIT #{start}, #{pageResult}
+    	</when>
+	    <otherwise>
+    		LIMIT 0, 10
+    	</otherwise>
+	</choose>
 </select>
 	<insert id="insertSupplier" parameterType="egovframework.itman.supplier.service.EgovItmanSupplierVO">
 		
@@ -72,5 +79,21 @@
         </choose>
     </if>
 </select>
-
+<update id="updateSupplier"  parameterType="egovframework.itman.supplier.service.EgovItmanSupplierVO">
+	UPDATE 
+		ITM_SUPPLIER
+	<set>
+    	SUP_NAME = #{supName},
+    	SUP_BNUM = #{supBnum},
+    	SUP_MAIL = #{supMail},
+    	SUP_TEL = #{supTel},
+    	SUP_MEMO = #{supMemo},
+    	MOD_DATE = now(),
+    	MOD_IDX = #{regIdx}
+  	</set>
+  	WHERE 
+  		SUP_IDX = #{supIdx}  
+    AND 
+    	GRO_IDX = #{groIdx}  
+</update>
 </mapper>

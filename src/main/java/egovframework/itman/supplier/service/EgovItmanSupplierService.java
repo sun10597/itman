@@ -13,4 +13,6 @@ public interface EgovItmanSupplierService {
 
 	int selectSupplierCount(Map<String, Object> paramMap);
 
+	int updateSupplier(EgovItmanSupplierVO egovItmanSupplierVO);
+
 }
