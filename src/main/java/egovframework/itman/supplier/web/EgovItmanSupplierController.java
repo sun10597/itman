@@ -1,6 +1,8 @@
 package egovframework.itman.supplier.web;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
@@ -31,19 +33,51 @@ public class EgovItmanSupplierController {
 	public String buyList(EgovItmanGroupVO egovItmanGroupVO,
 			EgovItmanMemberVO egovItmanMemberVO,
 			HttpSession session,
-			Model model
-			) {
+			Model model,
+			@RequestParam(value="search", required=false, defaultValue="all") String search,
+			@RequestParam(value="like", required=false, defaultValue="") String like,
+			@RequestParam(value="page", required=false, defaultValue="1") int page) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
+		
+		//그룹조회
 		egovItmanMemberVO.setMemIdx(memIdx);
+		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
+		//긃 이미지 조회
 		egovItmanGroupVO.setGroIdx(groIdx);
 		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
 		model.addAttribute("groupImage", groupImage);
 		
+		//페이징
+		int pageResult = 10;                       
+		int start = (page - 1) * pageResult;
+		
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		paramMap.put("search", search);
+		paramMap.put("like", like);
+		paramMap.put("start", start);
+		paramMap.put("pageResult", pageResult);
+		  
+		int count = egovItmanSupplierService.selectSupplierCount(paramMap);
+		int totalPage = (int) Math.ceil((double) count / pageResult);
+		
+		//구매처 리스트 조회 및 검색
+	    List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
+	    model.addAttribute("supplierList", supplierList);
+	    
+	    
+	    model.addAttribute("count", count);
+	    model.addAttribute("page", page);
+	    model.addAttribute("pageResult", pageResult);
+	    model.addAttribute("totalPage", totalPage);
+	    model.addAttribute("search", search);
+	    model.addAttribute("like", like);
+	    
 		return "itman/ingroup/buyList";
 	}
 	
@@ -83,18 +117,18 @@ public class EgovItmanSupplierController {
 		return "itman/common/msgAlertReload";
 	}
 	
-	@RequestMapping("popup/supplierPop.do")
-	public String supplierPop(
-			EgovItmanGroupVO egovItmanGroupVO,
-			Model model,
-			HttpSession session
-			) {
-		
-		String groIdx = (String) session.getAttribute("groIdx");
-		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
-		model.addAttribute("supplierList", supplierList);
-		
-		return "itman/popup/supplierPop";
-	}
+//	@RequestMapping("popup/supplierPop.do")
+//	public String supplierPop(
+//			EgovItmanGroupVO egovItmanGroupVO,
+//			Model model,
+//			HttpSession session
+//			) {
+//		
+//		String groIdx = (String) session.getAttribute("groIdx");
+//		egovItmanGroupVO.setGroIdx(groIdx);
+//		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
+//		model.addAttribute("supplierList", supplierList);
+//		
+//		return "itman/popup/supplierPop";
+//	}
 }

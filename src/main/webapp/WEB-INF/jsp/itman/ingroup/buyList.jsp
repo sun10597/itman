@@ -41,21 +41,20 @@
 					<p class="tel">연락처</p>
 					<p class="editDel">관리</p>
 				</li>
-				<c:forEach var="row" items="${list}" varStatus="status">
+				<c:forEach var="row" items="${supplierList}" varStatus="status">
    	 				<li>
-   	 					<p class="num">${count - ((page - 1) * pagePerResult + status.index)}</p>
-        				<p class="tit">${row.SUP_NAME}</p>
-        				<p class="bnum">${row.SUP_BNUM}</p>
-			        	<p class="mail">${empty row.SUP_MAIL ? '-' : row.SUP_MAIL}</p>
-        				<p class="tel">${empty row.SUP_TEL ? '-' : row.SUP_TEL}</p>
+   	 					<p class="num">${(page - 1) * pageResult + status.index + 1}</p>
+        				<p class="tit">${row.supName}</p>
+        				<p class="bnum">${row.supBnum}</p>
+			        	<p class="mail">${empty row.supMail ? '-' : row.supMail}</p>
+        				<p class="tel">${empty row.supTel ? '-' : row.supTel}</p>
         				<p class="editDel">
-            				<a onclick="window.open('../popup/contEditItmSupplier.do?idx=${row.SUP_IDX}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="edit">수정</a>
-    				        <a onclick="window.open('../popup/listDelete.do?id=buy_del&target=${row.SUP_IDX}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="del">삭제</a>
+            				<a onclick="window.open('../popup/contEditItmSupplier.do?idx=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=buy_del&target=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="del">삭제</a>
         				</p>
     			</li>
 				</c:forEach>
 			</ul>
-			<c:if test="${empty list}">
+			<c:if test="${empty supplierList}">
               	<div style="text-align:center; margin-top:20px;">일치하는 자료가 없습니다.</div>
 			</c:if>
 		</div>
