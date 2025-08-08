@@ -46,15 +46,15 @@ public class EgovItmanEmployeeController {
     		) throws Exception {
 
     	String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
     	String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
-		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
-    	
 		searchVO.setGroIdx(groIdx);
     	
         PaginationInfo paginationInfo = new PaginationInfo();
@@ -231,14 +231,14 @@ public class EgovItmanEmployeeController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
 		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
-		
-		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
 		
 		return "itman/ingroup/eStatList";
 	}

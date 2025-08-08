@@ -58,19 +58,18 @@ public class EgovItmanAssetController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
 		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
 		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
-		
-		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
 		model.addAttribute("assetList", assetList);
-		
 		
 		return "itman/ingroup/assetList";
 	}
@@ -150,23 +149,17 @@ public class EgovItmanAssetController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
 		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
-		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
-		
 		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
 		model.addAttribute("assetVO", assetVO);
-		
-		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
-		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
 		
 		return "itman/ingroup/assetView";
 	}
