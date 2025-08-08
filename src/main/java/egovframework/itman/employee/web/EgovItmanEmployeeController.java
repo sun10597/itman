@@ -1,6 +1,7 @@
 package egovframework.itman.employee.web;
 
 import java.util.List;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
@@ -17,9 +18,7 @@ import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
-import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
-
+import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
@@ -38,19 +37,19 @@ public class EgovItmanEmployeeController {
     // ========================================
 	@RequestMapping("/ingroup/emploList.do")
 	public String selectEmploList(
-	    @ModelAttribute("searchVO") EgovItmnaEmployeeSearchVO searchVO, 
+	    @ModelAttribute("searchVO") EgovItmanEmployeeSearchVO searchVO, 
 	    HttpSession session,
+	    EgovItmanGroupVO egovItmanGroupVO,
+	    EgovItmanMemberVO egovItmanMemberVO,
 	    Model model
 	) throws Exception {
 	    String groIdx = (String) session.getAttribute("groIdx");
 	    String memIdx = (String) session.getAttribute("memIdx");
 
-    	String groIdx = (String) session.getAttribute("groIdx");
 		egovItmanGroupVO.setGroIdx(groIdx);
 		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
 		model.addAttribute("groupVO", groupVO);
 		
-    	String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
@@ -67,13 +66,13 @@ public class EgovItmanEmployeeController {
 
 	    searchVO.setGroIdx(groIdx);
 	    
-	    PaginationInfo paginationInfo = new PaginationInfo();
-	    paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
-	    paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
-	    paginationInfo.setPageSize(searchVO.getPageSize());
-	    searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
-	    searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
-	    searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
+//	    PaginationInfo paginationInfo = new PaginationInfo();
+//	    paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+//	    paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
+//	    paginationInfo.setPageSize(searchVO.getPageSize());
+//	    searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+//	    searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
+//	    searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
 
 	    List<?> resultList = egovItmanEmployeeService.selectEmploList(searchVO);
 	    int totCnt = egovItmanEmployeeService.selectEmploListTotCnt(searchVO);

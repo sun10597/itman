@@ -10,12 +10,11 @@ import org.springframework.stereotype.Service;
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import egovframework.itman.position.service.EgovItmanPositionService;
 
 @Service("egovItmanEmployeeService")
@@ -32,12 +31,12 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 	EgovItmanPositionService egovItmanPositionService;
 
     @Override
-    public List<?> selectEmploList(EgovItmnaEmployeeSearchVO searchVO) throws Exception {
+    public List<?> selectEmploList(EgovItmanEmployeeSearchVO searchVO) throws Exception {
         return egovItmanEmployeeDAO.selectEmploList(searchVO);
     }
 
     @Override
-    public int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) throws Exception {
+    public int selectEmploListTotCnt(EgovItmanEmployeeSearchVO searchVO) throws Exception {
         return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
     }
     

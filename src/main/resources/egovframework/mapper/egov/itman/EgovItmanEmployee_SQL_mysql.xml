@@ -16,7 +16,7 @@
 				
 	</select>
 
-	<select id="selectEmploList" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="egovMap">
+	<select id="selectEmploList" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeSearchVO" resultType="egovMap">
 		SELECT
 			A.EMP_IDX,
 			A.EMP_NUM,
@@ -51,7 +51,7 @@
 		
 	</select>
 	
-	<select id="selectEmploListTotCnt" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="int">
+	<select id="selectEmploListTotCnt" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeSearchVO" resultType="int">
 		SELECT
 			COUNT(*)
 		FROM
