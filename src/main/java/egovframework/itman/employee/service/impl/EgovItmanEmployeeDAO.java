@@ -1,24 +1,25 @@
 package egovframework.itman.employee.service.impl;
 
 import java.util.List;
+
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
 import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Repository("egovItmanEmployeeDAO")
 public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
 
-    public List<?> selectEmploList(EgovItmnaEmployeeSearchVO searchVO) {
+    public List<?> selectEmploList(EgovItmanEmployeeSearchVO searchVO) {
         return selectList("egovItmanEmployeeDAO.selectEmploList", searchVO);
     }
 
-    public int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) {
+    public int selectEmploListTotCnt(EgovItmanEmployeeSearchVO searchVO) {
         return (Integer) selectOne("egovItmanEmployeeDAO.selectEmploListTotCnt", searchVO);
     }
 

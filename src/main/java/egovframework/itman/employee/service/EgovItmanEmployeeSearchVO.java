@@ -19,7 +19,7 @@ import egovframework.com.cmm.ComDefaultVO; // DefaultVO 대신 ComDefaultVO를 �
  * </pre>
  */
 // ComDefaultVO를 상속받도록 변경합니다.
-public class EgovItmnaEmployeeSearchVO extends ComDefaultVO {
+public class EgovItmanEmployeeSearchVO extends ComDefaultVO {
 
     private static final long serialVersionUID = 1L;
 
