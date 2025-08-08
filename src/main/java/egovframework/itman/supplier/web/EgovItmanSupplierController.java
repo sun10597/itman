@@ -20,7 +20,8 @@ public class EgovItmanSupplierController {
 	
 	@Resource(name = "egovItmanSupplierService")
 	EgovItmanSupplierService egovItmanSupplierService;
-
+	
+	//조회
 	@RequestMapping("ingroup/buyList.do")
 	public String buyList(@RequestParam("groIdx") String groIdx, Model model) {
 		
@@ -28,6 +29,7 @@ public class EgovItmanSupplierController {
 		return "itman/ingroup/buyList";
 	}
 	
+	//추가
 	@RequestMapping("popup/contWriteItmSupplier.do")
 	public String contWiteItmSupplier(
 			@RequestParam("groIdx") String groIdx,
@@ -38,7 +40,7 @@ public class EgovItmanSupplierController {
 		
 		return "itman/popup/contWriteItmSupplier";
 	}
-	
+	//추가Proc
 	@RequestMapping("popup/ppProcess/writeItmSupplierProc.do")
 	public String writeItmSupplierProc(
 			EgovItmanSupplierVO egovItmanSupplierVO,
