@@ -2,6 +2,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -16,7 +19,7 @@
     </div>
     
     <%-- modelAttribute="emploVO"와 VO의 필드명을 매칭합니다 --%>
-    <form:form id="writeForm" name="writeForm" method="post" action="/ingroup/emploWriteProc.do" modelAttribute="emploVO">
+    <form:form id="writeForm" name="writeForm" method="post" action="${ctx }/ingroup/emploWriteProc.do" modelAttribute="emploVO">
         <form:hidden path="groIdx" />
         <ul class="adminView Write">
             <li>
