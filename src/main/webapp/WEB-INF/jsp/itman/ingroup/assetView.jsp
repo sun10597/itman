@@ -82,7 +82,8 @@
 			<h2>자산 관리</h2>
 		</div>
 		<!-- 글삭제 -->
-		<p class="delContent"><a onclick="window.open('<?='../popup/asset/contAssetDel.php?ass_idx='.$row['ASS_IDX']?>', '삭제팝업', 'width=500, height=300')" href="#none"><img src="../_img/del_view.png"></a></p>
+<%-- 		<p class="delContent"><a onclick="window.open('<?='../popup/asset/contAssetDel.php?ass_idx='.$row['ASS_IDX']?>', '삭제팝업', 'width=500, height=300')" href="#none"><img src="../itman_static/_img/del_view.png"></a></p> --%>
+		<p class="delContent"><a onclick="window.open('<c:url value="../popup/asset/contAssetDel.do?assIdx=${assetVO.assIdx }"/>', '삭제팝업', 'width=500, height=300')" href="#none"><img src="../itman_static/_img/del_view.png"></a></p>
 
 		<div class="viewTop">
 			<div class="img">

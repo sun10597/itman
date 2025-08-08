@@ -45,15 +45,25 @@ public class EgovItmanEmployeeController {
 	    String groIdx = (String) session.getAttribute("groIdx");
 	    String memIdx = (String) session.getAttribute("memIdx");
 
-	    EgovItmanMemberVO egovItmanMemberVO = new EgovItmanMemberVO();
-	    egovItmanMemberVO.setMemIdx(memIdx);
-	    List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
-	    model.addAttribute("groupList", groupList);
-	    
-	    EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-	    egovItmanGroupVO.setGroIdx(groIdx);
-	    String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-	    model.addAttribute("groupImage", groupImage);
+    	String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
+    	String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		searchVO.setGroIdx(groIdx);
+    	
+        PaginationInfo paginationInfo = new PaginationInfo();
+        paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+        paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
+        paginationInfo.setPageSize(searchVO.getPageSize());
+        searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+        searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
+        searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
 
 	    searchVO.setGroIdx(groIdx);
 	    
@@ -230,14 +240,14 @@ public class EgovItmanEmployeeController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
 		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
-		
-		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
 		
 		return "itman/ingroup/eStatList";
 	}
