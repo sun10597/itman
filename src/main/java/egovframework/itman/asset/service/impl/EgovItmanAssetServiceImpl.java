@@ -1,6 +1,7 @@
 package egovframework.itman.asset.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
@@ -36,5 +37,10 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	@Override
 	public EgovItmanAssetVO selectAsset(String assIdx) {
 		return egovItmanAssetDAO.selectAsset(assIdx);
+	}
+
+	@Override
+	public int deleteAsset(Map<String, Object> params) {
+		return egovItmanAssetDAO.deleteAsset(params);
 	}
 }
