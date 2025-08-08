@@ -19,7 +19,7 @@ public class EgovItmanGroupDAO extends EgovAbstractMapper {
 		return insert("egovItmanGroupDAO.insertGroup", egovItmanGroupVO);
 	}
 
-	public String selectGroupImage(EgovItmanGroupVO egovItmanGroupVO) {
-		return selectOne("egovItmanGroupDAO.selectGroupImage", egovItmanGroupVO);
+	public EgovItmanGroupVO selectGroup(EgovItmanGroupVO egovItmanGroupVO) {
+		return selectOne("egovItmanGroupDAO.selectGroup", egovItmanGroupVO);
 	}
 }
