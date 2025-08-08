@@ -7,7 +7,7 @@
 	<select id="selectEmployeeList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
 	
 			SELECT
-				* 
+				*
 			FROM 
 				ITM_EMPLOYE
 			WHERE
@@ -72,7 +72,8 @@
 			</if>
 		</if>
     </select>
-    <insert id="insertPosition" parameterType="egovframework.itman.employee.service.EgovItmanEmployeePositionVO">
+    
+<insert id="insertPosition" parameterType="egovframework.itman.employee.service.EgovItmanEmployeePositionVO">
     INSERT INTO ITM_POSITION (
         GRO_IDX,
         POS_NAME,
@@ -89,41 +90,128 @@
         NOW()
     )
 </insert>
-<insert id="insertDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
-    INSERT INTO ITM_DIVISION (
-        GRO_IDX,
-        DIV_NAME,
-        DIV_CODE,
-        USE_YN,
-        DEL_YN,
-        REG_IDX,
-        REG_DATE
-    ) VALUES (
-        #{groIdx},
-        #{divName},
-        #{divCode},
-        #{useYn},
-        'N',
-        #{regIdx},
-        NOW()
-    )
-</insert>
+ <insert id="insertDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
+        INSERT INTO ITM_DIVISION (
+            GRO_IDX,
+            DIV_CODE,
+            DIV_NAME,
+            DIV_YN,     
+            REG_DATE,
+            REG_IDX,
+            DEL_YN
+        ) VALUES (
+            #{groIdx},
+            #{divCode},
+            #{divName},
+            #{useYn},    
+            NOW(),
+            #{regIdx},
+            'N'
+        )
+    </insert>
 <insert id="insertState" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeStateVO">
     INSERT INTO ITM_EMP_STATE (
         GRO_IDX,
         EMP_ST_NAME,
         EMP_ST_CODE,
-        DEL_YN,
+        EMP_ST_YN,  DEL_YN,
         REG_IDX,
         REG_DATE
     ) VALUES (
         #{groIdx},
         #{empStName},
         #{empStCode},
-        'N',
+        'Y',        'N',
         #{regIdx},
         NOW()
     )
 </insert>
-    
+<select id="selectDivisionList" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
+        SELECT
+            DIV_IDX,
+            DIV_NAME
+        FROM
+            ITM_DIVISION
+        WHERE
+            GRO_IDX = #{groIdx}
+        AND
+            DEL_YN = 'N'
+    </select>
+
+    <select id="selectPositionList" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeePositionVO">
+        SELECT
+            POS_IDX,
+            POS_NAME
+        FROM
+            ITM_POSITION
+        WHERE
+            GRO_IDX = #{groIdx}
+        AND
+            DEL_YN = 'N'
+    </select>
+
+    <select id="selectStateList" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeStateVO">
+        SELECT
+            EMP_ST_IDX,
+            EMP_ST_NAME
+        FROM
+            ITM_EMP_STATE
+        WHERE
+            GRO_IDX = #{groIdx}
+        AND
+            DEL_YN = 'N'
+    </select>
+    <insert id="insertEmplo" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        INSERT INTO ITM_EMPLOYE (
+            GRO_IDX,
+            EMP_NUM,
+            EMP_NAME,
+            EMP_MAIL,
+            EMP_TEL,
+            DIV_IDX,
+            POS_IDX,
+            EMP_ST_IDX,
+            DEL_YN,
+            REG_IDX,
+            REG_DATE
+        ) VALUES (
+            #{groIdx},
+            #{empNum},
+            #{empName},
+            #{empMail},
+            #{empTel},
+            #{divIdx},
+            #{posIdx},
+            #{empStIdx},
+            'N',
+            #{regIdx},
+            NOW()
+        )
+    </insert>
+    <select id="selectEmploView" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        SELECT
+            A.EMP_IDX, A.EMP_NUM, A.EMP_NAME, A.EMP_MAIL, A.EMP_TEL,
+            B.DIV_NAME,
+            C.POS_NAME,
+            D.EMP_ST_NAME
+        FROM
+            ITM_EMPLOYE A
+            LEFT JOIN ITM_DIVISION B ON A.DIV_IDX = B.DIV_IDX
+            LEFT JOIN ITM_POSITION C ON A.POS_IDX = C.POS_IDX
+            LEFT JOIN ITM_EMP_STATE D ON D.EMP_ST_IDX = A.EMP_ST_IDX
+        WHERE
+            A.EMP_IDX = #{empIdx} AND A.DEL_YN = 'N'
+    </select>
+
+    <select id="selectEmploAssetList" parameterType="String" resultType="egovMap">
+        SELECT
+            A.ASS_IDX, A.ASS_ULID, A.ASS_NAME, A.BUY_DATE,
+            B.ASS_CAT_NAME
+        FROM
+            ITM_ASSET A
+            LEFT JOIN ITM_ASSET_CATEGORY B ON A.ASS_CAT_IDX = B.ASS_CAT_IDX
+        WHERE
+            A.EMP_IDX = #{empIdx}
+            AND A.DEL_YN = 'N'
+    </select>
 </mapper>

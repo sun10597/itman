@@ -6,7 +6,9 @@
 	<select id="selectGroupList" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
 	
 			SELECT
-				* 
+				*,
+				(SELECT COUNT(*) FROM ITM_ASSET WHERE GRO_IDX = #{groIdx}) AS assetCount,
+        		(SELECT COUNT(*) FROM ITM_EMPLOYE WHERE GRO_IDX = #{groIdx} AND DEL_YN = 'N') AS employeeCount
 			FROM 
 				ITM_GROUP
 			WHERE
