@@ -22,6 +22,8 @@ public class EgovItmanEmployeeVO {
 	
 	private String divName;
 	private String posName;
+	private String empStName;
+	private String remark;
 	
 	public String getDivName() {
 		return divName;
@@ -174,5 +176,18 @@ public class EgovItmanEmployeeVO {
 	public void setPosTitle(String posTitle) {
 		this.posTitle = posTitle;
 	}
+	public String getEmpStName() {
+        return empStName;
+    }
+    public void setEmpStName(String empStName) {
+        this.empStName = empStName;
+    }
+    public String getRemark() {
+        return remark;
+    }
+    
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
 
 }

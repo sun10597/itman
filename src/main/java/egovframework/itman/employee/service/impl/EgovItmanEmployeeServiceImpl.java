@@ -89,4 +89,55 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
         egovItmanEmployeeDAO.insertEmplo(emploVO);
     }
 
+	@Override
+	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	@Override
+    public EgovItmanEmployeeVO selectEmploView(String empIdx) throws Exception {
+        return egovItmanEmployeeDAO.selectEmploView(empIdx);
+    }
+    
+    @Override
+    public List<?> selectEmploAssetList(String empIdx) throws Exception {
+        return egovItmanEmployeeDAO.selectEmploAssetList(empIdx);
+    }
+    @Override
+    public void updateEmploNum(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploNum", emploVO);
+    }
+    @Override
+    public void updateEmploName(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploName", emploVO);
+    }
+    @Override
+    public void updateEmploMail(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploMail", emploVO);
+    }@Override
+    public void updateEmploTel(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploTel", emploVO);
+    }@Override
+    public void updateEmploDivision(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploDivision", emploVO);
+    }@Override
+    public void updateEmploPos(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploPos", emploVO);
+    }
+    @Override
+    public void updateEmploState(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploState", emploVO);
+    }
+    @Override
+    public void deleteEmplo(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.delete("egovItmanEmployeeDAO.deleteEmplo", emploVO);
+    }
+    
 }
+

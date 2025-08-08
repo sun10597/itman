@@ -66,4 +66,8 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
 	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
 		return selectList("egovItmanEmployeeDAO.selectEmployeeList", egovItmanGroupVO);
 	}
+	public void deleteEmplo(EgovItmanEmployeeVO emploVO) {
+        delete("egovItmanEmployeeDAO.deleteEmplo", emploVO);
+    }
+	
 }
