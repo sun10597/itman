@@ -49,30 +49,36 @@ public class EgovItmanAssetController {
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
 			EgovItmanGroupVO egovItmanGroupVO, 
-			@RequestParam("groIdx") String groIdx,
+			EgovItmanMemberVO egovItmanMemberVO,
 			HttpSession session,
-			Model model) {
+			Model model
+			) {
 		
-		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
-		model.addAttribute("assetList", assetList);
-		
-		egovItmanGroupVO.setGroOwnerIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
-		
+		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
-		EgovItmanMemberVO egovItmanMemberVO = new EgovItmanMemberVO();
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
-		model.addAttribute("groIdx", groIdx);
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
+		model.addAttribute("assetList", assetList);
+		
 		
 		return "itman/ingroup/assetList";
 	}
 	
 	@RequestMapping("ingroup/assetWrite.do")
-	public String assetsWrite(Model model, @RequestParam("groIdx") String groIdx) {
+	public String assetsWrite(
+			Model model,
+			HttpSession session
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
 		
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
 		egovItmanGroupVO.setGroIdx(groIdx);
