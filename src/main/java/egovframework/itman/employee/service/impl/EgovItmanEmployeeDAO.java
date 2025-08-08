@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 
@@ -21,20 +22,43 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
         return (Integer) selectOne("EgovItmanEmployeeDAO.selectEmploListTotCnt", searchVO);
     }
 
-	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+    // ▼▼▼ 이 메서드의 내용을 수정합니다 ▼▼▼
+    public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
+        // "EgovItmanEmployeeDAO.countEmployeeInGroup" 라는 ID를 가진 SQL을 실행합니다.
+        return (Integer) selectOne("EgovItmanEmployeeDAO.countEmployeeInGroup", groupVO);
+    }
 
-	public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) {
-		// TODO Auto-generated method stub
-		
-	}
-	public void insertPosition(EgovItmanEmployeePositionVO positionVO) {
-	    insert("EgovItmanEmployeeDAO.insertPosition", positionVO);
-	}
-	public void insertState(EgovItmanEmployeeStateVO stateVO) {
-	    insert("EgovItmanEmployeeDAO.insertState", stateVO);
-	}
-	
+    public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) {
+        insert("EgovItmanEmployeeDAO.insertDivision", divisionVO);
+    }
+
+    public void insertPosition(EgovItmanEmployeePositionVO positionVO) {
+        insert("EgovItmanEmployeeDAO.insertPosition", positionVO);
+    }
+
+    public void insertState(EgovItmanEmployeeStateVO stateVO) {
+        insert("EgovItmanEmployeeDAO.insertState", stateVO);
+    }public List<?> selectDivisionList(String groIdx) {
+        return selectList("EgovItmanEmployeeDAO.selectDivisionList", groIdx);
+    }
+
+    public List<?> selectPositionList(String groIdx) {
+        return selectList("EgovItmanEmployeeDAO.selectPositionList", groIdx);
+    }
+
+    public List<?> selectStateList(String groIdx) {
+        return selectList("EgovItmanEmployeeDAO.selectStateList", groIdx);
+    }
+    public void insertEmplo(EgovItmanEmployeeVO emploVO) {
+        insert("EgovItmanEmployeeDAO.insertEmplo", emploVO);
+    }
+ // 직원 상세 정보 조회
+    public EgovItmanEmployeeVO selectEmploView(String empIdx) {
+        return (EgovItmanEmployeeVO) selectOne("EgovItmanEmployeeDAO.selectEmploView", empIdx);
+    }
+    
+    // 직원 소유 자산 목록 조회
+    public List<?> selectEmploAssetList(String empIdx) {
+        return selectList("EgovItmanEmployeeDAO.selectEmploAssetList", empIdx);
+    }
 }
