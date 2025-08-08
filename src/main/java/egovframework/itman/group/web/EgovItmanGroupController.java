@@ -60,43 +60,63 @@ public class EgovItmanGroupController {
 	
 	
 	@RequestMapping("/group.do")
-	public String group(Model model, HttpSession session) {
+	public String group(
+			Model model, 
+			HttpSession session,
+			EgovItmanMemberVO egovItmanMemberVO
+			) {
 
 		String memIdx = (String) session.getAttribute("memIdx");
-		EgovItmanMemberVO egovItmanMemberVO = new EgovItmanMemberVO();
 		egovItmanMemberVO.setMemIdx(memIdx);
-
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
-
 		model.addAttribute("groupList", groupList);
 
 		return "itman/group";
 	}
 
 	@RequestMapping("/groupProc.do")
-	public String groupProc(@RequestParam("id") String id, EgovItmanGroupVO egovItmanGroupVO) {
+	public String groupProc(
+			@RequestParam("id") String id,
+			@RequestParam("groIdx") String groIdx,
+			EgovItmanGroupVO egovItmanGroupVO,
+			HttpSession session
+			) {
 
+		session.setAttribute("groIdx", groIdx);
+		
 		if ("0".equals(id)) {
 
-			return "redirect:/ingroup/dashboard.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/dashboard.do";
 		} else if ("1".equals(id)) {
 
-			return "redirect:/ingroup/assetList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/assetList.do";
 		} else if ("2".equals(id)) {
 
-			return "redirect:/ingroup/emploList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/emploList.do";
 		} else if ("3".equals(id)) {
 
-			return "redirect:/ingroup/departList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/departList.do";
 		} else if ("4".equals(id)) {
 
-			return "redirect:/ingroup/spotList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/spotList.do";
 		} else if ("5".equals(id)) {
 
-			return "redirect:/ingroup/buyList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/buyList.do";
 		} else if ("6".equals(id)) {
 
-			return "redirect:/ingroup/locList.do?groIdx=" + egovItmanGroupVO.getGroIdx();
+			return "redirect:/ingroup/locList.do";
+		} else if ("7".equals(id)) {
+
+			return "redirect:/ingroup/assetCategory.do";
+		} else if ("8".equals(id)) {
+
+			return "redirect:/ingroup/aStatList.do";
+		} else if ("9".equals(id)) {
+
+			return "redirect:/ingroup/eStatList.do";
+		} else if ("10".equals(id)) {
+
+			return "redirect:/ingroup/aHistory.do";
 		}
 
 		return "";

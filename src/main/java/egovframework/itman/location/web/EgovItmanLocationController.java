@@ -10,28 +10,48 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
 
 @Controller
 public class EgovItmanLocationController {
 	
 	@Resource(name = "egovItmanLocationService")
 	EgovItmanLocationService egovItmanLocationService;
+	
+	@Resource(name = "egovItmanGroupService")
+	EgovItmanGroupService egovItmanGroupService;
 
 	@RequestMapping("ingroup/locList.do")
-	public String locList(@RequestParam("groIdx") String groIdx, Model model) {
+	public String locList(EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
 		
 		return "itman/ingroup/locList";
 	}
 	
 	@RequestMapping("/popup/contWriteItmLocation.do")
 	public String contWriteItmLocation(
-			@RequestParam("groIdx") String groIdx,
+			HttpSession session,
 			Model model
 			) {
 		
+		String groIdx = (String) session.getAttribute("groIdx");
 		model.addAttribute("groIdx", groIdx);
 		
 		return "itman/popup/contWriteItmLocation";
@@ -63,9 +83,12 @@ public class EgovItmanLocationController {
 	@RequestMapping("/popup/locationPop.do")
 	public String locationPop(
 			EgovItmanGroupVO egovItmanGroupVO,
-			Model model
+			Model model,
+			HttpSession session
 			) {
 		
+		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanGroupVO);
 		model.addAttribute("locationList", locationList);
 		

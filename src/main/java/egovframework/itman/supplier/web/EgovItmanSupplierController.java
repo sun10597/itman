@@ -10,8 +10,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.location.service.EgovItmanLocationVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
@@ -20,20 +21,37 @@ public class EgovItmanSupplierController {
 	
 	@Resource(name = "egovItmanSupplierService")
 	EgovItmanSupplierService egovItmanSupplierService;
+	
+	@Resource(name = "egovItmanGroupService")
+	EgovItmanGroupService egovItmanGroupService;
 
 	@RequestMapping("ingroup/buyList.do")
-	public String buyList(@RequestParam("groIdx") String groIdx, Model model) {
+	public String buyList(EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+			) {
 		
-//		groIdx -> service -> model
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
+		
 		return "itman/ingroup/buyList";
 	}
 	
 	@RequestMapping("popup/contWriteItmSupplier.do")
 	public String contWiteItmSupplier(
-			@RequestParam("groIdx") String groIdx,
+			HttpSession session,
 			Model model
 			) {
 		
+		String groIdx = (String) session.getAttribute("groIdx");
 		model.addAttribute("groIdx", groIdx);
 		
 		return "itman/popup/contWriteItmSupplier";
@@ -65,9 +83,12 @@ public class EgovItmanSupplierController {
 	@RequestMapping("popup/supplierPop.do")
 	public String supplierPop(
 			EgovItmanGroupVO egovItmanGroupVO,
-			Model model
+			Model model,
+			HttpSession session
 			) {
 		
+		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
 		model.addAttribute("supplierList", supplierList);
 		

@@ -19,10 +19,11 @@ public class EgovItmanStateController {
 
 	@RequestMapping("/popup/contWriteItmState.do")
 	public String contWriteItmState(
-			@RequestParam("groIdx") String groIdx,
+			HttpSession session,
 			Model model
 			) {
 		
+		String groIdx = (String) session.getAttribute("groIdx");
 		model.addAttribute("groIdx", groIdx);
 		
 		return "itman/popup/contWriteItmState";
