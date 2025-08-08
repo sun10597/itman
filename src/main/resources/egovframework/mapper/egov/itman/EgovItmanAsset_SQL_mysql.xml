@@ -49,5 +49,18 @@
 			ASS_IDX = #{assIdx}
 		AND ASS.DEL_YN = 'N'
 	</select>
+	
+	<update id="deleteAsset" parameterType="java.util.Map">
+		
+		UPDATE
+			ITM_ASSET
+		SET
+			DEL_YN = 'Y',
+			MOD_DATE = now(),
+			MOD_IDX = #{memIdx}
+		WHERE
+			ASS_IDX = #{assIdx}
+		
+	</update>
 
 </mapper>

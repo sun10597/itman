@@ -1,7 +1,9 @@
 package egovframework.itman.asset.web;
 
 import java.io.File;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import javax.annotation.Resource;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -166,5 +169,47 @@ public class EgovItmanAssetController {
 		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
 		
 		return "itman/ingroup/assetView";
+	}
+	
+	@RequestMapping("/popup/asset/contAssetDel.do")
+	public String conAssetDel(
+			@RequestParam("assIdx") String assIdx,
+			Model model
+			) {
+		
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		return "itman/popup/asset/contAssetDel";
+	}
+	
+	@RequestMapping(value="/ppProcess/contAssetDelProc.do", produces = "text/html; charset=UTF-8")
+	@ResponseBody
+	public String contAssetDelProc(
+			@RequestParam("assIdx") String assIdx,
+			HttpSession session,
+			HttpServletRequest request) {
+		
+		String memIdx = (String) session.getAttribute("memIdx");
+		Map<String, Object> params = new HashMap<>();
+		params.put("assIdx", assIdx);
+		params.put("memIdx", memIdx);
+		int result = egovItmanAssetService.deleteAsset(params);
+		
+		if (result == 1) {
+			String contextPath = request.getContextPath();
+			return "<script>"
+					+ "alert('자산을 성공적으로 삭제하였습니다.');"
+					+ "opener.parent.location.href='" + contextPath + "/ingroup/assetList.do';"
+					+ "window.close();"
+					+ "</script>";
+		} else if (result == 0) {
+			
+			return "<script>"
+					+ "alert('자산 삭제에 실패하였습니다.');"
+					+ "history.go(-1);"
+					+ "</script>";
+		}
+		return "";
 	}
 }
