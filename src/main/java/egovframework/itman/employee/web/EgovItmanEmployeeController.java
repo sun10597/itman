@@ -4,6 +4,7 @@ import java.util.List;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
+import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -19,17 +20,43 @@ import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 
+import egovframework.itman.group.service.EgovItmanGroupService;
+import egovframework.itman.group.service.EgovItmanGroupVO;
+import egovframework.itman.member.service.EgovItmanMemberVO;
+
 @Controller
 public class EgovItmanEmployeeController {
-
-    @Resource(name = "egovItmanEmployeeService")
-    private EgovItmanEmployeeService egovItmanEmployeeService;
-
+	
+	@Resource(name = "egovItmanEmployeeService")
+	EgovItmanEmployeeService egovItmanEmployeeService;
+	
+	@Resource(name = "egovItmanGroupService")
+	EgovItmanGroupService egovItmanGroupService;
+	
     // ========================================
     // 직원 목록
     // ========================================
     @RequestMapping("/ingroup/emploList.do")
-    public String selectEmploList(@ModelAttribute("searchVO") EgovItmnaEmployeeSearchVO searchVO, Model model) throws Exception {
+    public String selectEmploList(
+    		@ModelAttribute("searchVO") EgovItmnaEmployeeSearchVO searchVO, 
+    		EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+    		) throws Exception {
+
+    	String groIdx = (String) session.getAttribute("groIdx");
+    	String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
+    	
+		searchVO.setGroIdx(groIdx);
+    	
         PaginationInfo paginationInfo = new PaginationInfo();
         paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
         paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
@@ -177,5 +204,42 @@ public class EgovItmanEmployeeController {
         return "itman/common/msgAlertReload";
     }
     
-    
+
+
+    // --- 여기서부터 필요하면 추가 기능 구현 ---
+	@RequestMapping("popup/searchPop.do")
+	public String searchPop(
+			HttpSession session,
+			Model model
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
+		egovItmanGroupVO.setGroIdx(groIdx);
+		List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeService.selectEmployeeList(egovItmanGroupVO);
+		model.addAttribute("employeeList", employeeList);
+		
+		return "itman/popup/searchPop";
+	}
+	
+	@RequestMapping("ingroup/eStatList.do")
+	public String eStatList(
+			EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
+		
+		return "itman/ingroup/eStatList";
+	}
 }

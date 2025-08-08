@@ -15,11 +15,11 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
 
     public List<?> selectEmploList(EgovItmnaEmployeeSearchVO searchVO) {
-        return selectList("EgovItmanEmployeeDAO.selectEmploList", searchVO);
+        return selectList("egovItmanEmployeeDAO.selectEmploList", searchVO);
     }
 
     public int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) {
-        return (Integer) selectOne("EgovItmanEmployeeDAO.selectEmploListTotCnt", searchVO);
+        return (Integer) selectOne("egovItmanEmployeeDAO.selectEmploListTotCnt", searchVO);
     }
 
     // ▼▼▼ 이 메서드의 내용을 수정합니다 ▼▼▼
@@ -32,13 +32,7 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
         insert("EgovItmanEmployeeDAO.insertDivision", divisionVO);
     }
 
-    public void insertPosition(EgovItmanEmployeePositionVO positionVO) {
-        insert("EgovItmanEmployeeDAO.insertPosition", positionVO);
-    }
-
-    public void insertState(EgovItmanEmployeeStateVO stateVO) {
-        insert("EgovItmanEmployeeDAO.insertState", stateVO);
-    }public List<?> selectDivisionList(String groIdx) {
+    public List<?> selectDivisionList(String groIdx) {
         return selectList("EgovItmanEmployeeDAO.selectDivisionList", groIdx);
     }
 
@@ -61,4 +55,15 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
     public List<?> selectEmploAssetList(String empIdx) {
         return selectList("EgovItmanEmployeeDAO.selectEmploAssetList", empIdx);
     }
+
+    public void insertPosition(EgovItmanEmployeePositionVO positionVO) {
+	    insert("egovItmanEmployeeDAO.insertPosition", positionVO);
+	}
+	public void insertState(EgovItmanEmployeeStateVO stateVO) {
+	    insert("egovItmanEmployeeDAO.insertState", stateVO);
+	}
+
+	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
+		return selectList("egovItmanEmployeeDAO.selectEmployeeList", egovItmanGroupVO);
+	}
 }

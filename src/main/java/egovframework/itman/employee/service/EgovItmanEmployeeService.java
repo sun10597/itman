@@ -23,4 +23,6 @@ public interface EgovItmanEmployeeService {
 
     List<?> selectStateList(String groIdx) throws Exception;
     void insertEmplo(EgovItmanEmployeeVO emploVO) throws Exception;
+
+	List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO);
 }
