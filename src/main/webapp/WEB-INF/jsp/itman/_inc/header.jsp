@@ -13,7 +13,7 @@
     <div class="h_left">
         <p class="ham"><a href="#none"><span></span><span></span><span></span></a></p>
 <%--         <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/itman_static/_img/groupImage/${groupImage}" alt="그룹 로고" /></a></h1> --%>
-        <h1><a href="${ctx}/dashboard.do"><img src="${ctx}/upload/group/${groupImage}" alt="그룹 로고" /></a></h1>
+        <h1><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=0"><img src="${ctx}/upload/group/${groupImage}" alt="그룹 로고" /></a></h1>
         <div class="tmn">
             <p class="m_tit"></p>
             <%-- 
@@ -60,10 +60,10 @@
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=4" class="${pageNumDepth01 == 4 ? 'on' : ''}">직위 관리<span>${positionCount}</span></a></li>
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=5" class="${pageNumDepth01 == 5 ? 'on' : ''}">구매처 관리<span>${supplierCount}</span></a></li>
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=6" class="${pageNumDepth01 == 6 ? 'on' : ''}">위치 관리<span>${locationCount}</span></a></li>
-                <li><a href="${ctx}/assetCategory.do" class="${pageNumDepth01 == 11 ? 'on' : ''}">자산 분류 관리<span>${assetCategoryCount}</span></a></li>
-                <li><a href="${ctx}/aStatList.do" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 상태 관리<span>${stateCount}</span></a></li>
-                <li><a href="${ctx}/eStatList.do" class="${pageNumDepth01 == 8 ? 'on' : ''}">직원 상태 관리<span>${empStateCount}</span></a></li>
-                <li><a href="${ctx}/ahistory.do" class="${pageNumDepth01 == 9 ? 'on' : ''}">자산 히스토리</a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=7" class="${pageNumDepth01 == 11 ? 'on' : ''}">자산 분류 관리<span>${assetCategoryCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=8" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 상태 관리<span>${stateCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=9" class="${pageNumDepth01 == 8 ? 'on' : ''}">직원 상태 관리<span>${empStateCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=10" class="${pageNumDepth01 == 9 ? 'on' : ''}">자산 히스토리</a></li>
             </ul>
         </div>
     </div>
@@ -81,17 +81,17 @@
 <!-- 사이드메뉴 -->
 <div class="smn">
     <ul class="smn_list">
-        <c:forEach var="vo" items="${groupList}">
+        <c:forEach var="groupVO" items="${groupList}">
             <li>
-                <p><a href="#">${vo.groName}</a></p>
+                <p><a href="#">${groupVO.groName}</a></p>
                 <ul>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=0">대시보드</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=1">자산 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=2">직원 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=3">부서 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=4">직위 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=5">구매처 관리</a></li>
-                    <li><a href="${ctx}/groupProc.do?groIdx=${vo.groIdx}&id=6">위치 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=0">대시보드</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=1">자산 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=2">직원 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=3">부서 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=4">직위 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=5">구매처 관리</a></li>
+                    <li><a href="${ctx}/groupProc.do?groIdx=${groupVO.groIdx}&id=6">위치 관리</a></li>
                 </ul>
             </li>
         </c:forEach>

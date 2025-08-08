@@ -108,7 +108,7 @@
 		</form>
 		
 		<!-- 글쓰기 버튼-->
-		<p class="addContent"><a href="assetWrite.do?groIdx=${groIdx }"><span></span><span></span><span></span></a></p>
+		<p class="addContent"><a href="assetWrite.do"><span></span><span></span><span></span></a></p>
 
 		<div class="Basic">
 			<!-- 검색결과가 없을때

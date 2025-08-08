@@ -75,7 +75,7 @@
                         </c:forEach>
 					</select>
 				</p>
-				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do?groIdx=${groIdx}', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteAssetCategory.do', '자산분류등록팝업', 'width=500, height=335')" href="#none">분류 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">상태 <span>*</span></p>
@@ -87,20 +87,20 @@
                         </c:forEach>
 					</select>
 				</p>
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmState.do?groIdx=${groIdx}', '자산상태등록팝업', 'width=500, height=335')" href="#none">상태 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmState.do', '자산상태등록팝업', 'width=500, height=335')" href="#none">상태 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">위치 <span>*</span></p>
 				<p class="cont">
 				<input style="display:none" id="locIdx" name="locIdx" value="" />
-				<a onclick="window.open('../popup/locationPop.do?groIdx=${groIdx}', '위치등록팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="locName"></span></p>
+				<a onclick="window.open('../popup/locationPop.do', '위치선택팝업', 'width=500, height=335')" href="#none" class="popbtn">위치 선택</a><span class="name" id="locName"></span></p>
 
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmLocation.do?groIdx=${groIdx}', '직원등록팝업', 'width=500, height=335')" href="#none">위치 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmLocation.do', '위치등록팝업', 'width=500, height=335')" href="#none">위치 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">사용직원 <span>*</span></p>
 				<input type="hidden" id= "empIdx" name="empIdx" value="" />
-				<p class="cont"><a onclick="window.open('../popup/searchPop.do?groIdx=${groIdx}', '직원등록팝업', 'width=700, height=435')" href="#none" class="popbtn">직원 선택</a><span class="name" id="empName" value=""></span></p>
+				<p class="cont"><a onclick="window.open('../popup/searchPop.do', '직원등록팝업', 'width=700, height=435')" href="#none" class="popbtn">직원 선택</a><span class="name" id="empName" value=""></span></p>
 			</li>
 		</ul>
 		
@@ -110,9 +110,9 @@
 				<p class="tit">구매처 </p>
 				<p class="cont">
 				<input style="display:none" id = "supIdx" name="supIdx" value="" />
-				<a onclick="window.open('../popup/supplierPop.do?groIdx=${groIdx}', '구매처팝업', 'width=500, height=335')" href="#none" class="popbtn">구매처 선택</a><span class="name" id="supName"></span></p>
+				<a onclick="window.open('../popup/supplierPop.do', '구매처선택팝업', 'width=500, height=335')" href="#none" class="popbtn">구매처 선택</a><span class="name" id="supName"></span></p>
 			
-				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do?groIdx=${groIdx}', '구매처팝업', 'width=700, height=435')" href="#none">구매처 추가</a></p>
+				<p class="edit"><a onclick="window.open('../popup/contWriteItmSupplier.do', '구매처추가팝업', 'width=700, height=435')" href="#none">구매처 추가</a></p>
 			</li>
 			<li>
 				<p class="tit">최초 구매일</p>
