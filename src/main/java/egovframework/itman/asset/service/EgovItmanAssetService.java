@@ -11,4 +11,6 @@ public interface EgovItmanAssetService {
 	int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO);
 
 	int insertAsset(EgovItmanAssetVO egovItmanAssetVO);
+
+	EgovItmanAssetVO selectAsset(String assIdx);
 }

@@ -135,7 +135,7 @@
 				</li>
 
                 <c:forEach var="assetVO" items="${assetList }" varStatus="status">
-					<li onclick="location.href='assetsView.do?ASS_IDX=${assetVO.assIdx}'">
+					<li onclick="location.href='assetView.do?assIdx=${assetVO.assIdx}'">
 						<p class="num">${status.count }</p>
 						<p class="img"><span><img src="<c:url value='/upload/asset/${assetVO.image }'/>" onerror = "this.src='../itman_static/_img/noimg.png'" alt="자산이미지 썸네일"/></span></p>
 						<p class="num">${assetVO.assUlid }</p>

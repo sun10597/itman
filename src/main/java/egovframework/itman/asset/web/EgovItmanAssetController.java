@@ -136,4 +136,35 @@ public class EgovItmanAssetController {
 		redirectAttributes.addAttribute("groIdx", groIdx);
 		return "redirect:/ingroup/assetWrite.do";
 	}
+	
+	@RequestMapping("/ingroup/assetView.do")
+	public String assetView(
+			@RequestParam("assIdx") String assIdx,
+			EgovItmanGroupVO egovItmanGroupVO, 
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		egovItmanGroupVO.setGroIdx(groIdx);
+		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
+		model.addAttribute("groupImage", groupImage);
+		
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
+		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
+		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
+		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
+		System.err.println("assetVO.getAssCatName(): " + assetVO.getAssCatName());
+		
+		return "itman/ingroup/assetView";
+	}
 }

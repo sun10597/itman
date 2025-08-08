@@ -18,4 +18,8 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {
 		return insert("egovItmanAssetDAO.insertAsset", egovItmanAssetVO);
 	}
+
+	public EgovItmanAssetVO selectAsset(String assIdx) {
+		return selectOne("egovItmanAssetDAO.selectAsset", assIdx);
+	}
 }
