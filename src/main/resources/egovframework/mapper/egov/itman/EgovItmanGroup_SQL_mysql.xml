@@ -26,16 +26,38 @@
 				
 	</insert>
 
-	<select id="selectGroupImage" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="String">
-	
-			SELECT
-				GRO_IMG 
-			FROM 
-				ITM_GROUP
-			WHERE
-				GRO_IDX = #{groIdx}
-			AND DEL_YN = 'N'
-				
-	</select>
+	<select id="selectGroup" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
+	SELECT 
+		G.*,
+		COUNT(DISTINCT A.ASS_IDX) AS assetCount,
+		COUNT(DISTINCT E.EMP_IDX) AS employeeCount,
+		COUNT(DISTINCT D.DIV_IDX) AS divisionCount,
+		COUNT(DISTINCT P.POS_IDX) AS positionCount,
+		COUNT(DISTINCT S.SUP_IDX) AS supplierCount,
+		COUNT(DISTINCT L.LOC_IDX) AS locationCount,
+		COUNT(DISTINCT C.ASS_CAT_IDX) AS assetCategoryCount,
+		COUNT(DISTINCT ST.STA_IDX) AS stateCount,
+		COUNT(DISTINCT ES.EMP_ST_IDX) AS empStateCount
+		
+	FROM 
+		ITM_GROUP G
+		LEFT JOIN ITM_ASSET A           ON A.GRO_IDX = G.GRO_IDX AND A.DEL_YN = 'N'
+		LEFT JOIN ITM_EMPLOYE E         ON E.GRO_IDX = G.GRO_IDX AND E.DEL_YN = 'N'
+		LEFT JOIN ITM_POSITION P        ON P.GRO_IDX = G.GRO_IDX AND P.DEL_YN = 'N'
+		LEFT JOIN ITM_SUPPLIER S        ON S.GRO_IDX = G.GRO_IDX AND S.DEL_YN = 'N'
+		LEFT JOIN ITM_LOCATION L        ON L.GRO_IDX = G.GRO_IDX AND L.DEL_YN = 'N'
+		LEFT JOIN ITM_ASSET_CATEGORY C  ON C.GRO_IDX = G.GRO_IDX AND C.DEL_YN = 'N'
+		LEFT JOIN ITM_STATE ST          ON ST.GRO_IDX = G.GRO_IDX AND ST.DEL_YN = 'N'
+		LEFT JOIN ITM_EMP_STATE ES      ON ES.GRO_IDX = G.GRO_IDX AND ES.DEL_YN = 'N'
+		LEFT JOIN ITM_DIVISION D        ON D.GRO_IDX = G.GRO_IDX AND D.DEL_YN = 'N'
+	WHERE 
+		G.GRO_IDX = #{groIdx}
+		AND G.DEL_YN = 'N'
+	GROUP BY 
+		G.GRO_IDX
+</select>
+
+
+
 	
 </mapper>

@@ -10,12 +10,11 @@ import org.springframework.stereotype.Service;
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import egovframework.itman.position.service.EgovItmanPositionService;
 
 @Service("egovItmanEmployeeService")
@@ -32,12 +31,12 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 	EgovItmanPositionService egovItmanPositionService;
 
     @Override
-    public List<?> selectEmploList(EgovItmnaEmployeeSearchVO searchVO) throws Exception {
+    public List<?> selectEmploList(EgovItmanEmployeeSearchVO searchVO) throws Exception {
         return egovItmanEmployeeDAO.selectEmploList(searchVO);
     }
 
     @Override
-    public int selectEmploListTotCnt(EgovItmnaEmployeeSearchVO searchVO) throws Exception {
+    public int selectEmploListTotCnt(EgovItmanEmployeeSearchVO searchVO) throws Exception {
         return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
     }
     
@@ -89,4 +88,55 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
         egovItmanEmployeeDAO.insertEmplo(emploVO);
     }
 
+	@Override
+	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	@Override
+    public EgovItmanEmployeeVO selectEmploView(String empIdx) throws Exception {
+        return egovItmanEmployeeDAO.selectEmploView(empIdx);
+    }
+    
+    @Override
+    public List<?> selectEmploAssetList(String empIdx) throws Exception {
+        return egovItmanEmployeeDAO.selectEmploAssetList(empIdx);
+    }
+    @Override
+    public void updateEmploNum(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploNum", emploVO);
+    }
+    @Override
+    public void updateEmploName(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploName", emploVO);
+    }
+    @Override
+    public void updateEmploMail(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploMail", emploVO);
+    }@Override
+    public void updateEmploTel(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploTel", emploVO);
+    }@Override
+    public void updateEmploDivision(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploDivision", emploVO);
+    }@Override
+    public void updateEmploPos(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploPos", emploVO);
+    }
+    @Override
+    public void updateEmploState(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploState", emploVO);
+    }
+    @Override
+    public void deleteEmplo(EgovItmanEmployeeVO emploVO) throws Exception {
+        egovItmanEmployeeDAO.delete("egovItmanEmployeeDAO.deleteEmplo", emploVO);
+    }
+    
 }
+

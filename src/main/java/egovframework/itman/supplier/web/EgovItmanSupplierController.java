@@ -45,6 +45,10 @@ public class EgovItmanSupplierController {
 			@RequestParam(value="page", required=false, defaultValue="1") int page) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
 		String memIdx = (String) session.getAttribute("memIdx");
 		
 		//그룹조회
@@ -52,11 +56,6 @@ public class EgovItmanSupplierController {
 		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
-		
-		//긃 이미지 조회
-		egovItmanGroupVO.setGroIdx(groIdx);
-		String groupImage = egovItmanGroupService.selectGroupImage(egovItmanGroupVO);
-		model.addAttribute("groupImage", groupImage);
 		
 		//페이징
 		int pageResult = 10;                       
@@ -83,7 +82,7 @@ public class EgovItmanSupplierController {
 	    model.addAttribute("totalPage", totalPage);
 	    model.addAttribute("search", search);
 	    model.addAttribute("like", like);
-	    
+
 		return "itman/ingroup/buyList";
 	}
 	

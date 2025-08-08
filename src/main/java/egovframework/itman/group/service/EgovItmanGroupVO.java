@@ -17,10 +17,17 @@ public class EgovItmanGroupVO {
 	private String delDate;
 	private String delIdx;
 	private String delIp;
-	
+
 	private int assetCount;
 	private int employeeCount;
-	
+	private int divisionCount;
+	private int positionCount;
+	private int supplierCount;
+	private int locationCount;
+	private int assetCategoryCount;
+	private int stateCount;
+	private int empStateCount;
+
 	public String getGroIdx() {
 		return groIdx;
 	}
@@ -140,7 +147,7 @@ public class EgovItmanGroupVO {
 	public void setDelIp(String delIp) {
 		this.delIp = delIp;
 	}
-	
+
 	public int getAssetCount() {
 		return assetCount;
 	}
@@ -155,6 +162,62 @@ public class EgovItmanGroupVO {
 
 	public void setEmployeeCount(int employeeCount) {
 		this.employeeCount = employeeCount;
+	}
+
+	public int getDivisionCount() {
+		return divisionCount;
+	}
+
+	public void setDivisionCount(int divisionCount) {
+		this.divisionCount = divisionCount;
+	}
+
+	public int getPositionCount() {
+		return positionCount;
+	}
+
+	public void setPositionCount(int positionCount) {
+		this.positionCount = positionCount;
+	}
+
+	public int getSupplierCount() {
+		return supplierCount;
+	}
+
+	public void setSupplierCount(int supplierCount) {
+		this.supplierCount = supplierCount;
+	}
+
+	public int getLocationCount() {
+		return locationCount;
+	}
+
+	public void setLocationCount(int locationCount) {
+		this.locationCount = locationCount;
+	}
+
+	public int getAssetCategoryCount() {
+		return assetCategoryCount;
+	}
+
+	public void setAssetCategoryCount(int assetCategoryCount) {
+		this.assetCategoryCount = assetCategoryCount;
+	}
+
+	public int getStateCount() {
+		return stateCount;
+	}
+
+	public void setStateCount(int stateCount) {
+		this.stateCount = stateCount;
+	}
+
+	public int getEmpStateCount() {
+		return empStateCount;
+	}
+
+	public void setEmpStateCount(int empStateCount) {
+		this.empStateCount = empStateCount;
 	}
 
 }

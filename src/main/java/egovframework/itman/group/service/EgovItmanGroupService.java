@@ -10,6 +10,6 @@ public interface EgovItmanGroupService {
 
 	int insertGroup(EgovItmanGroupVO egovItmanGroupVO);
 
-	String selectGroupImage(EgovItmanGroupVO egovItmanGroupVO);
+	EgovItmanGroupVO selectGroup(EgovItmanGroupVO egovItmanGroupVO);
 
 }

@@ -28,10 +28,39 @@
 		
 		INSERT INTO
 			ITM_ASSET
-			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE)
+			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE, REG_DATE)
 		VALUES
-			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image})
+			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image}, #{regDate})
 		
 	</insert>
+	
+	<select id="selectAsset" parameterType="String" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		
+		SELECT
+			*
+		FROM 
+			ITM_ASSET ASS
+		    LEFT JOIN ITM_ASSET_CATEGORY ASS_CAT ON ASS.ASS_CAT_IDX = ASS_CAT.ASS_CAT_IDX
+		    LEFT JOIN ITM_STATE STA ON ASS.STA_IDX = STA.STA_IDX
+		    LEFT JOIN ITM_EMPLOYE EMP ON ASS.EMP_IDX = EMP.EMP_IDX
+		    LEFT JOIN ITM_LOCATION LOC ON ASS.LOC_IDX = LOC.LOC_IDX
+		    LEFT JOIN ITM_SUPPLIER SUP ON ASS.SUP_IDX = SUP.SUP_IDX
+		WHERE
+			ASS_IDX = #{assIdx}
+		AND ASS.DEL_YN = 'N'
+	</select>
+	
+	<update id="deleteAsset" parameterType="java.util.Map">
+		
+		UPDATE
+			ITM_ASSET
+		SET
+			DEL_YN = 'Y',
+			MOD_DATE = now(),
+			MOD_IDX = #{memIdx}
+		WHERE
+			ASS_IDX = #{assIdx}
+		
+	</update>
 
 </mapper>

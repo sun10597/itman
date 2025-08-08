@@ -16,7 +16,7 @@
 				
 	</select>
 
-	<select id="selectEmploList" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="egovMap">
+	<select id="selectEmploList" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeSearchVO" resultType="egovMap">
 		SELECT
 			A.EMP_IDX,
 			A.EMP_NUM,
@@ -51,7 +51,7 @@
 		
 	</select>
 	
-	<select id="selectEmploListTotCnt" parameterType="egovframework.itman.employee.service.EgovItmnaEmployeeSearchVO" resultType="int">
+	<select id="selectEmploListTotCnt" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeSearchVO" resultType="int">
 		SELECT
 			COUNT(*)
 		FROM
@@ -188,7 +188,7 @@
             NOW()
         )
     </insert>
-    <select id="selectEmploView" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+ <select id="selectEmploView" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
         SELECT
             A.EMP_IDX, A.EMP_NUM, A.EMP_NAME, A.EMP_MAIL, A.EMP_TEL,
             B.DIV_NAME,
@@ -214,4 +214,73 @@
             A.EMP_IDX = #{empIdx}
             AND A.DEL_YN = 'N'
     </select>
+    <update id="updateEmploNum" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            EMP_NUM = #{empNum},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+    <update id="updateEmploName" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            EMP_NAME = #{empName},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+     <update id="updateEmploMail" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            EMP_MAIL = #{empMail},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+    
+    <update id="updateEmploTel" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            EMP_TEL = #{empTel},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+    <update id="updateEmploDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            DIV_IDX = #{divIdx},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+     <update id="updateEmploPos" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            POS_IDX = #{posIdx},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+   
+    <update id="updateEmploState" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            EMP_ST_IDX = #{empStIdx},
+            MOD_DATE = NOW()
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+    <update id="deleteEmplo" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+        UPDATE ITM_EMPLOYE
+        SET
+            DEL_YN = 'Y',
+            DEL_DATE = NOW(),
+            DEL_IDX = #{delIdx}
+        WHERE
+            EMP_IDX = #{empIdx}
+    </update>
+
+
 </mapper>
