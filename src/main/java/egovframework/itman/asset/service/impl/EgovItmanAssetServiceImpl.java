@@ -32,4 +32,9 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {
 		return egovItmanAssetDAO.insertAsset(egovItmanAssetVO);
 	}
+
+	@Override
+	public EgovItmanAssetVO selectAsset(String assIdx) {
+		return egovItmanAssetDAO.selectAsset(assIdx);
+	}
 }
