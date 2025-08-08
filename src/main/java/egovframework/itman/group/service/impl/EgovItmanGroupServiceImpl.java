@@ -26,19 +26,7 @@ public class EgovItmanGroupServiceImpl implements EgovItmanGroupService{
 	
 	public List<EgovItmanGroupVO> selectGroupList(EgovItmanMemberVO egovItmanMemberVO) {
 		
-		List<EgovItmanGroupVO> groupList = egovItmanGroupDAO.selectGroupList(egovItmanMemberVO);
-		
-		for (EgovItmanGroupVO egovItmanGroupVO: groupList) {
-			
-			int assetCount = egovItmanAssetService.countAssetInGroup(egovItmanGroupVO);
-			int employeeCount = egovItmanEmployeeService.countEmployeeInGroup(egovItmanGroupVO);
-			
-			
-			egovItmanGroupVO.setAssetCount(assetCount);
-			egovItmanGroupVO.setEmployeeCount(employeeCount);
-		}
-		
-		return groupList;
+		return egovItmanGroupDAO.selectGroupList(egovItmanMemberVO);
 	}
 
 	@Override

@@ -4,16 +4,17 @@
 <mapper namespace="egovItmanGroupDAO">
 
 	<select id="selectGroupList" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
-	
-			SELECT
-				* 
-			FROM 
-				ITM_GROUP
-			WHERE
-				GRO_OWNER_IDX = #{memIdx}
-			AND DEL_YN = 'N'
-				
+		SELECT
+			G.*,
+			(SELECT COUNT(*) FROM ITM_ASSET A WHERE A.GRO_IDX = G.GRO_IDX AND A.DEL_YN = 'N') AS assetCount,
+			(SELECT COUNT(*) FROM ITM_EMPLOYE E WHERE E.GRO_IDX = G.GRO_IDX AND E.DEL_YN = 'N') AS employeeCount
+		FROM 
+			ITM_GROUP G
+		WHERE
+			G.GRO_OWNER_IDX = #{memIdx}
+		AND G.DEL_YN = 'N'
 	</select>
+	
 	
 	<insert id="insertGroup" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">
 	
