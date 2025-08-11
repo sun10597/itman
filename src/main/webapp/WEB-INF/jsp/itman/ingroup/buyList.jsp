@@ -49,7 +49,7 @@
 			        	<p class="mail">${empty row.supMail ? '-' : row.supMail}</p>
         				<p class="tel">${empty row.supTel ? '-' : row.supTel}</p>
         				<p class="editDel">
-            				<a onclick="window.open('../popup/contEditItmSupplier.do?idx=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=buy_del&target=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="del">삭제</a>
+            				<a onclick="window.open('../popup/contEditItmSupplier.do?supIdx=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?supIdx=${row.supIdx}', 'EditPopUp', 'width=500, height=500, status=no, toolbar=no, scrollbars=no')" class="del">삭제</a>
         				</p>
     			</li>
 				</c:forEach>

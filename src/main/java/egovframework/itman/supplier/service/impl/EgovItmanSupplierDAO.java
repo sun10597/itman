@@ -32,4 +32,8 @@ public class EgovItmanSupplierDAO extends EgovAbstractMapper{
 		return selectOne("egovItmanSupplierDAO.selectSupplierOne", paramMap);
 	}
 
+	public int deleteSupplier(EgovItmanSupplierVO egovItmanSupplierVO) {
+		return delete("deleteSupplier", egovItmanSupplierVO);
+	}
+
 }

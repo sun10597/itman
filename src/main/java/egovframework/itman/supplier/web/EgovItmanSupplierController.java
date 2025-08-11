@@ -125,7 +125,7 @@ public class EgovItmanSupplierController {
 	//수정
 	@RequestMapping("popup/contEditItmSupplier.do")
 	public String contEditItmSupplier(
-			@RequestParam(name="idx") String supIdx,
+			@RequestParam(name="supIdx") String supIdx,
 			HttpSession session,
 			Model model) {
 		String groIdx = (String) session.getAttribute("groIdx");
@@ -161,6 +161,47 @@ public class EgovItmanSupplierController {
 		
 		return "itman/common/msgAlertReload";
 	}
+	
+	//삭제
+	@RequestMapping("popup/listDelete.do")
+	public String listDelete(
+			@RequestParam("supIdx") String supIdx,
+			HttpSession session,
+			Model model) {
+		String groIdx = (String) session.getAttribute("groIdx");
+		model.addAttribute("groIdx", groIdx);
+		model.addAttribute("supIdx", supIdx);
+		return "itman/popup/listDelete";
+		
+	}
+	
+	//삭제Proc
+	@RequestMapping("pp_process/listDeleteProc.do")
+	public String listDeleteProc(
+			@RequestParam("supIdx") String supIdx,
+			@RequestParam("supMemo") String supMemo,
+			HttpSession session,
+			Model model,
+			EgovItmanSupplierVO egovItmanSupplierVO) {
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanSupplierVO.setDelIdx(memIdx);
+		egovItmanSupplierVO.setGroIdx(groIdx);
+	    
+		int result = egovItmanSupplierService.deleteSupplier(egovItmanSupplierVO);
+		
+		if (result == 1) {
+			model.addAttribute("msg", "삭제되었습니다.");
+		} else if (result == 0){
+			model.addAttribute("msg", "실패");
+		}
+		
+		model.addAttribute("supMemo", supMemo);
+		model.addAttribute("supIdx", supIdx);
+		model.addAttribute("groIdx", groIdx);
+		return "itman/common/msgAlertReload";		
+	}
+	
 	//구매처 찾기
 	@RequestMapping("popup/supplierPop.do")
 	public String supplierPop(

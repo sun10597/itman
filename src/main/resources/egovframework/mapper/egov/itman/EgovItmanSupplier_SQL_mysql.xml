@@ -106,5 +106,18 @@
    AND 
    	GRO_IDX = #{groIdx}
 </select>
-
+<update id="deleteSupplier"  parameterType="egovframework.itman.supplier.service.EgovItmanSupplierVO">
+	UPDATE 
+		ITM_SUPPLIER
+	<set>
+    	DEL_YN = 'Y',
+    	DEL_IDX = #{delIdx},
+    	DEL_DATE = now(),
+    	SUP_MEMO = #{supMemo}
+  	</set>
+  	WHERE 
+  		SUP_IDX = #{supIdx}  
+    AND 
+    	GRO_IDX = #{groIdx}  
+</update>
 </mapper>
