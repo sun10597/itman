@@ -7,36 +7,35 @@
 <html lang="ko">
  <head>
  <%@ include file="../_inc/title.jsp" %>
- <link href="<c:url value='/itman_static/_css/bbs.css'/>" rel="stylesheet" type="text/css">
  </head>
 <body>
 <%@ include file="../_inc/header.jsp" %>
 	<div id="contents">
-		<div class="tit_search">
-			<h2>자산 관리</h2>
-			<form id="frmSubmit" method="get" action="assetList.do" >
-				<p class="list_search">
-					<select name="searchCondition">
-						<option value="all" <c:if test="${egovItmanAssetVO.searchCondition == 'all'}">selected</c:if>>전체</option>
-						<option value="ASS_ULID" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_ULID'}">selected</c:if>>일련번호</option>
-						<option value="ASS_NAME" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_NAME'}">selected</c:if>>자산명</option>
-						<option value="ASS_CAT_NAME" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_CAT_NAME'}">selected</c:if>>분류</option>
+		<form id="frmSubmit" method="get" action="assetList.do" >
+			<div class="tit_search">
+				<h2>자산 관리</h2>
+					<p class="list_search">
+						<select name="searchCondition">
+							<option value="all" <c:if test="${egovItmanAssetVO.searchCondition == 'all'}">selected</c:if>>전체</option>
+							<option value="ASS_ULID" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_ULID'}">selected</c:if>>일련번호</option>
+							<option value="ASS_NAME" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_NAME'}">selected</c:if>>자산명</option>
+							<option value="ASS_CAT_NAME" <c:if test="${egovItmanAssetVO.searchCondition == 'ASS_CAT_NAME'}">selected</c:if>>분류</option>
+						</select>
+						<input type="text" name="searchKeyword"  value="${egovItmanAssetVO.searchKeyword}" placeholder="검색어를 입력해주세요.">
+						<input type="hidden" name="pageIndex" value="${egovItmanAssetVO.pageIndex}"/>
+						<input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;"></input>
+					</p>
+			</div>
+			<div class="num_list">
+				<p class="total">총 <span>${paginationInfo.totalRecordCount}</span>건의 결과가 있습니다.</p>
+				<p class="view">
+					<select id="recordCountPerPage" name="recordCountPerPage" >
+						<option value="10" <c:if test="${egovItmanAssetVO.recordCountPerPage == 10}">selected</c:if>>10개씩보기</option>
+						<option value="20" <c:if test="${egovItmanAssetVO.recordCountPerPage == 20}">selected</c:if>>20개씩보기</option>
+						<option value="40" <c:if test="${egovItmanAssetVO.recordCountPerPage == 40}">selected</c:if>>40개씩보기</option>
 					</select>
-					<input type="text" name="searchKeyword"  value="${egovItmanAssetVO.searchKeyword}" placeholder="검색어를 입력해주세요.">
-					<input type="hidden" name="pageIndex" value="${egovItmanAssetVO.pageIndex}"/>
-					<input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;"></input>
 				</p>
-		</div>
-		<div class="num_list">
-			<p class="total">총 <span>${paginationInfo.totalRecordCount}</span>건의 결과가 있습니다.</p>
-			<p class="view">
-				<select id="recordCountPerPage" name="recordCountPerPage" >
-					<option value="10" <c:if test="${egovItmanAssetVO.recordCountPerPage == 10}">selected</c:if>>10개씩보기</option>
-					<option value="20" <c:if test="${egovItmanAssetVO.recordCountPerPage == 20}">selected</c:if>>20개씩보기</option>
-					<option value="40" <c:if test="${egovItmanAssetVO.recordCountPerPage == 40}">selected</c:if>>40개씩보기</option>
-				</select>
-			</p>
-		</div>
+			</div>
 		</form>
 		
 		<!-- 글쓰기 버튼-->
@@ -118,17 +117,13 @@
 
 		<div id="paging">
 			<p class="paging">
-<%-- 				<c:if test="${paginationInfo.currentPageNo > paginationInfo.firstPageNo}"> --%>
 					<a href="javascript:linkPage(1)" class="prev end"><img src="<c:url value='/itman_static/_img/first.png'/>" alt="맨처음"></a>
 					<a href="javascript:linkPage(${paginationInfo.currentPageNo - 1})" class="prev"><img src="<c:url value='/itman_static/_img/prev.png'/>" alt="이전으로"></a>
-<%-- 				</c:if> --%>
 				<c:forEach var="i" begin="${paginationInfo.firstPageNo}" end="${paginationInfo.lastPageNo}">
 					<a class="<c:if test="${i == paginationInfo.currentPageNo}">on</c:if>" href="javascript:linkPage(${i})">${i}</a>
 				</c:forEach>
-<%-- 				<c:if test="${paginationInfo.currentPageNo < paginationInfo.totalPageCount}"> --%>
 					<a href="javascript:linkPage(${paginationInfo.currentPageNo + 1})" class="next"><img src="<c:url value='/itman_static/_img/next.png'/>" alt="다음으로"></a>
 					<a href="javascript:linkPage(${paginationInfo.totalPageCount})" class="next end"><img src="<c:url value='/itman_static/_img/last.png'/>" alt="맨마지막"></a>
-<%-- 				</c:if> --%>
 			</p>
 		</div>
 	</div>

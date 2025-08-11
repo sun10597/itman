@@ -32,12 +32,11 @@ public class EgovItmanAssetVO {
 	private String searchKeyword = "";
 	
 	// 페이징
-	private int pageIndex = 1;
+	private int pageIndex = 1; // 현재 페이지 번호
 	private int pageSize = 10; // JSP에서 보여줄 페이지 갯수
 	private int recordCountPerPage = 10; // 한 페이지당 게시되는 게시물 건 수
-	private int firstIndex = 1;
-	private int lastIndex = 1;
-	private int totalRecordCount = 0;
+	private int firstIndex = 1; // 현재 페이지 시작 인덱스 (DB 쿼리 OFFSET)
+	private int totalRecordCount = 0; // 전체 레코드 수 (DB 쿼리 LIMIT)
 	
 	public String getAssCatName() {
 		return assCatName;
@@ -271,13 +270,13 @@ public class EgovItmanAssetVO {
 		this.firstIndex = firstIndex;
 	}
 
-	public int getLastIndex() {
-		return lastIndex;
-	}
-
-	public void setLastIndex(int lastIndex) {
-		this.lastIndex = lastIndex;
-	}
+//	public int getLastIndex() {
+//		return lastIndex;
+//	}
+//
+//	public void setLastIndex(int lastIndex) {
+//		this.lastIndex = lastIndex;
+//	}
 
 	public int getTotalRecordCount() {
 		return totalRecordCount;

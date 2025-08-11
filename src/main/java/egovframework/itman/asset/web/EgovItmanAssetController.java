@@ -75,7 +75,6 @@ public class EgovItmanAssetController {
 		paginationInfo.setPageSize(egovItmanAssetVO.getPageSize());
 
 		egovItmanAssetVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
-		egovItmanAssetVO.setLastIndex(paginationInfo.getLastRecordIndex());
 		egovItmanAssetVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
 		
 		egovItmanAssetVO.setGroIdx(groIdx);
