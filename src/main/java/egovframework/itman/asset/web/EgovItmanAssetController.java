@@ -10,6 +10,7 @@ import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
+import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,7 +25,6 @@ import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
@@ -51,6 +51,7 @@ public class EgovItmanAssetController {
 	
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
+			EgovItmanAssetVO egovItmanAssetVO,
 			EgovItmanGroupVO egovItmanGroupVO, 
 			EgovItmanMemberVO egovItmanMemberVO,
 			HttpSession session,
@@ -67,11 +68,22 @@ public class EgovItmanAssetController {
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
-		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanGroupVO);
+		// 페이징
+		PaginationInfo paginationInfo = new PaginationInfo();
+		paginationInfo.setCurrentPageNo(egovItmanAssetVO.getPageIndex());
+		paginationInfo.setRecordCountPerPage(egovItmanAssetVO.getRecordCountPerPage());
+		paginationInfo.setPageSize(egovItmanAssetVO.getPageSize());
+
+		egovItmanAssetVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+		egovItmanAssetVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
 		
-		
+		egovItmanAssetVO.setGroIdx(groIdx);
+		List<EgovItmanAssetVO> assetList = egovItmanAssetService.selectAssetList(egovItmanAssetVO);
 		model.addAttribute("assetList", assetList);
+		
+		int totCnt = egovItmanAssetService.selectAssetListTotCnt(egovItmanAssetVO);
+		paginationInfo.setTotalRecordCount(totCnt);
+		model.addAttribute("paginationInfo", paginationInfo);
 		
 		return "itman/ingroup/assetList";
 	}

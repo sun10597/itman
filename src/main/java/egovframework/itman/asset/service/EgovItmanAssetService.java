@@ -3,13 +3,11 @@ package egovframework.itman.asset.service;
 import java.util.List;
 import java.util.Map;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
-
 public interface EgovItmanAssetService {
 
-	List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO);
+	List<EgovItmanAssetVO> selectAssetList(EgovItmanAssetVO egovItmanAssetVO);
 
-	int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO);
+	int selectAssetListTotCnt(EgovItmanAssetVO egovItmanAssetVO);
 
 	int insertAsset(EgovItmanAssetVO egovItmanAssetVO);
 

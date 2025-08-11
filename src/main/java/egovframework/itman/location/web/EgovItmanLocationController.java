@@ -7,6 +7,7 @@ import java.util.Map;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
+import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -157,15 +158,32 @@ public class EgovItmanLocationController {
 	
 	@RequestMapping("/popup/locationPop.do")
 	public String locationPop(
-			EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanLocationVO searchVO,
 			Model model,
-			HttpSession session
-			) {
+			HttpSession session,
+			@RequestParam(value="searchKeyword", required=false) String searchKeyword
+			) throws Exception {
 		
+		/** paging setting */
+		PaginationInfo paginationInfo = new PaginationInfo();
+		paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+		paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
+		paginationInfo.setPageSize(searchVO.getPageSize());
+
+		searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+		searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
+		searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
+
 		String groIdx = (String) session.getAttribute("groIdx");
-		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanGroupVO);
+		searchVO.setGroIdx(groIdx);
+		searchVO.setLocName(searchKeyword);
+
+		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(searchVO);
 		model.addAttribute("locationList", locationList);
+
+		int totCnt = egovItmanLocationService.selectLocationListTotCnt(searchVO);
+		paginationInfo.setTotalRecordCount(totCnt);
+		model.addAttribute("paginationInfo", paginationInfo);
 		
 		return "itman/popup/locationPop";
 	}

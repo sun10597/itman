@@ -8,7 +8,9 @@ import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 public interface EgovItmanLocationService {
 
-	List<EgovItmanLocationVO> selectLocationList(EgovItmanGroupVO egovItmanGroupVO);
+	List<EgovItmanLocationVO> selectLocationList(EgovItmanLocationVO searchVO);
+
+	int selectLocationListTotCnt(EgovItmanLocationVO searchVO);
 
 	int insertLocation(EgovItmanLocationVO egovItmanLocationVO);
 
