@@ -125,14 +125,16 @@ public class EgovItmanSupplierController {
 	//수정
 	@RequestMapping("popup/contEditItmSupplier.do")
 	public String contEditItmSupplier(
+			@RequestParam(name="idx") String supIdx,
 			HttpSession session,
 			Model model) {
 		String groIdx = (String) session.getAttribute("groIdx");
 		Map<String, Object> paramMap = new HashMap<>();
 		paramMap.put("groIdx", groIdx);
+		paramMap.put("supIdx", supIdx);
 		
-		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
-		model.addAttribute("supplierList", supplierList);
+	    EgovItmanSupplierVO supplierList = egovItmanSupplierService.selectSupplierOne(paramMap);
+	    model.addAttribute("row", supplierList);
 		return "itman/popup/contEditItmSupplier";
 	}
 	

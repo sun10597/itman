@@ -13,11 +13,9 @@
 		<div class="pop_cont">
 			<form method="post" id="itmSupplierForm" action="./pp_process/updateSupplierProc.do">
 			<ul class="contEdit">
-			<c:set var="row" value="${supplierList[0]}" />
 			<input type="hidden" name="supIdx"  value="${row.supIdx}" />
 			<input type="hidden" name="groIdx"  value="${row.groIdx}" />
 				<li>
-					<input type="hidden" name="sup_idx" value="${row.supIdx}">
 					<p class="tit">구매처 명<span>*</span></p>
 					<p class="cont"><input type="text" id="supName" name="supName" placeholder="구매처 명을 입력해주세요." value="${row.supName}"></p>
 				</li>

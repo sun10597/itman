@@ -36,5 +36,10 @@ public class EgovItmanSupplierServiceImpl implements EgovItmanSupplierService{
 	public int updateSupplier(EgovItmanSupplierVO egovItmanSupplierVO) {
 		return egovItmanSupplierDAO.updateSupplier(egovItmanSupplierVO);
 	}
+
+	@Override
+	public EgovItmanSupplierVO selectSupplierOne(Map<String, Object> paramMap) {
+		return egovItmanSupplierDAO.selectSupplierOne(paramMap);
+	}
 	
 }

@@ -96,4 +96,15 @@
     AND 
     	GRO_IDX = #{groIdx}  
 </update>
+<select id="selectSupplierOne" parameterType="map" resultType="egovframework.itman.supplier.service.EgovItmanSupplierVO">
+  SELECT
+  	*
+  FROM
+  	ITM_SUPPLIER
+  WHERE 
+  	SUP_IDX = #{supIdx}  
+   AND 
+   	GRO_IDX = #{groIdx}
+</select>
+
 </mapper>
