@@ -1,6 +1,7 @@
 package egovframework.itman.location.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
+import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Service("egovItmanLocationService")
 public class EgovItmanLocationServiceImpl implements EgovItmanLocationService{
@@ -24,6 +26,26 @@ public class EgovItmanLocationServiceImpl implements EgovItmanLocationService{
 	@Override
 	public int insertLocation(EgovItmanLocationVO egovItmanLocationVO) {
 		return egovItmanLocationDAO.insertLocation(egovItmanLocationVO);
+	}
+
+	@Override
+	public int selectLocationCount(Map<String, Object> paramMap) {
+		return egovItmanLocationDAO.selectLocationCount(paramMap);
+	}
+
+	@Override
+	public List<EgovItmanLocationVO> selectLocationMap(Map<String, Object> paramMap) {
+		return egovItmanLocationDAO.selectLocationMap(paramMap);
+	}
+
+	@Override
+	public EgovItmanLocationVO selectLocationOne(Map<String, Object> paramMap) {
+		return egovItmanLocationDAO.selectLocationOne(paramMap);
+	}
+
+	@Override
+	public int updateLocation(EgovItmanLocationVO egovItmanLocationVO) {
+		return egovItmanLocationDAO.updateLocation(egovItmanLocationVO);
 	}
 	
 }

@@ -9,7 +9,7 @@ public class EgovItmanLocationVO {
 	private String regDate;
 	private String regIdx;
 	private String modDate;
-	private String modeIdx;
+	private String modIdx;
 	private String delYn;
 	private String delIdx;
 	private String delDate;
@@ -71,12 +71,12 @@ public class EgovItmanLocationVO {
 		this.modDate = modDate;
 	}
 
-	public String getModeIdx() {
-		return modeIdx;
+	public String getModIdx() {
+		return modIdx;
 	}
 
-	public void setModeIdx(String modeIdx) {
-		this.modeIdx = modeIdx;
+	public void setModIdx(String modeIdx) {
+		this.modIdx = modeIdx;
 	}
 
 	public String getDelYn() {

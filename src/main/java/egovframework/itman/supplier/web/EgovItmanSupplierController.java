@@ -53,7 +53,6 @@ public class EgovItmanSupplierController {
 		
 		//그룹조회
 		egovItmanMemberVO.setMemIdx(memIdx);
-		egovItmanGroupVO.setGroIdx(groIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
