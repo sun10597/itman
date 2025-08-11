@@ -97,7 +97,7 @@ public class EgovItmanAssetController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-		egovItmanGroupVO.setGroIdx(groIdx);
+		egovItmanGroupVO.setGroIdx(groIdx);		
 		model.addAttribute("groIdx", groIdx);
 		
 		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
@@ -106,8 +106,16 @@ public class EgovItmanAssetController {
 		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
 		model.addAttribute("stateList", stateList);
 		
-		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx",groIdx);
+		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
 		model.addAttribute("supplierList", supplierList);
+		
+		System.err.println("supplierList.size(): " + supplierList.size());
+		System.err.println("supplierList.size(): " + supplierList.size());
+		System.err.println("supplierList.size(): " + supplierList.size());
+		System.err.println("supplierList.size(): " + supplierList.size());
+		System.err.println("supplierList.size(): " + supplierList.size());
 		
 		return "itman/ingroup/assetWrite";
 	}
