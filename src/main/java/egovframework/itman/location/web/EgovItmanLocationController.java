@@ -1,6 +1,8 @@
 package egovframework.itman.location.web;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
@@ -15,6 +17,7 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
+import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Controller
 public class EgovItmanLocationController {
@@ -24,12 +27,16 @@ public class EgovItmanLocationController {
 	
 	@Resource(name = "egovItmanGroupService")
 	EgovItmanGroupService egovItmanGroupService;
-
+	
+	//조회
 	@RequestMapping("ingroup/locList.do")
 	public String locList(EgovItmanGroupVO egovItmanGroupVO,
 			EgovItmanMemberVO egovItmanMemberVO,
 			HttpSession session,
-			Model model
+			Model model,
+			@RequestParam(value="search", required=false, defaultValue="all") String search,
+			@RequestParam(value="like", required=false, defaultValue="") String like,
+			@RequestParam(value="page", required=false, defaultValue="1") int page
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
@@ -42,9 +49,36 @@ public class EgovItmanLocationController {
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
 		
+		//페이징
+		int pageResult = 10;                       
+		int start = (page - 1) * pageResult;
+		
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		paramMap.put("search", search);
+		paramMap.put("like", like);
+		paramMap.put("start", start);
+		paramMap.put("pageResult", pageResult);
+		  
+		int count = egovItmanLocationService.selectLocationCount(paramMap);
+		int totalPage = (int) Math.ceil((double) count / pageResult);
+		
+		//리스트 조회 검색
+		List<EgovItmanLocationVO> LocationList = egovItmanLocationService.selectLocationMap(paramMap);
+	    
+		model.addAttribute("LocationList", LocationList);
+	    model.addAttribute("count", count);
+	    model.addAttribute("page", page);
+	    model.addAttribute("pageResult", pageResult);
+	    model.addAttribute("totalPage", totalPage);
+	    model.addAttribute("search", search);
+	    model.addAttribute("like", like);
+
+		
 		return "itman/ingroup/locList";
 	}
 	
+	//추가
 	@RequestMapping("/popup/contWriteItmLocation.do")
 	public String contWriteItmLocation(
 			HttpSession session,
@@ -79,6 +113,47 @@ public class EgovItmanLocationController {
 		
 		return "itman/common/msgAlertReload";
 	}
+	
+	//수정
+	@RequestMapping("popup/contEditItmLocation.do")
+	public String contEditItmLocation(
+			@RequestParam(name="locIdx") String locIdx,
+			HttpSession session,
+			Model model) {
+		String groIdx = (String) session.getAttribute("groIdx");
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		paramMap.put("locIdx", locIdx);
+		
+	    EgovItmanLocationVO LocationOne = egovItmanLocationService.selectLocationOne(paramMap);
+	    model.addAttribute("row", LocationOne);
+		return "itman/popup/contEditItmLocation";
+	}
+	
+	//수정Proc
+	@RequestMapping("/popup/pp_process/updateItmLocationProc.do")
+	public String updateItmLocationProc(
+			EgovItmanLocationVO egovItmanLocationVO,
+			Model model,
+			HttpSession session
+			) {
+		
+		String memIdx = (String) session.getAttribute("memIdx");
+		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanLocationVO.setModIdx(memIdx);
+		egovItmanLocationVO.setGroIdx(groIdx);
+		
+		int result = egovItmanLocationService.updateLocation(egovItmanLocationVO);
+		
+		if (result == 1) {
+			model.addAttribute("msg", "위치가 성공적으로 수정되었습니다!");
+		} else if (result == 0){
+			model.addAttribute("msg", "실패");
+		}
+		
+		return "itman/common/msgAlertReload";
+	}
+	
 	
 	@RequestMapping("/popup/locationPop.do")
 	public String locationPop(
