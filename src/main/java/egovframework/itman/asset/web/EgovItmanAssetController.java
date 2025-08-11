@@ -30,6 +30,9 @@ import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeService;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
+import egovframework.itman.division.service.EgovItmanDivisionService;
 
 @Controller
 public class EgovItmanAssetController {
@@ -48,6 +51,12 @@ public class EgovItmanAssetController {
 	
 	@Resource(name = "egovItmanSupplierService")
 	EgovItmanSupplierService egovItmanSupplierService;
+
+	@Resource(name = "egovItmanEmployeeService")
+	EgovItmanEmployeeService egovItmanEmployeeService;
+
+	@Resource(name = "egovItmanDivisionService")
+	EgovItmanDivisionService egovItmanDivisionService;
 	
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
@@ -226,5 +235,58 @@ public class EgovItmanAssetController {
 					+ "</script>";
 		}
 		return "";
+	}
+	
+	@RequestMapping(value="ingroup/assetAutoUlidProc.do", produces = "application/json; charset=UTF-8")
+	@ResponseBody
+	public String assetAutoUlidProc(
+			@RequestParam("groIdx") String groIdx,
+			@RequestParam("assCatIdx") String assCatIdx,
+			@RequestParam("empIdx") String empIdx
+			) {
+		try {
+			if (groIdx == null || groIdx.isEmpty() || assCatIdx == null || assCatIdx.isEmpty() || empIdx == null || empIdx.isEmpty()) {
+				return "{\"status\":\"error\",\"message\":\"필수 파라미터 누락\"}";
+			}
+
+			// 1) Category code
+			Map<String, Object> param = new HashMap<>();
+			param.put("groIdx", groIdx);
+			param.put("assCatIdx", assCatIdx);
+			String catCode = egovItmanAssetCategoryService.selectAssetCategoryCode(param);
+
+			// 2) Employee num and division idx
+			Map<String, Object> empParam = new HashMap<>();
+			empParam.put("groIdx", groIdx);
+			empParam.put("empIdx", empIdx);
+			EgovItmanEmployeeVO empVO = egovItmanEmployeeService.selectEmploBasicByGroup(empParam);
+			String empNum = empVO != null ? empVO.getEmpNum() : null;
+			String divIdx = empVO != null ? empVO.getDivIdx() : null;
+
+			// 3) Division code
+			Map<String, Object> divParam = new HashMap<>();
+			divParam.put("groIdx", groIdx);
+			divParam.put("divIdx", divIdx);
+			String divCode = egovItmanDivisionService.selectDivisionCode(divParam);
+
+			if (catCode == null || divCode == null || empNum == null) {
+				return "{\"status\":\"error\",\"message\":\"코드 조회 실패\"}";
+			}
+
+			String baseUlid = catCode + "-" + divCode + "-" + empNum;
+
+			Map<String, Object> ulidParam = new HashMap<>();
+			ulidParam.put("groIdx", groIdx);
+			ulidParam.put("baseUlid", baseUlid);
+			String nextUlid = egovItmanAssetService.selectNextUlid(ulidParam);
+
+			if (nextUlid == null || nextUlid.isEmpty()) {
+				return "{\"status\":\"error\",\"message\":\"ULID 생성 실패\"}";
+			}
+
+			return "{\"status\":\"success\",\"ulid\":\"" + nextUlid + "\"}";
+		} catch (Exception e) {
+			return "{\"status\":\"error\",\"message\":\"서버 오류\"}";
+		}
 	}
 }

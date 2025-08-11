@@ -115,4 +115,15 @@
 		
 	</update>
 
+	<select id="selectNextUlid" parameterType="map" resultType="string">
+		SELECT
+			CONCAT(#{baseUlid}, '-',
+					LPAD(IFNULL(MAX(CAST(SUBSTRING_INDEX(ASS_ULID, '-', -1) AS UNSIGNED)) + 1, 1), 2, '0')) AS next_ulid
+		FROM
+			ITM_ASSET
+		WHERE
+			GRO_IDX = #{groIdx}
+		AND ASS_ULID LIKE CONCAT(#{baseUlid}, '-%')
+	</select>
+
 </mapper>

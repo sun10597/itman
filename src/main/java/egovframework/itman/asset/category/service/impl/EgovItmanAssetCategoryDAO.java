@@ -1,6 +1,7 @@
 package egovframework.itman.asset.category.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
@@ -18,6 +19,10 @@ public class EgovItmanAssetCategoryDAO extends EgovAbstractMapper{
 
 	public int insertAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
 		return insert("egovItmanAssetCategoryDAO.insertAssetCategory", egovItmanAssetCategoryVO);
+	}
+	
+	public String selectAssetCategoryCode(Map<String, Object> params) {
+		return selectOne("egovItmanAssetCategoryDAO.selectAssetCategoryCode", params);
 	}
 	
 }

@@ -3,7 +3,7 @@
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="egovItmanDivisionDAO">
 	<select id="selectDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO" resultType="String">
-	
+		
 			SELECT
 				DIV_NAME
 			FROM
@@ -11,6 +11,12 @@
 			WHERE
 				DIV_IDX = #{divIdx}
 				 
+	</select>
+
+	<select id="selectDivisionCode" parameterType="map" resultType="string">
+		SELECT DIV_CODE 
+		FROM ITM_DIVISION 
+		WHERE GRO_IDX = #{groIdx} AND DIV_IDX = #{divIdx}
 	</select>
 
 </mapper>

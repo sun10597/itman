@@ -23,4 +23,10 @@
 		
 	</insert>
 
+	<select id="selectAssetCategoryCode" parameterType="map" resultType="string">
+		SELECT ASS_CAT_CODE 
+		FROM ITM_ASSET_CATEGORY 
+		WHERE GRO_IDX = #{groIdx} AND ASS_CAT_IDX = #{assCatIdx}
+	</select>
+
 </mapper>
