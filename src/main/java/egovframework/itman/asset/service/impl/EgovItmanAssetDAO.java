@@ -7,13 +7,16 @@ import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
 import egovframework.itman.asset.service.EgovItmanAssetVO;
-import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Repository("egovItmanAssetDAO")
 public class EgovItmanAssetDAO extends EgovAbstractMapper{
 
-	public List<EgovItmanAssetVO> selectAssetList (EgovItmanGroupVO egovItmanGroupVO) {
-		return selectList("egovItmanAssetDAO.selectAssetList", egovItmanGroupVO);
+	public List<EgovItmanAssetVO> selectAssetList (EgovItmanAssetVO egovItmanAssetVO) {
+		return selectList("egovItmanAssetDAO.selectAssetList", egovItmanAssetVO);
+	}
+
+	public int selectAssetListTotCnt(EgovItmanAssetVO egovItmanAssetVO) {
+		return selectOne("egovItmanAssetDAO.selectAssetListTotCnt", egovItmanAssetVO);
 	}
 
 	public int insertAsset(EgovItmanAssetVO egovItmanAssetVO) {

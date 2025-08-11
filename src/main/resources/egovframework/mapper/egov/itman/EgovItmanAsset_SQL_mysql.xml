@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="egovItmanAssetDAO">
-	<select id="selectAssetList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
+	<select id="selectAssetList" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
 	
 			SELECT
 		        ASS.*,
@@ -21,7 +21,59 @@
 		    WHERE
 		    	ASS.GRO_IDX = #{groIdx}
 		    AND ASS.DEL_YN = 'N'
+		    <if test="searchCondition == 'all' or searchCondition == ''">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND (ASS.ASS_ULID LIKE CONCAT('%', #{searchKeyword}, '%') OR ASS.ASS_NAME LIKE CONCAT('%', #{searchKeyword}, '%') OR ASS_CAT.ASS_CAT_NAME LIKE CONCAT('%', #{searchKeyword}, '%'))
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_ULID'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS.ASS_ULID LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_NAME'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS.ASS_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_CAT_NAME'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS_CAT.ASS_CAT_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
+			LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
 				
+	</select>
+	
+	<select id="selectAssetListTotCnt" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO" resultType="int">
+			SELECT
+		        COUNT(*)
+		    FROM 
+		    	ITM_ASSET ASS
+		    LEFT JOIN ITM_ASSET_CATEGORY ASS_CAT ON ASS.ASS_CAT_IDX = ASS_CAT.ASS_CAT_IDX
+		    WHERE
+		    	ASS.GRO_IDX = #{groIdx}
+		    AND ASS.DEL_YN = 'N'
+		    <if test="searchCondition == 'all' or searchCondition == ''">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND (ASS.ASS_ULID LIKE CONCAT('%', #{searchKeyword}, '%') OR ASS.ASS_NAME LIKE CONCAT('%', #{searchKeyword}, '%') OR ASS_CAT.ASS_CAT_NAME LIKE CONCAT('%', #{searchKeyword}, '%'))
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_ULID'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS.ASS_ULID LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_NAME'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS.ASS_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
+			<if test="searchCondition == 'ASS_CAT_NAME'">
+				<if test="searchKeyword != null and searchKeyword != ''">
+					AND ASS_CAT.ASS_CAT_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+				</if>
+			</if>
 	</select>
 	
 	<insert id="insertAsset" parameterType="egovframework.itman.group.service.EgovItmanGroupVO">

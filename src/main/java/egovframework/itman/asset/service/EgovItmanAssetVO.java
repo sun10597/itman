@@ -27,6 +27,18 @@ public class EgovItmanAssetVO {
 	private String locName;
 	private String supName;
 	
+	// 검색 조건
+	private String searchCondition = "";
+	private String searchKeyword = "";
+	
+	// 페이징
+	private int pageIndex = 1;
+	private int pageSize = 10; // JSP에서 보여줄 페이지 갯수
+	private int recordCountPerPage = 10; // 한 페이지당 게시되는 게시물 건 수
+	private int firstIndex = 1;
+	private int lastIndex = 1;
+	private int totalRecordCount = 0;
+	
 	public String getAssCatName() {
 		return assCatName;
 	}
@@ -211,4 +223,68 @@ public class EgovItmanAssetVO {
 		this.uuid = uuid;
 	}
 
+	public String getSearchCondition() {
+		return searchCondition;
+	}
+
+	public void setSearchCondition(String searchCondition) {
+		this.searchCondition = searchCondition;
+	}
+
+	public String getSearchKeyword() {
+		return searchKeyword;
+	}
+
+	public void setSearchKeyword(String searchKeyword) {
+		this.searchKeyword = searchKeyword;
+	}
+
+	public int getPageIndex() {
+		return pageIndex;
+	}
+
+	public void setPageIndex(int pageIndex) {
+		this.pageIndex = pageIndex;
+	}
+
+	public int getPageSize() {
+		return pageSize;
+	}
+
+	public void setPageSize(int pageSize) {
+		this.pageSize = pageSize;
+	}
+
+	public int getRecordCountPerPage() {
+		return recordCountPerPage;
+	}
+
+	public void setRecordCountPerPage(int recordCountPerPage) {
+		this.recordCountPerPage = recordCountPerPage;
+	}
+
+	public int getFirstIndex() {
+		return firstIndex;
+	}
+
+	public void setFirstIndex(int firstIndex) {
+		this.firstIndex = firstIndex;
+	}
+
+	public int getLastIndex() {
+		return lastIndex;
+	}
+
+	public void setLastIndex(int lastIndex) {
+		this.lastIndex = lastIndex;
+	}
+
+	public int getTotalRecordCount() {
+		return totalRecordCount;
+	}
+
+	public void setTotalRecordCount(int totalRecordCount) {
+		this.totalRecordCount = totalRecordCount;
+	}
 }
+
