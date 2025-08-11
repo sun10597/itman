@@ -217,16 +217,30 @@ public class EgovItmanEmployeeController {
     // --- 여기서부터 필요하면 추가 기능 구현 ---
 	@RequestMapping("popup/searchPop.do")
 	public String searchPop(
+			@ModelAttribute("searchVO") EgovItmanEmployeeSearchVO searchVO,
 			HttpSession session,
 			Model model
-			) {
-		
+			) throws Exception {
+
 		String groIdx = (String) session.getAttribute("groIdx");
-		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanEmployeeVO> employeeList = egovItmanEmployeeService.selectEmployeeList(egovItmanGroupVO);
-		model.addAttribute("employeeList", employeeList);
-		
+		searchVO.setGroIdx(groIdx);
+
+        PaginationInfo paginationInfo = new PaginationInfo();
+        paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+        paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
+        paginationInfo.setPageSize(searchVO.getPageSize());
+
+        searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+        searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
+        searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
+
+	    List<?> resultList = egovItmanEmployeeService.selectEmploList(searchVO);
+	    int totCnt = egovItmanEmployeeService.selectEmploListTotCnt(searchVO);
+	    paginationInfo.setTotalRecordCount(totCnt);
+
+	    model.addAttribute("resultList", resultList);
+	    model.addAttribute("paginationInfo", paginationInfo);
+
 		return "itman/popup/searchPop";
 	}
 	
