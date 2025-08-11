@@ -117,13 +117,13 @@
 
 		<div id="paging">
 			<p class="paging">
-					<a href="javascript:linkPage(1)" class="prev end"><img src="<c:url value='/itman_static/_img/first.png'/>" alt="맨처음"></a>
-					<a href="javascript:linkPage(${paginationInfo.currentPageNo - 1})" class="prev"><img src="<c:url value='/itman_static/_img/prev.png'/>" alt="이전으로"></a>
+					<a href="#" class="prev end" data-page="1"><img src="<c:url value='/itman_static/_img/first.png'/>" alt="맨처음"></a>
+					<a href="#" class="prev" data-page="${paginationInfo.currentPageNo - 1}"><img src="<c:url value='/itman_static/_img/prev.png'/>" alt="이전으로"></a>
 				<c:forEach var="i" begin="${paginationInfo.firstPageNo}" end="${paginationInfo.lastPageNo}">
-					<a class="<c:if test="${i == paginationInfo.currentPageNo}">on</c:if>" href="javascript:linkPage(${i})">${i}</a>
+					<a class="<c:if test="${i == paginationInfo.currentPageNo}">on</c:if>" href="#" data-page="${i}">${i}</a>
 				</c:forEach>
-					<a href="javascript:linkPage(${paginationInfo.currentPageNo + 1})" class="next"><img src="<c:url value='/itman_static/_img/next.png'/>" alt="다음으로"></a>
-					<a href="javascript:linkPage(${paginationInfo.totalPageCount})" class="next end"><img src="<c:url value='/itman_static/_img/last.png'/>" alt="맨마지막"></a>
+					<a href="#" class="next" data-page="${paginationInfo.currentPageNo + 1}"><img src="<c:url value='/itman_static/_img/next.png'/>" alt="다음으로"></a>
+					<a href="#" class="next end" data-page="${paginationInfo.totalPageCount}"><img src="<c:url value='/itman_static/_img/last.png'/>" alt="맨마지막"></a>
 			</p>
 		</div>
 	</div>
@@ -131,13 +131,26 @@
 	
 </body>
 <script>
-	function linkPage(pageIndex) {
-		document.getElementById('frmSubmit').pageIndex.value = pageIndex;
-		document.getElementById('frmSubmit').submit();
-	}
+	function linkPage(pageIndex){
+    var totalPageCount = ${paginationInfo.totalPageCount};
+
+    if (pageIndex < 1 || pageIndex > totalPageCount) {
+        return;
+    }
+	document.getElementById('frmSubmit').pageIndex.value = pageIndex;
+	document.getElementById('frmSubmit').submit();
+}
+
+	$('#paging a').on('click', function(e) {
+		e.preventDefault(); 
+		var page = $(this).data('page');
+		if (page) {
+			linkPage(page);
+		}
+	});
 
 	$('#recordCountPerPage').on('change', function () {
-		document.getElementById('frmSubmit').pageIndex.value = 1; // 페이지당 게시물 수 변경 시 1페이지로 이동
+		document.getElementById('frmSubmit').pageIndex.value = 1; 
 		document.getElementById('frmSubmit').submit();
 	})
 	</script>

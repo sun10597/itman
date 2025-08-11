@@ -2,27 +2,40 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="egovItmanLocationDAO">
-	<select id="selectLocationList" parameterType="egovframework.itman.group.service.EgovItmanGroupVO" resultType="egovframework.itman.location.service.EgovItmanLocationVO">
+	<select id="selectLocationList" parameterType="egovframework.itman.location.service.EgovItmanLocationVO" resultType="egovframework.itman.location.service.EgovItmanLocationVO">
+		SELECT
+			* 
+		FROM 
+			ITM_LOCATION
+		WHERE
+			GRO_IDX = #{groIdx}
+		AND DEL_YN = 'N'
+		<if test="locName != null and locName != ''">
+			AND LOC_NAME LIKE CONCAT('%', #{locName}, '%')
+		</if>
+		ORDER BY LOC_IDX DESC
+		LIMIT #{firstIndex}, #{recordCountPerPage}
+	</select>
 	
-			SELECT
-				* 
-			FROM 
-				ITM_LOCATION
-			WHERE
-				GRO_IDX = #{groIdx}
-			AND DEL_YN = 'N'
-				
+	<select id="selectLocationListTotCnt" parameterType="egovframework.itman.location.service.EgovItmanLocationVO" resultType="int">
+		SELECT
+			COUNT(*)
+		FROM
+			ITM_LOCATION
+		WHERE
+			GRO_IDX = #{groIdx}
+		AND DEL_YN = 'N'
+		<if test="locName != null and locName != ''">
+			AND LOC_NAME LIKE CONCAT('%', #{locName}, '%')
+		</if>
 	</select>
 	
 	<insert id="insertLocation" parameterType="egovframework.itman.location.service.EgovItmanLocationVO">
-		
 		INSERT INTO
 			ITM_LOCATION
 			(GRO_IDX, LOC_CODE, LOC_NAME, SL_NOTE, REG_DATE, REG_IDX)
         VALUES
         	(#{groIdx}, #{locCode}, #{locName}, #{slNote}, now(), #{regIdx})
-			
-		
 	</insert>
 
 </mapper>
