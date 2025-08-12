@@ -53,5 +53,10 @@ public class EgovItmanLocationServiceImpl extends EgovAbstractServiceImpl implem
 	public int updateLocation(EgovItmanLocationVO egovItmanLocationVO) {
 		return egovItmanLocationDAO.updateLocation(egovItmanLocationVO);
 	}
+
+	@Override
+	public int deleteLocation(EgovItmanLocationVO egovItmanLocatsionVO) {
+		return egovItmanLocationDAO.deleteLocation(egovItmanLocatsionVO);
+	}
 	
 }

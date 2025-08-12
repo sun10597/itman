@@ -27,14 +27,14 @@
 		</div>
 		<div class="pop_cont">
 			<form method="POST" id="delForm" action="${pageContext.request.contextPath}/pp_process/listDeleteProc.do">
-			<ul class="contEdit">
-				<li>
-					<p class="tit">비고</p>
-					<p class="cont"><input type="text" name="supMemo" id="supMemo"/></p>
-				</li>
-			</ul>
-			<input type="hidden" id="supIdx" name="supIdx" value="${supIdx}">
-		
+				<input type="hidden" id="idx" name="idx" value="${idx}">
+				<input type="hidden" id="id" name="id" value="${id}">
+				<ul class="contEdit">
+					<li>
+						<p class="tit">비고</p>
+						<p class="cont"><input type="text" name="memo" id="memo"/></p>
+					</li>
+				</ul>		
 				<!--<p class="pop_btn"><a href="javascript:;window.close();" class="del">취소</a><a href="./pp_process/listDeleteProc.do?id=<?=$method?>&target=<?=$target?>" class="comp">삭제</a></p> -->
 				<p class="pop_btn"><a href="javascript:;window.close();" class="del">취소</a><a href="javascript:formSubmit();" id="check" class="comp">삭제</a></p>
 			</form>

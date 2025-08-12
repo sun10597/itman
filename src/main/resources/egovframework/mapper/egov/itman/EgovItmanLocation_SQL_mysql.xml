@@ -119,4 +119,18 @@
     AND 
     	GRO_IDX = #{groIdx}  
 </update>
+<update id="deleteLocation"  parameterType="egovframework.itman.location.service.EgovItmanLocationVO">
+	UPDATE 
+		ITM_LOCATION
+	<set>
+    	DEL_YN = 'Y',
+    	DEL_IDX = #{delIdx},
+    	DEL_DATE = now(),
+    	SL_NOTE = #{slNote}
+  	</set>
+  	WHERE 
+  		LOC_IDX = #{locIdx}  
+    AND 
+    	GRO_IDX = #{groIdx}  
+</update>
 </mapper>

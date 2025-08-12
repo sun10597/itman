@@ -45,44 +45,50 @@ public class EgovItmanSupplierController {
 			@RequestParam(value="page", required=false, defaultValue="1") int page) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
-		egovItmanGroupVO.setGroIdx(groIdx);
-		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
-		model.addAttribute("groupVO", groupVO);
-		
 		String memIdx = (String) session.getAttribute("memIdx");
 		
+		if(memIdx != null) {
+			egovItmanGroupVO.setGroIdx(groIdx);
+			EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+			model.addAttribute("groupVO", groupVO);
+		
+		
 		//그룹조회
-		egovItmanMemberVO.setMemIdx(memIdx);
-		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
-		model.addAttribute("groupList", groupList);
-		
+			egovItmanMemberVO.setMemIdx(memIdx);
+			List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+			model.addAttribute("groupList", groupList);
+			
 		//페이징
-		int pageResult = 10;                       
-		int start = (page - 1) * pageResult;
-		
-		Map<String, Object> paramMap = new HashMap<>();
-		paramMap.put("groIdx", groIdx);
-		paramMap.put("search", search);
-		paramMap.put("like", like);
-		paramMap.put("start", start);
-		paramMap.put("pageResult", pageResult);
-		  
-		int count = egovItmanSupplierService.selectSupplierCount(paramMap);
-		int totalPage = (int) Math.ceil((double) count / pageResult);
+			int pageResult = 10;                       
+			int start = (page - 1) * pageResult;
+			
+			Map<String, Object> paramMap = new HashMap<>();
+			paramMap.put("groIdx", groIdx);
+			paramMap.put("search", search);
+			paramMap.put("like", like);
+			paramMap.put("start", start);
+			paramMap.put("pageResult", pageResult);
+			
+			int count = egovItmanSupplierService.selectSupplierCount(paramMap);
+			int totalPage = (int) Math.ceil((double) count / pageResult);
 		
 		//구매처 리스트 조회 및 검색
-	    List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
-	    model.addAttribute("supplierList", supplierList);
-	    
-	    
-	    model.addAttribute("count", count);
-	    model.addAttribute("page", page);
-	    model.addAttribute("pageResult", pageResult);
-	    model.addAttribute("totalPage", totalPage);
-	    model.addAttribute("search", search);
-	    model.addAttribute("like", like);
-
-		return "itman/ingroup/buyList";
+			List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
+			model.addAttribute("supplierList", supplierList);
+			
+			
+			model.addAttribute("count", count);
+			model.addAttribute("page", page);
+	    	model.addAttribute("pageResult", pageResult);
+	    	model.addAttribute("totalPage", totalPage);
+	    	model.addAttribute("search", search);
+	    	model.addAttribute("like", like);
+	    	
+	    	return "itman/ingroup/buyList";
+		} else {
+			model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/user/login";
+		}
 	}
 	
 	//추가
@@ -93,9 +99,16 @@ public class EgovItmanSupplierController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
-		model.addAttribute("groIdx", groIdx);
+		String memIdx = (String) session.getAttribute("memIdx");
 		
-		return "itman/popup/contWriteItmSupplier";
+		if(memIdx != null) {
+			model.addAttribute("groIdx", groIdx);
+		
+			return "itman/popup/contWriteItmSupplier";
+		} else {
+			model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/common/msgAlertLogin";
+		}
 	}
 	//추가Proc
 	@RequestMapping("popup/ppProcess/writeItmSupplierProc.do")
@@ -124,13 +137,13 @@ public class EgovItmanSupplierController {
 	//수정
 	@RequestMapping("popup/contEditItmSupplier.do")
 	public String contEditItmSupplier(
-			@RequestParam(name="supIdx") String supIdx,
+			@RequestParam(name="idx") String idx,
 			HttpSession session,
 			Model model) {
 		String groIdx = (String) session.getAttribute("groIdx");
 		Map<String, Object> paramMap = new HashMap<>();
 		paramMap.put("groIdx", groIdx);
-		paramMap.put("supIdx", supIdx);
+		paramMap.put("supIdx", idx);
 		
 	    EgovItmanSupplierVO supplierList = egovItmanSupplierService.selectSupplierOne(paramMap);
 	    model.addAttribute("row", supplierList);
@@ -162,30 +175,37 @@ public class EgovItmanSupplierController {
 	}
 	
 	//삭제
-	@RequestMapping("popup/listDelete.do")
-	public String listDelete(
-			@RequestParam("supIdx") String supIdx,
+	@RequestMapping(value="popup/listDelete.do", params="id=buy_del")
+	public String buyListDelete(
+			@RequestParam(value="id", required=false) String id,
+			@RequestParam("idx") String idx,
 			HttpSession session,
 			Model model) {
 		String groIdx = (String) session.getAttribute("groIdx");
 		model.addAttribute("groIdx", groIdx);
-		model.addAttribute("supIdx", supIdx);
+		model.addAttribute("idx", idx);
+		model.addAttribute("id", id);
 		return "itman/popup/listDelete";
 		
 	}
 	
 	//삭제Proc
-	@RequestMapping("pp_process/listDeleteProc.do")
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=buy_del")
 	public String listDeleteProc(
-			@RequestParam("supIdx") String supIdx,
-			@RequestParam("supMemo") String supMemo,
+			@RequestParam("id") String id,
+			@RequestParam("idx") String idx,
+			@RequestParam(value="memo", required=false) String memo, 
 			HttpSession session,
 			Model model,
 			EgovItmanSupplierVO egovItmanSupplierVO) {
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
+		
+		if("buy_del".equals(id)){
 		egovItmanSupplierVO.setDelIdx(memIdx);
 		egovItmanSupplierVO.setGroIdx(groIdx);
+		egovItmanSupplierVO.setSupIdx(idx);
+		egovItmanSupplierVO.setSupMemo(memo);
 	    
 		int result = egovItmanSupplierService.deleteSupplier(egovItmanSupplierVO);
 		
@@ -195,10 +215,14 @@ public class EgovItmanSupplierController {
 			model.addAttribute("msg", "실패");
 		}
 		
-		model.addAttribute("supMemo", supMemo);
-		model.addAttribute("supIdx", supIdx);
+		
+		model.addAttribute("supIdx", idx);
 		model.addAttribute("groIdx", groIdx);
-		return "itman/common/msgAlertReload";		
+		return "itman/common/msgAlertReload";
+		} else {
+			model.addAttribute("msg", "id값이 맞지 않습니다.");
+			return "itman/common/msgAlertReload";
+		}
 	}
 	
 	//구매처 찾기
@@ -222,4 +246,5 @@ public class EgovItmanSupplierController {
 		
 		return "itman/popup/supplierPop";
 	}
+	
 }
