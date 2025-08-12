@@ -34,4 +34,40 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public String selectNextUlid(Map<String, Object> params) {
 		return selectOne("egovItmanAssetDAO.selectNextUlid", params);
 	}
+	
+	public EgovItmanAssetVO selectAssetByUlid(String assUlid) {
+		return selectOne("egovItmanAssetDAO.selectAssetByUlid", assUlid);
+	}
+	
+	public int updateAssetName(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetName", egovItmanAssetVO);
+	}
+	
+	public int updateAssetCategory(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetCategory", egovItmanAssetVO);
+	}
+	
+	public int updateAssetState(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetState", egovItmanAssetVO);
+	}
+	
+	public int updateAssetLocation(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetLocation", egovItmanAssetVO);
+	}
+	
+	public int updateAssetEmployee(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetEmployee", egovItmanAssetVO);
+	}
+	
+	public int updateAssetSupplier(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetSupplier", egovItmanAssetVO);
+	}
+	
+	public int updateAssetBuyDate(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetBuyDate", egovItmanAssetVO);
+	}
+	
+	public int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetPrice", egovItmanAssetVO);
+	}
 }

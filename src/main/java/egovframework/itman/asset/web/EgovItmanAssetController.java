@@ -14,6 +14,7 @@ import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,18 +22,23 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
+import egovframework.itman.asset.log.service.EgovItmanAssetLogService;
+import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
+import egovframework.itman.division.service.EgovItmanDivisionService;
+import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeService;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
+import egovframework.itman.location.service.EgovItmanLocationService;
+import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
-import egovframework.itman.employee.service.EgovItmanEmployeeService;
-import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.division.service.EgovItmanDivisionService;
 
 @Controller
 public class EgovItmanAssetController {
@@ -57,6 +63,12 @@ public class EgovItmanAssetController {
 
 	@Resource(name = "egovItmanDivisionService")
 	EgovItmanDivisionService egovItmanDivisionService;
+	
+	@Resource(name = "egovItmanAssetLogService")
+	EgovItmanAssetLogService egovItmanAssetLogService;
+	
+	@Resource(name = "egovItmanLocationService")
+	EgovItmanLocationService egovItmanLocationService;
 	
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
@@ -120,12 +132,6 @@ public class EgovItmanAssetController {
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
 		model.addAttribute("supplierList", supplierList);
 		
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		
 		return "itman/ingroup/assetWrite";
 	}
 	
@@ -136,7 +142,8 @@ public class EgovItmanAssetController {
 			HttpSession session,
 			RedirectAttributes redirectAttributes,
 			@RequestParam("uploadFile") MultipartFile file,
-            HttpServletRequest request
+            HttpServletRequest request,
+            EgovItmanAssetLogVO egovItmanAssetLogVO
             ) throws Exception{
 		
 		String savedFileName = "";
@@ -162,11 +169,29 @@ public class EgovItmanAssetController {
 		int result = egovItmanAssetService.insertAsset(egovItmanAssetVO);
 		
 		if (result == 1) {
+			// Insert asset log: 생성/자산
+			EgovItmanAssetVO inserted = egovItmanAssetService.selectAssetByUlid(egovItmanAssetVO.getAssUlid());
+			if (inserted != null) {
+				egovItmanAssetLogVO.setAssIdx(inserted.getAssIdx());
+				egovItmanAssetLogVO.setAssNameLog(inserted.getAssName());
+				egovItmanAssetLogVO.setAlType("생성");
+				egovItmanAssetLogVO.setAlCat("자산");
+				egovItmanAssetLogVO.setRegIdx(regIdx);
+				egovItmanAssetLogVO.setRegIp(request.getRemoteAddr());
+				egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
+			}
 			redirectAttributes.addFlashAttribute("msg", "자산이 추가되었습니다.");
 		} else if (result == 0) {
 			redirectAttributes.addFlashAttribute("msg", "자산 추가가 취소되었습니다.");
 		}
 		redirectAttributes.addAttribute("groIdx", groIdx);
+		
+//		EgovItmanAssetVO resultAssetVO = egovItmanAssetService.selectAsset(regIdx) 
+//		
+//		egovItmanAssetLogVO.setEgovItmanAssetVO(resultAssetVO);
+//		
+//		egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
+		
 		return "redirect:/ingroup/assetWrite.do";
 	}
 	
@@ -192,6 +217,11 @@ public class EgovItmanAssetController {
 		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
 		model.addAttribute("assetVO", assetVO);
 		
+		EgovItmanAssetLogVO logVO = new EgovItmanAssetLogVO();
+		logVO.setAssIdx(assIdx);
+		List<EgovItmanAssetLogVO> assetLogList = egovItmanAssetLogService.selectAssetLogListByAssIdx(assIdx);
+		model.addAttribute("assetLogList", assetLogList);
+		
 		return "itman/ingroup/assetView";
 	}
 	
@@ -207,6 +237,55 @@ public class EgovItmanAssetController {
 		return "itman/popup/asset/contAssetDel";
 	}
 	
+	@RequestMapping(value="/popup/asset/assetNameInfoEdit.do")
+	public String assetNameInfoEditForm(
+			@RequestParam("assIdx") String assIdx,
+			Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		return "itman/popup/asset/assetNameInfoEdit";
+	}
+	
+	@RequestMapping(value="/popup/asset/ppProcess/assetNameInfoEditProc.do", method = RequestMethod.POST)
+	public String assetNameInfoEditProc(
+			@RequestParam("assIdx") String assIdx,
+			@RequestParam("assName") String assName,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session,
+			HttpServletRequest request,
+			Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO asset = egovItmanAssetService.selectAsset(assIdx);
+		if (asset == null) {
+			model.addAttribute("msg", "자산이 존재하지 않습니다.");
+			return "itman/common/msgAlertReload";
+		}
+		// update
+		EgovItmanAssetVO updateVO = new EgovItmanAssetVO();
+		updateVO.setAssIdx(assIdx);
+		updateVO.setAssName(assName);
+		updateVO.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetName(updateVO);
+		
+		// log
+		if (upd > 0) {
+			EgovItmanAssetLogVO logVO = new EgovItmanAssetLogVO();
+			logVO.setAssIdx(assIdx);
+			logVO.setAssNameLog(assName);
+			logVO.setAlType("수정");
+			logVO.setAlCat("자산");
+			logVO.setAlCont("자산명 변경: " + asset.getAssName() + " → " + assName);
+			logVO.setAlNote(alNote);
+			logVO.setRegIdx(modIdx);
+			logVO.setRegIp(request.getRemoteAddr());
+			egovItmanAssetLogService.insertLog(logVO);
+			model.addAttribute("msg", "자산명이 변경되었습니다.");
+		} else {
+			model.addAttribute("msg", "자산명 변경에 실패했습니다.");
+		}
+		return "itman/common/msgAlertReload";
+	}
+	
 	@RequestMapping(value="/ppProcess/contAssetDelProc.do", produces = "text/html; charset=UTF-8")
 	@ResponseBody
 	public String contAssetDelProc(
@@ -215,6 +294,22 @@ public class EgovItmanAssetController {
 			HttpServletRequest request) {
 		
 		String memIdx = (String) session.getAttribute("memIdx");
+		// write log first
+		try {
+			EgovItmanAssetVO asset = egovItmanAssetService.selectAsset(assIdx);
+			if (asset != null) {
+				EgovItmanAssetLogVO logVO = new EgovItmanAssetLogVO();
+				logVO.setAssIdx(assIdx);
+				logVO.setAssNameLog(asset.getAssName());
+				logVO.setAlType("삭제");
+				logVO.setAlCat("자산");
+				logVO.setAlCont("자산 삭제");
+				logVO.setRegIdx(memIdx);
+				logVO.setRegIp(request.getRemoteAddr());
+				egovItmanAssetLogService.insertLog(logVO);
+			}
+		} catch (Exception ignore) {}
+		
 		Map<String, Object> params = new HashMap<>();
 		params.put("assIdx", assIdx);
 		params.put("memIdx", memIdx);
@@ -284,9 +379,217 @@ public class EgovItmanAssetController {
 				return "{\"status\":\"error\",\"message\":\"ULID 생성 실패\"}";
 			}
 
-			return "{\"status\":\"success\",\"ulid\":\"" + nextUlid + "\"}";
+			return "{\"status\":\"success\",\"assUlid\":\"" + nextUlid + "\"}";
 		} catch (Exception e) {
 			return "{\"status\":\"error\",\"message\":\"서버 오류\"}";
 		}
+	}
+	
+	// Category edit popup
+	@RequestMapping(value="/popup/asset/assetCategoryInfoEdit.do")
+	public String assetCategoryInfoEditForm(@RequestParam("assIdx") String assIdx, HttpSession session, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
+		egovItmanGroupVO.setGroIdx(groIdx);
+		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
+		model.addAttribute("assetCategoryList", assetCategoryList);
+		
+		return "itman/popup/asset/assetCategoryInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetCategoryInfoEditProc.do", method = RequestMethod.POST)
+	public String assetCategoryInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("assCatIdx") String assCatIdx,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setAssCatIdx(assCatIdx); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetCategory(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "분류 변경: " + before.getAssCatName() + " → " + assCatIdx, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","분류가 변경되었습니다."); }
+		else { model.addAttribute("msg","분류 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// State edit popup
+	@RequestMapping(value="/popup/asset/assetStateInfoEdit.do")
+	public String assetStateInfoEditForm(@RequestParam("assIdx") String assIdx, HttpSession session, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
+		egovItmanGroupVO.setGroIdx(groIdx);
+		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
+		model.addAttribute("stateList", stateList);
+		
+		return "itman/popup/asset/assetStateInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetStateInfoEditProc.do", method = RequestMethod.POST)
+	public String assetStateInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("staIdx") String staIdx,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setStaIdx(staIdx); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetState(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "상태 변경: " + before.getStaName() + " → " + staIdx, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","상태가 변경되었습니다."); }
+		else { model.addAttribute("msg","상태 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// Location edit popup
+	@RequestMapping(value="/popup/asset/assetLocationInfoEdit.do")
+	public String assetLocationInfoEditForm(@RequestParam("assIdx") String assIdx, HttpSession session, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		EgovItmanLocationVO egovItmanLocationVO = new EgovItmanLocationVO();
+		egovItmanLocationVO.setGroIdx(groIdx);
+		List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationList(egovItmanLocationVO);
+		model.addAttribute("locationList", locationList);
+		
+		return "itman/popup/asset/assetLocationInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetLocationInfoEditProc.do", method = RequestMethod.POST)
+	public String assetLocationInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("locIdx") String locIdx,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setLocIdx(locIdx); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetLocation(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "위치 변경: " + before.getLocName() + " → " + locIdx, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","위치가 변경되었습니다."); }
+		else { model.addAttribute("msg","위치 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// Employee edit popup
+	@RequestMapping(value="/popup/asset/assetEmployeeInfoEdit.do")
+	public String assetEmployeeInfoEditForm(@RequestParam("assIdx") String assIdx, EgovItmanEmployeeSearchVO searchVO, HttpSession session, Model model) throws Exception {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		searchVO.setGroIdx(groIdx);
+		
+		PaginationInfo paginationInfo = new PaginationInfo();
+		paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+		paginationInfo.setRecordCountPerPage(searchVO.getRecordCountPerPage());
+		paginationInfo.setPageSize(searchVO.getPageSize());
+
+		searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+		searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
+		
+		List<?> employeeList = egovItmanEmployeeService.selectEmploList(searchVO);
+		model.addAttribute("employeeList", employeeList);
+		
+		int totCnt = egovItmanEmployeeService.selectEmploListTotCnt(searchVO);
+		paginationInfo.setTotalRecordCount(totCnt);
+		model.addAttribute("paginationInfo", paginationInfo);
+		model.addAttribute("searchVO", searchVO);
+		
+		return "itman/popup/asset/assetEmployeeInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetEmployeeInfoEditProc.do", method = RequestMethod.POST)
+	public String assetEmployeeInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("empIdx") String empIdx,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setEmpIdx(empIdx); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetEmployee(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "사용직원 변경: " + before.getEmpName() + " → " + empIdx, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","사용직원이 변경되었습니다."); }
+		else { model.addAttribute("msg","사용직원 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// Supplier edit popup
+	@RequestMapping(value="/popup/asset/assetSupplyInfoEdit.do")
+	public String assetSupplyInfoEditForm(@RequestParam("assIdx") String assIdx, HttpSession session, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx",groIdx);
+		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
+		model.addAttribute("supplierList", supplierList);
+		
+		return "itman/popup/asset/assetSupplyInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetSupplyInfoEditProc.do", method = RequestMethod.POST)
+	public String assetSupplyInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("supIdx") String supIdx,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setSupIdx(supIdx); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetSupplier(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "구매처 변경: " + before.getSupName() + " → " + supIdx, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","구매처가 변경되었습니다."); }
+		else { model.addAttribute("msg","구매처 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// BuyDate edit popup
+	@RequestMapping(value="/popup/asset/assetBuyDateInfoEdit.do")
+	public String assetBuyDateInfoEditForm(@RequestParam("assIdx") String assIdx, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		return "itman/popup/asset/assetBuyDateInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetBuyDateInfoEditProc.do", method = RequestMethod.POST)
+	public String assetBuyDateInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("buyDate") String buyDate,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setBuyDate(buyDate); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetBuyDate(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "구매일 변경: " + before.getBuyDate() + " → " + buyDate, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","구매일이 변경되었습니다."); }
+		else { model.addAttribute("msg","구매일 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	// Price edit popup
+	@RequestMapping(value="/popup/asset/assetPriceInfoEdit.do")
+	public String assetPriceInfoEditForm(@RequestParam("assIdx") String assIdx, Model model) {
+		EgovItmanAssetVO assetVO = egovItmanAssetService.selectAsset(assIdx);
+		model.addAttribute("assetVO", assetVO);
+		return "itman/popup/asset/assetPriceInfoEdit";
+	}
+	@RequestMapping(value="/popup/asset/ppProcess/assetPriceInfoEditProc.do", method = RequestMethod.POST)
+	public String assetPriceInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("price") String price,
+			@RequestParam(value="alNote", required=false) String alNote,
+			HttpSession session, HttpServletRequest request, Model model) {
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO(); vo.setAssIdx(assIdx); vo.setPrice(price); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetPrice(vo);
+		if (upd > 0) { writeLog(assIdx, before.getAssName(), "수정", "자산", "가격 변경: " + before.getPrice() + " → " + price, alNote, modIdx, request.getRemoteAddr()); model.addAttribute("msg","가격이 변경되었습니다."); }
+		else { model.addAttribute("msg","가격 변경에 실패했습니다."); }
+		return "itman/common/msgAlertReload";
+	}
+	
+	private void writeLog(String assIdx, String assNameLog, String alType, String alCat, String alCont, String alNote, String regIdx, String regIp) {
+		EgovItmanAssetLogVO logVO = new EgovItmanAssetLogVO();
+		logVO.setAssIdx(assIdx);
+		logVO.setAssNameLog(assNameLog);
+		logVO.setAlType(alType);
+		logVO.setAlCat(alCat);
+		logVO.setAlCont(alCont);
+		logVO.setAlNote(alNote);
+		logVO.setRegIdx(regIdx);
+		logVO.setRegIp(regIp);
+		egovItmanAssetLogService.insertLog(logVO);
 	}
 }

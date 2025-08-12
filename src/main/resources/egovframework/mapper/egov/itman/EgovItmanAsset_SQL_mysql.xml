@@ -80,11 +80,21 @@
 		
 		INSERT INTO
 			ITM_ASSET
-			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE, REG_DATE)
+			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE, REG_DATE, ASS_ULID)
 		VALUES
-			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image}, #{regDate})
+			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image}, #{regDate}, #{assUlid})
 		
 	</insert>
+	
+	<select id="selectAssetByUlid" parameterType="string" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		SELECT
+			*
+		FROM 
+			ITM_ASSET ASS
+		WHERE
+			ASS.ASS_ULID = #{assUlid}
+		AND ASS.DEL_YN = 'N'
+	</select>
 	
 	<select id="selectAsset" parameterType="String" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
 		
@@ -101,6 +111,36 @@
 			ASS_IDX = #{assIdx}
 		AND ASS.DEL_YN = 'N'
 	</select>
+	
+	<update id="updateAssetName" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET
+		SET ASS_NAME = #{assName},
+		    MOD_DATE = now(),
+		    MOD_IDX = #{modIdx}
+		WHERE ASS_IDX = #{assIdx}
+	</update>
+	
+	<update id="updateAssetCategory" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET ASS_CAT_IDX = #{assCatIdx}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetState" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET STA_IDX = #{staIdx}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetLocation" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET LOC_IDX = #{locIdx}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetEmployee" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET EMP_IDX = #{empIdx}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetSupplier" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET SUP_IDX = #{supIdx}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetBuyDate" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET BUY_DATE = #{buyDate}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
+	<update id="updateAssetPrice" parameterType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		UPDATE ITM_ASSET SET PRICE = #{price}, MOD_DATE = now(), MOD_IDX = #{modIdx} WHERE ASS_IDX = #{assIdx}
+	</update>
 	
 	<update id="deleteAsset" parameterType="java.util.Map">
 		

@@ -20,7 +20,7 @@
 		<ul class="adminView Write">
 			<li>
 				<p class="tit">일련번호(ULID)</p>
-				<input type="text" id="ULID" name="ULID" value="" placeholder="분류와 직원을 선택하면 자동으로 생성" readonly>
+				<input type="text" id="assUlid" name="assUlid" value="" placeholder="분류와 직원을 선택하면 자동으로 생성" readonly>
 			</li>
 			<li>
 				<p class="tit">자산이미지</p>
@@ -120,9 +120,9 @@
 				alert("위치를 선택해 주세요!");
 			}
 			else{
-				$ULID = $("#ULID").val().replace(/ /g, '');
+				$assUlid = $("#assUlid").val().replace(/ /g, '');
 				sessionStorage.clear();
-				$("#ULID").val($ULID);
+				$("#assUlid").val($assUlid);
 				$("#fileName").val($("#showExFilename").val());
 				$("#frm").submit();
 			}	
@@ -160,7 +160,7 @@
 					dataType: 'json',
 					success: function(res) {
 						if (res.status === 'success') {
-							$("#ULID").val(res.ulid);
+							$("#assUlid").val(res.assUlid);
 						} else {
 							alert('ULID 생성 실패: ' + res.message);
 						}
