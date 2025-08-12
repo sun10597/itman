@@ -68,7 +68,17 @@
 				</when>
 			</choose>
 		</if>
-		ORDER BY log.AL_IDX DESC
+		    <choose>
+        <when test="orderBy == 'regDate_desc'">
+            ORDER BY log.REG_DATE DESC
+        </when>
+        <when test="orderBy == 'regDate_asc'">
+            ORDER BY log.REG_DATE ASC
+        </when>
+        <otherwise>
+            ORDER BY log.REG_DATE DESC
+        </otherwise>
+    </choose>
 		LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
 	</select>
 

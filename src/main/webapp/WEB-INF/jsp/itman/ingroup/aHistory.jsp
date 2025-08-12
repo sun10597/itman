@@ -27,15 +27,16 @@
                 <a href="javascript:fn_search();" class="dark_btn">검색</a>
             </p>
             <input type="hidden" name="pageIndex" id="pageIndex" value="${egovItmanAssetLogVO.pageIndex}" />
+            <input type="hidden" name="orderBy" id="orderByHidden" value="${egovItmanAssetLogVO.orderBy}" />
         </form>
     </div>
 
     <div class="num_list">
         <p class="total">총 <span><c:out value='${paginationInfo.totalRecordCount}'/></span> 건의 결과가 있습니다.</p>
         <p class="view">
-            <select id="orderBy" name="orderBy" disabled>
-                <option value="desc" selected>최신순</option>
-                <option value="asc" disabled>오래된순</option>
+            <select id="orderBy" name="orderBy" onchange="fn_search();">
+                <option value="regDate_desc" <c:if test="${egovItmanAssetLogVO.orderBy == 'regDate_desc'}">selected</c:if>>최신순</option>
+                <option value="regDate_asc" <c:if test="${egovItmanAssetLogVO.orderBy == 'regDate_asc'}">selected</c:if>>오래된순</option>
             </select>
         </p>
     </div>
@@ -95,6 +96,11 @@
         var kw = form.querySelector('input[name="searchKeyword"]');
         if (kw && typeof kw.value === 'string') {
             kw.value = kw.value.trim();
+        }
+        var orderBySelect = document.getElementById('orderBy');
+        var orderByHidden = document.getElementById('orderByHidden');
+        if (orderBySelect && orderByHidden) {
+            orderByHidden.value = orderBySelect.value;
         }
         document.getElementById('pageIndex').value = 1;
         form.submit();

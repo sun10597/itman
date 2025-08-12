@@ -20,6 +20,7 @@ public class EgovItmanAssetLogVO {
 	// Search & Paging
 	private String searchCondition = "all";
 	private String searchKeyword = "";
+	private String orderBy = "regDate_desc"; // 추가할 필드
 	private int pageIndex = 1;
 	private int pageSize = 10;
 	private int recordCountPerPage = 10;
@@ -181,11 +182,19 @@ public class EgovItmanAssetLogVO {
 		this.firstIndex = firstIndex;
 	}
 
-	public int getTotalRecordCount() {
+		public int getTotalRecordCount() {
 		return totalRecordCount;
 	}
 
 	public void setTotalRecordCount(int totalRecordCount) {
 		this.totalRecordCount = totalRecordCount;
+	}
+
+	public String getOrderBy() {
+		return orderBy;
+	}
+
+	public void setOrderBy(String orderBy) {
+		this.orderBy = orderBy;
 	}
 }
