@@ -30,4 +30,8 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public int deleteAsset(Map<String, Object> params) {
 		return update("egovItmanAssetDAO.deleteAsset", params);
 	}
+
+	public String selectNextUlid(Map<String, Object> params) {
+		return selectOne("egovItmanAssetDAO.selectNextUlid", params);
+	}
 }

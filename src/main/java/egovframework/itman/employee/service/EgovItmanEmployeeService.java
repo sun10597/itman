@@ -1,6 +1,7 @@
 package egovframework.itman.employee.service;
 
 import java.util.List;
+import java.util.Map;
 import egovframework.itman.group.service.EgovItmanGroupVO; // import 추가
 
 public interface EgovItmanEmployeeService {
@@ -37,4 +38,6 @@ public interface EgovItmanEmployeeService {
     void updateEmploPos(EgovItmanEmployeeVO emploVO) throws Exception;
     void updateEmploState(EgovItmanEmployeeVO emploVO) throws Exception;
     void deleteEmplo(EgovItmanEmployeeVO emploVO) throws Exception;
+
+    EgovItmanEmployeeVO selectEmploBasicByGroup(Map<String, Object> params);
 }

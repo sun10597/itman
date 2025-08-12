@@ -41,5 +41,10 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public int deleteAsset(Map<String, Object> params) {
 		return egovItmanAssetDAO.deleteAsset(params);
 	}
+
+	@Override
+	public String selectNextUlid(Map<String, Object> params) {
+		return egovItmanAssetDAO.selectNextUlid(params);
+	}
 }
 

@@ -1,6 +1,7 @@
 package egovframework.itman.employee.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
@@ -70,5 +71,8 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
 	public void deleteEmplo(EgovItmanEmployeeVO emploVO) {
         delete("egovItmanEmployeeDAO.deleteEmplo", emploVO);
     }
-	
+
+    public EgovItmanEmployeeVO selectEmploBasicByGroup(Map<String, Object> params) {
+        return selectOne("egovItmanEmployeeDAO.selectEmploBasicByGroup", params);
+    }
 }
