@@ -1,6 +1,7 @@
 package egovframework.itman.state.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
@@ -17,6 +18,22 @@ public class EgovItmanStateDAO extends EgovAbstractMapper{
 
 	public int insertState(EgovItmanStateVO egovItmanStateVO) {
 		return insert("egovItmanStateDAO.insertState", egovItmanStateVO);
+	}
+
+	public int selectStateCount(Map<String, Object> paramMap) {
+		return selectOne("selectStateCount",paramMap);
+	}
+
+	public List<EgovItmanStateVO> selectStateMap(Map<String, Object> paramMap) {
+		return selectList("selectStateMap", paramMap);
+	}
+
+	public EgovItmanStateVO selectStateOne(Map<String, Object> paramMap) {
+		return selectOne("selectStateOne", paramMap);
+	}
+
+	public int updateState(EgovItmanStateVO egovItmanStateVO) {
+		return update("updateState", egovItmanStateVO);
 	}
 
 	

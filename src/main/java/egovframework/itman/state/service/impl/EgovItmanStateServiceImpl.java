@@ -1,6 +1,7 @@
 package egovframework.itman.state.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
@@ -24,6 +25,26 @@ public class EgovItmanStateServiceImpl implements EgovItmanStateService{
 	@Override
 	public int insertState(EgovItmanStateVO egovItmanStateVO) {
 		return egovItmanStateDAO.insertState(egovItmanStateVO);
+	}
+
+	@Override
+	public int selectStateCount(Map<String, Object> paramMap) {
+		return egovItmanStateDAO.selectStateCount(paramMap);
+	}
+
+	@Override
+	public List<EgovItmanStateVO> selectStateMap(Map<String, Object> paramMap) {
+		return egovItmanStateDAO.selectStateMap(paramMap);
+	}
+
+	@Override
+	public EgovItmanStateVO selectStateOne(Map<String, Object> paramMap) {
+		return egovItmanStateDAO.selectStateOne(paramMap);
+	}
+
+	@Override
+	public int updateState(EgovItmanStateVO egovItmanStateVO) {
+		return egovItmanStateDAO.updateState(egovItmanStateVO);
 	}
 
 	
