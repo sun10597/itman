@@ -220,12 +220,10 @@
 			// ==================================================
 				
 			$('#assCat').on('change', function () {
-				console.log('assCat change, value:', $('#assCat').val());
 				requestUlidIfPossible();
         	})
 			
 			$('#empIdx').on('change', function () {
-				console.log('empIdx change, value:', $('#empIdx').val());
 				requestUlidIfPossible();
         	})
 
