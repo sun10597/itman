@@ -67,7 +67,7 @@
 ?>
  --%>
 
-<? $page_num_depth_01 = 1; ?>
+<%-- Removed legacy PHP page depth declaration --%>
 
 <!doctype html>
 <html lang="ko">
@@ -83,12 +83,11 @@
 		</div>
 		<!-- 글삭제 -->
 <%-- 		<p class="delContent"><a onclick="window.open('<?='../popup/asset/contAssetDel.php?ass_idx='.$row['ASS_IDX']?>', '삭제팝업', 'width=500, height=300')" href="#none"><img src="../itman_static/_img/del_view.png"></a></p> --%>
-		<p class="delContent"><a onclick="window.open('<c:url value="../popup/asset/contAssetDel.do?assIdx=${assetVO.assIdx }"/>', '삭제팝업', 'width=500, height=300')" href="#none"><img src="../itman_static/_img/del_view.png"></a></p>
+		<p class="delContent"><a href="<c:url value='/popup/asset/contAssetDel.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'삭제팝업','width=500, height=300'); return false;"><img src="<c:url value='/itman_static/_img/del_view.png'/>" alt="삭제"></a></p>
 
 		<div class="viewTop">
 			<div class="img">
 				<span><img id="img" src="<c:url value='/upload/asset/${assetVO.image }'/>" onerror = "this.src='../itman_static/_img/noimg.png'" alt="자산이미지 썸네일"/></span>
-				<!-- 이미지없을때 <span><img src="_img/noimg.png" style="width:50px" alt="이미지없음"/></span> -->
 				<p class="filebox">
 				  <label for="filename">파일찾기</label> 
 				  <form id="FILE_FORM" method="post" enctype="multipart/form-data" action="">
@@ -99,18 +98,17 @@
 			<ul class="adminView">
 				<li>
 					<p class="tit">일련번호(ULID)</p>
-					<p class="cont"><?= $row['ASS_ULID']; ?></p>
 					<p class="cont">${assetVO.assUlid }</p>
 				</li> 
 				<li>
 					<p class="tit">자산명</p>
 					<p class="cont">${assetVO.assName }</p>
-					<p class="edit"><a onclick="window.open('<?='../popup/asset/assetNameInfoEdit.php?ass_idx='.$row['ASS_IDX']?>', '수정팝업', 'width=500, height=300')" href="#" class="edit">수정</a></p>
+					<p class="edit"><a href="<c:url value='/popup/asset/assetNameInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 				</li> 
 				<li>
 					<p class="tit">분류</p>
 					<p class="cont">${assetVO.assCatName }</p>
-					<p class="edit"><a onclick="window.open('<?='../popup/asset/assetCategoryInfoEdit.php?ass_idx='.$row['ASS_IDX'].'&ass_cat_idx='.$ITM_ASSET_CATEGORY_row['ASS_CAT_IDX'] ?>', '수정팝업', 'width=500, height=300')" href="#none" class="edit">수정</a></p>
+					<p class="edit"><a href="<c:url value='/popup/asset/assetCategoryInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 				</li> 
 				<li>
 					<p class="tit">최초 등록 일시</p>
@@ -119,17 +117,17 @@
 				<li>
 					<p class="tit">상태</p>
 					<p class="cont">${assetVO.staName }</p>
-					<p class="edit"><a onclick="window.open('<?='../popup/asset/assetStateInfoEdit.php?ass_idx='.$row['ASS_IDX'].'&sta_idx='.$STA_IDX_row['STA_IDX']?>', '수정팝업', 'width=500, height=300')" href="#none" class="edit">수정</a></p>
+					<p class="edit"><a href="<c:url value='/popup/asset/assetStateInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 				</li> 
 				<li>
 					<p class="tit">위치</p>
 					<p class="cont">${assetVO.locName }</p>
-					<p class="edit"><a onclick="window.open('<?='../popup/asset/assetLocationInfoEdit.php?ass_idx='.$row['ASS_IDX'].'&loc_idx='.$LOC_IDX_row['LOC_IDX']?>', '수정팝업', 'width=500, height=300')" href="#none" class="edit">수정</a></p>
+					<p class="edit"><a href="<c:url value='/popup/asset/assetLocationInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 				</li> 
 				<li>
 					<p class="tit">사용직원</p>
 					<p class="cont">${assetVO.empName }</p>
-					<p class="edit"><a onclick="window.open('<?='../popup/asset/assetEmployeeInfoEdit.php?ass_idx='.$row['ASS_IDX'] ?>', '수정팝업', 'width = 500, height = 630')" href="#none" class="edit">수정</a></p>
+					<p class="edit"><a href="<c:url value='/popup/asset/assetEmployeeInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 				</li>
 				<li>
 					<p class="tit">최종 수정 일시</p>
@@ -142,9 +140,8 @@
 		<ul class="adminView v02">
 			<li>
 				<p class="tit">구매처</p>
-				<p class="cont"><?= $SUP_IDX_row['SUP_NAME']; ?></p>
 				<p class="cont">${assetVO.supName }</p>
-				<p class="edit"><a onclick="window.open('<?='../popup/asset/assetSupplyInfoEdit.php?ass_idx='.$row['ASS_IDX'].'&sup_idx='.$SUP_IDX_row['SUP_IDX'];?>', '직원등록팝업', 'width=500, height=335')" href="#" class="edit">수정</a></p>
+				<p class="edit"><a href="<c:url value='/popup/asset/assetSupplyInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 			</li> <br/>
 			<li>
 				<p class="tit">최초 구매일</p>
@@ -157,15 +154,13 @@
 						-
 					</c:otherwise>
 				</c:choose>
-				
 				</p>
-				<p class="edit"><a onclick="window.open('<?='../popup/asset/assetBuyDateInfoEdit.php?ass_idx='.$row['ASS_IDX']?>', '직원등록팝업', 'width=500, height=335')" href="#" class="edit">수정</a></p>
+				<p class="edit"><a href="<c:url value='/popup/asset/assetBuyDateInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 			</li> <br/>
 			<li>
 				<p class="tit">가격(원)</p>
-				<p class="cont"><?= $row['PRICE']; ?></p>
 				<p class="cont">${assetVO.price }</p>
-				<p class="edit"><a onclick="window.open('<?='../popup/asset/assetPriceInfoEdit.php?ass_idx='.$row['ASS_IDX']?>', '직원등록팝업', 'width=500, height=335')" href="#" class="edit">수정</a></p>
+				<p class="edit"><a href="<c:url value='/popup/asset/assetPriceInfoEdit.do?assIdx=${assetVO.assIdx}'/>" onclick="window.open(this.href,'수정팝업','width=500, height=300'); return false;" class="edit">수정</a></p>
 			</li> <br/>
 		</ul>
 
@@ -176,20 +171,15 @@
 				<tbody>
 					<tr>
 						<th>OS</th>
-						<td><?=$ITM_HARDWARE_OS_ARR[0]?></td>
+						<td>-</td>
 					</tr>
-					<?php ?>
 					<tr>
 						<th>CPU</th>
-						<td><?=$ITM_HARDWARE_CPU_ARR[0]?></td>
+						<td>-</td>
 					</tr>
 					<tr>
 						<th>MEMORY</th>
-						<td>
-							<?php foreach($ITM_HARDWARE_MEMORY_ARR as $memory){
-								echo($memory."<br>");
-								};?>
-							</td>
+						<td>-</td>
 					</tr>
 				</tbody>
 			</table>
@@ -206,16 +196,8 @@
 						<th>Version</th>
 					</tr>
 				</thead>
-				<tbody>	
-				<?php
-						while($row = (mysqli_fetch_array($ITM_SOFTWARE_RESULT))){
-					?>
-					<tr>
-						<td><?=$row['SW_NAME']?></td>
-						<td><?=$row['SW_COM']?></td>
-						<td><?=$row['SW_VER']?></td>
-						</tr>
-						<?php };?>
+				<tbody>
+					<tr><td colspan="3">-</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -231,52 +213,23 @@
 					<p class="change v02">내용</p>
 					<p class="etc v02">비고</p>
 				</li> 
-				<?php
-                    while($ITM_ASS_LOG_row = (mysqli_fetch_array($ITM_ASS_LOG_result))) {
-                ?>
-				<li>
-					<p class="admin"><?= $ITM_ASS_LOG_row['MEM_NAME'];?></p>
-					<p class="date"><?= $ITM_ASS_LOG_row['REG_DATE'];?></p>
-					<p class="tit"><?= $ITM_ASS_LOG_row['AL_CAT'];?></p>
-					<p class="stat02"><?= $ITM_ASS_LOG_row['AL_TYPE'];?></p>
-					<p class="change v02"><?= $ITM_ASS_LOG_row['AL_CONT'];?></p>
-					<p class="etc v02"><?= $ITM_ASS_LOG_row['AL_NOTE'];?></p>
-				</li>
-                <?php }; ?>
+				<c:forEach var="log" items="${assetLogList}">
+					<li>
+						<p class="admin">${log.egovItmanMemberVO.memName}</p>
+						<p class="date">${log.regDate}</p>
+						<p class="tit">${log.alCat}</p>
+						<p class="stat02">${log.alType}</p>
+						<p class="change v02">${log.alCont}</p>
+						<p class="etc v02">${log.alNote}</p>
+					</li>
+				</c:forEach>
+				<c:if test="${empty assetLogList}">
+					<li class="nocont">히스토리가 없습니다.</li>
+				</c:if>
 			</ul>
 		</div>
 	</div>
 	<%@ include file="../_inc/footer.jsp" %>
-	<script>
-		$("#filename").change(function(e){
-			var form = $('#FILE_FORM')[0];
-			var formData = new FormData(form);
-			formData.append("fileObj", $("#filename")[0].files[0]);
-			formData.append("ass_idx", "<?=$_GET['ASS_IDX']?>");
-			$.ajax({
-				url: './ig_process/assetChangeImage_proc.php',
-				enctype		: 'multipart/form-data',
-				processData	: false,
-				contentType	: false,
-				data: formData,
-				type: 'POST',
-				success: function(result){
-					if(result === '-1'){
-						alert("jpg, jpeg, gif, png 확장자만 가능합니다.");
-					}else if(result === '0'){
-						alert("사진 변경중 에러가 발생 하였습니다.");
-					}else{
-						console.log(result);
-						alert("사진 변경에 성공하였습니다.");
-						
-						$imgSrc = "../upload/assetImg/"+result;
-						var regex = / /gi;
-						$imgSrc = $imgSrc.replace(regex, "");
-						$("#img").attr("src", $imgSrc );
-					}
-				}
-				});
-		})
-	</script>
+	<%-- Removed legacy JS that posted to PHP endpoints --%>
 </body>
 </html>

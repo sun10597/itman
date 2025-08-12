@@ -9,4 +9,6 @@ public interface EgovItmanAssetLogService {
 	List<EgovItmanAssetLogVO> selectAssetLogList(EgovItmanAssetLogVO egovItmanAssetLogVO);
 	
 	int selectAssetLogListTotCnt(EgovItmanAssetLogVO egovItmanAssetLogVO);
+	
+	List<EgovItmanAssetLogVO> selectAssetLogListByAssIdx(String assIdx);
 }

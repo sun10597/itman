@@ -18,4 +18,13 @@ public interface EgovItmanAssetService {
 	String selectNextUlid(Map<String, Object> params);
 	
 	EgovItmanAssetVO selectAssetByUlid(String assUlid);
+	
+	int updateAssetName(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetCategory(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetState(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetLocation(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetEmployee(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetSupplier(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetBuyDate(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO);
 }

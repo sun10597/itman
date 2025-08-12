@@ -18,7 +18,11 @@ public class EgovItmanAssetLogDAO extends EgovAbstractMapper{
 		return selectList("egovItmanAssetLogDAO.selectAssetLogList", egovItmanAssetLogVO);
 	}
 	
-	public int selectAssetLogListTotCnt(EgovItmanAssetLogVO egovItmanAssetLogVO) {
+		public int selectAssetLogListTotCnt(EgovItmanAssetLogVO egovItmanAssetLogVO) {
 		return selectOne("egovItmanAssetLogDAO.selectAssetLogListTotCnt", egovItmanAssetLogVO);
+	}
+
+	public List<EgovItmanAssetLogVO> selectAssetLogListByAssIdx(String assIdx) {
+		return selectList("egovItmanAssetLogDAO.selectAssetLogListByAssIdx", assIdx);
 	}
 }

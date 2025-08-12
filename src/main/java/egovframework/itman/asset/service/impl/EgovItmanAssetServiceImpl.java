@@ -51,5 +51,45 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public EgovItmanAssetVO selectAssetByUlid(String assUlid) {
 		return egovItmanAssetDAO.selectAssetByUlid(assUlid);
 	}
+	
+	@Override
+	public int updateAssetName(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetName(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetCategory(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetCategory(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetState(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetState(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetLocation(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetLocation(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetEmployee(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetEmployee(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetSupplier(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetSupplier(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetBuyDate(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetBuyDate(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetPrice(egovItmanAssetVO);
+	}
 }
 

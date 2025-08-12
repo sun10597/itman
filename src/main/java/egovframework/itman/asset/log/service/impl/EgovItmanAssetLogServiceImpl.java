@@ -25,8 +25,13 @@ public class EgovItmanAssetLogServiceImpl implements EgovItmanAssetLogService{
 		return egovItmanAssetLogDAO.selectAssetLogList(egovItmanAssetLogVO);
 	}
 	
-	@Override
+		@Override
 	public int selectAssetLogListTotCnt(EgovItmanAssetLogVO egovItmanAssetLogVO) {
 		return egovItmanAssetLogDAO.selectAssetLogListTotCnt(egovItmanAssetLogVO);
+	}
+
+	@Override
+	public List<EgovItmanAssetLogVO> selectAssetLogListByAssIdx(String assIdx) {
+		return egovItmanAssetLogDAO.selectAssetLogListByAssIdx(assIdx);
 	}
 }

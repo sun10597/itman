@@ -106,4 +106,14 @@
 		</if>
 	</select>
 
+	<select id="selectAssetLogListByAssIdx" parameterType="string" resultMap="assetLogResultMap">
+		SELECT
+			log.*, asset.ASS_ULID, asset.ASS_NAME, member.MEM_IDX, member.MEM_NAME
+		FROM ITM_ASS_LOG log
+		LEFT JOIN ITM_ASSET asset ON log.ASS_IDX = asset.ASS_IDX
+		LEFT JOIN ITM_MEMBER member ON log.REG_IDX = member.MEM_IDX
+		WHERE log.ASS_IDX = #{assIdx}
+		ORDER BY AL_IDX DESC
+	</select>
+
 </mapper> 
