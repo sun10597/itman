@@ -50,6 +50,17 @@
            
         )
     </insert>
+    <select id="selectGroupList" parameterType="egovframework.itman.member.service.EgovItmanMemberVO" resultType="egovframework.itman.group.service.EgovItmanGroupVO">
+        SELECT
+            GRO_IDX,
+            GRO_NAME,
+            GRO_IMAGE
+        FROM
+            ITM_GROUP
+        WHERE
+            REG_IDX = #{memIdx}
+            AND DEL_YN = 'N'
+    </select>
 
 </mapper>
 

@@ -1,133 +1,141 @@
 package egovframework.itman.state.service;
 
-public class EgovItmanStateVO {
+import egovframework.com.cmm.ComDefaultVO;
 
-	private String staIdx;
-	private String groIdx;
-	private String staCode;
-	private String staName;
-	private String staYn;
-	private String staNote;
-	private String regDate;
-	private String regIdx;
-	private String modDate;
-	private String modIdx;
-	private String delYn;
-	private String delIdx;
-	private String delDate;
+public class EgovItmanStateVO extends ComDefaultVO {
+    private static final long serialVersionUID = 1L;
+    
+    private String groIdx;
+    private String stIdx;
+    private String stName;
+    private String slNote;
+    private String delYn;
+    private String regIdx;
+    private String regDt;
+    private String updIdx;
+    private String updDt;
+    private String delIdx;
+    private String delReason;
+    private String delDate;
+    private int empCnt; // 직원 수를 저장하는 필드
+    private String stCode;
+    private String stYn;
+    
+    // Getter and Setter
+    public String getGroIdx() {
+        return groIdx;
+    }
 
-	private String staCnt;
+    public void setGroIdx(String groIdx) {
+        this.groIdx = groIdx;
+    }
 
-	public String getStaCnt() {
-		return staCnt;
-	}
+    public String getStIdx() {
+        return stIdx;
+    }
 
-	public void setStaCnt(String staCnt) {
-		this.staCnt = staCnt;
-	}
+    public void setStIdx(String stIdx) {
+        this.stIdx = stIdx;
+    }
 
-	public String getStaIdx() {
-		return staIdx;
-	}
+    public String getStName() {
+        return stName;
+    }
 
-	public void setStaIdx(String staIdx) {
-		this.staIdx = staIdx;
-	}
+    public void setStName(String stName) {
+        this.stName = stName;
+    }
 
-	public String getGroIdx() {
-		return groIdx;
-	}
+    public String getSlNote() {
+        return slNote;
+    }
 
-	public void setGroIdx(String groIdx) {
-		this.groIdx = groIdx;
-	}
+    public void setSlNote(String slNote) {
+        this.slNote = slNote;
+    }
 
-	public String getStaCode() {
-		return staCode;
-	}
+    public String getDelYn() {
+        return delYn;
+    }
 
-	public void setStaCode(String staCode) {
-		this.staCode = staCode;
-	}
+    public void setDelYn(String delYn) {
+        this.delYn = delYn;
+    }
 
-	public String getStaName() {
-		return staName;
-	}
+    public String getRegIdx() {
+        return regIdx;
+    }
 
-	public void setStaName(String staName) {
-		this.staName = staName;
-	}
+    public void setRegIdx(String regIdx) {
+        this.regIdx = regIdx;
+    }
 
-	public String getStaYn() {
-		return staYn;
-	}
+    public String getRegDt() {
+        return regDt;
+    }
 
-	public void setStaYn(String staYn) {
-		this.staYn = staYn;
-	}
+    public void setRegDt(String regDt) {
+        this.regDt = regDt;
+    }
 
-	public String getStaNote() {
-		return staNote;
-	}
+    public String getUpdIdx() {
+        return updIdx;
+    }
 
-	public void setStaNote(String staNote) {
-		this.staNote = staNote;
-	}
+    public void setUpdIdx(String updIdx) {
+        this.updIdx = updIdx;
+    }
 
-	public String getRegDate() {
-		return regDate;
-	}
+    public String getUpdDt() {
+        return updDt;
+    }
 
-	public void setRegDate(String regDate) {
-		this.regDate = regDate;
-	}
+    public void setUpdDt(String updDt) {
+        this.updDt = updDt;
+    }
 
-	public String getRegIdx() {
-		return regIdx;
-	}
+    public String getDelIdx() {
+        return delIdx;
+    }
 
-	public void setRegIdx(String regIdx) {
-		this.regIdx = regIdx;
-	}
+    public void setDelIdx(String delIdx) {
+        this.delIdx = delIdx;
+    }
 
-	public String getModDate() {
-		return modDate;
-	}
+    public String getDelReason() {
+        return delReason;
+    }
 
-	public void setModDate(String modDate) {
-		this.modDate = modDate;
-	}
+    public void setDelReason(String delReason) {
+        this.delReason = delReason;
+    }
 
-	public String getModIdx() {
-		return modIdx;
-	}
+    public String getDelDate() {
+        return delDate;
+    }
 
-	public void setModIdx(String modIdx) {
-		this.modIdx = modIdx;
-	}
+    public void setDelDate(String delDate) {
+        this.delDate = delDate;
+    }
 
-	public String getDelYn() {
-		return delYn;
-	}
+    public int getEmpCnt() {
+        return empCnt;
+    }
 
-	public void setDelYn(String delYn) {
-		this.delYn = delYn;
-	}
+    public void setEmpCnt(int empCnt) {
+        this.empCnt = empCnt;
+    }
+    public String getStCode() {
+        return stCode;
+    }
 
-	public String getDelIdx() {
-		return delIdx;
-	}
-
-	public void setDelIdx(String delIdx) {
-		this.delIdx = delIdx;
-	}
-
-	public String getDelDate() {
-		return delDate;
-	}
-
-	public void setDelDate(String delDate) {
-		this.delDate = delDate;
-	}
-
+    public void setStCode(String stCode) {
+        this.stCode = stCode;
+    }
+    public String getStYn() {
+        return stYn;
+    }
+    public void setStYn(String stYn) {
+        this.stYn = stYn;
+    }
 }

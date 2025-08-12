@@ -1,9 +1,20 @@
 package egovframework.itman.division.service;
 
-import egovframework.itman.employee.service.EgovItmanEmployeeVO;
+import java.util.List;
 
 public interface EgovItmanDivisionService {
 
-	String selectDivision(EgovItmanEmployeeVO egovItmanEmployeeVO);
+    List<EgovItmanDivisionVO> selectDepartList(EgovItmanDivisionSearchVO searchVO) throws Exception;
 
+    int selectDepartListTotCnt(EgovItmanDivisionSearchVO searchVO) throws Exception;
+
+    void insertDivision(EgovItmanDivisionVO divisionVO) throws Exception;
+
+    List<EgovItmanDivisionVO> selectDivisionList(String groIdx) throws Exception;
+
+    EgovItmanDivisionVO selectDivisionDetail(String divIdx) throws Exception;
+
+    void updateDivision(EgovItmanDivisionVO divisionVO) throws Exception;
+
+    void deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception;
 }

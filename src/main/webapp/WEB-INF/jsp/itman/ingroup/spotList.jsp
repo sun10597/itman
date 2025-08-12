@@ -1,138 +1,141 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-
-<? $page_num_depth_01 = 4; ?>
-
-<?php
-    include("../_inc/dbconn.php");
-	session_start();
-    $group = $_SESSION['group'];
-	$search = $_GET['search'];
-	$orderby = $_GET['orderby'];
-
-   /** 페이지네이션  */
-	$page_per_result = 10;
-	$page = 1;
-	if($_GET['page'] !== null){
-		$page = $_GET['page'];
-	}
-
-	/** 검색 */
-	$sql = "SELECT * FROM ITM_POSITION WHERE GRO_IDX = $group AND DEL_YN = 'N'";
-
-	if (empty($search)) {
-
-	}
-	else if ($search == 'all') {
-		$sql .= " AND (POS_NAME LIKE '%$_GET[like]%' OR POS_CODE LIKE '%$_GET[like]%')";
-	}
-	else if ($search == 'name') {
-		$sql .= " AND POS_NAME LIKE '%$_GET[like]%'";
-	}
-	else if ($search == 'code') {
-		$sql .= " AND POS_CODE LIKE '%$_GET[like]%'";
-	}
-	$count = queryCount($sql);
-	
-	$total_page = ceil($count/$page_per_result);
-
-	if($total_page == 0){
-		$total_page = 1;
-	}
-
-    $page_start= ($page-1)*$page_per_result;
-	if (empty($orderby)) {
-		$sql .= " ORDER BY POS_CODE ASC";
-	}else if ($orderby == 'pos_code desc') {
-		$sql .= " ORDER BY POS_CODE DESC";
-	}
-
-	$sql .= " LIMIT $page_start, $page_per_result ";
-	$query = mysqli_query($dbconn, $sql);
-
-?>
-
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <!doctype html>
 <html lang="ko">
- <head>
- <%@ include file="../_inc/title.jsp" %>
- </head>
+<head>
+    <title>직위 관리</title>
+    <c:set var="ctx" value="${pageContext.request.contextPath}" />
+    <%-- 공통 CSS/JS 등을 포함하는 title.jsp --%>
+    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <style>
+        /* 페이지네이션 가운데 정렬 */
+        .paging { text-align: center; margin-top: 20px; }
+        .nocont { text-align: center; padding: 20px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
 <body>
-<%@ include file="../_inc/header.jsp" %>
-
-	<div id="contents">
-		<form id="schFrm" action="spotList.php">
-			<div class="tit_search">
-				<h2>직위 관리</h2>			
-				<p class="list_search">
-					<select name="search">
-					<option value="all" <?= $search == "all" ? "selected" : ''; ?>>전체</option>
-					<option value="code" <?= $search == "code" ? "selected" : ''; ?>>코드번호</option>
-					<option value="name" <?= $search == "name" ? "selected" : ''; ?>>직위명</option>
-					</select>
-					<input type="text" name="like"  value="<? echo $_GET['like']; ?>" placeholder="검색어를 입력해주세요.">
-					<input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;"></input>
-				</p>			
-			</div>
-
-			<div class="num_list">
-				<p class="total">총 <span><?=$count?></span>건의 결과가 있습니다.</p>
-				<select name="orderby" style="float: right;" onchange="$('#schFrm').submit();">
-					<option value="pos_code asc" <?= $orderby == "pos_code asc" ? "selected" : ''; ?>>코드번호 오름차순</option>
-					<option value="pos_code desc" <?= $orderby == "pos_code desc" ? "selected" : ''; ?>>코드번호 내림차순</option>
-				</select>
-			</div>
-		</form>
-		<!-- 글쓰기 버튼--> 
-		<p class="addContent"><a onclick="window.open('../popup/contWriteItmPosition.php?idx=<?= $row['POS_IDX']; ?>', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">><span></span><span></span><span></span></a></p>
-		<div class="Basic">
-			<ul class="adminList">
-				<li class="tit">
-					<p class="num">No</p>
-					<p class="cod">코드번호</p>
-					<p class="tit">직위명</p>
-					<p class="editDel">관리</p>
-				</li>
-				<?php 
-					$row_index=0;
-					while ($row= (mysqli_fetch_array($query))) { ?>	
-                    <li>
-						<p class="num"><?=($count - ($page - 1) * $page_per_result - $row_index)?></p>
-                        <p class="cod"><?= $row['POS_CODE']; ?></p>
-                        <p class="tit"><?= $row['POS_NAME']; ?></p>
-                        <p class="editDel">
-							<a onclick="window.open('../popup/contEditItmPosition.php?idx=<?= $row['POS_IDX']; ?>', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.php?id=pos_del&target=<?= $row['POS_IDX'] ?>', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
-						</p>
-                    </li>
-					<?php $row_index++;} if($count == 0) { ?> 
-					<div style="text-align:center; margin-top:20px;">
-						일치하는 자료가 없습니다.
-					</div>    
-                <?php } ?>
-			</ul>
-		</div>
-
-		<p class="paging">
-                <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.'1' ;?>" class="prev end"><img src='../_img/first.png' alt='맨처음'></a>
-                <a href="<?php echo ($page <= 2) ? $_SERVER["PHP_SELF"].'?page=1': $_SERVER["PHP_SELF"].'?page='.($page-1) ;?>" class="prev"><img src='../_img/prev.png' alt='이전으로'></a>
-                <?php for ($i = 1; $i <= $total_page ; $i++) {   ?>
-                    <a class="<?php echo ($i == $page || ($page == null && $i ==1)) ? 'on' : '#' ?>" href="<?php echo $_SERVER["PHP_SELF"].'?page='.$i ;?>"><?=$i?></a>
-                <?php  }?>
-                <a href="<?= $total_page <= $page?$_SERVER["PHP_SELF"].'?page='.$total_page:$_SERVER["PHP_SELF"].'?page='.($page+1);?>" class="next"><img src='../_img/next.png' alt='다음으로'></a>
-                <a href="<?php echo $_SERVER["PHP_SELF"].'?page='.$total_page ;?>" class="next end"><img src='../_img/last.png' alt='맨마지막'></a>
+<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<div id="contents">
+    <%-- 검색 폼 --%>
+    <form id="searchForm" method="get" action="${ctx}/ingroup/spotList.do" onsubmit="return handleSearch();">
+        <%-- 페이지 이동을 위해 pageIndex 값을 유지 --%>
+        <input type="hidden" name="pageIndex" value="${searchVO.pageIndex}" />
+        <input type="hidden" name="orderby" value="${searchVO.orderby}" />
+        <div class="tit_search">
+            <h2>직위 관리</h2>
+            <p class="list_search">
+                <select name="searchCondition">
+                    <option value="all" ${searchVO.searchCondition eq 'all' ? 'selected' : ''}>전체</option>
+                    <option value="code" ${searchVO.searchCondition eq 'code' ? 'selected' : ''}>코드번호</option>
+                    <option value="name" ${searchVO.searchCondition eq 'name' ? 'selected' : ''}>직위명</option>
+                </select>
+                <input type="text" name="searchKeyword" value="<c:out value='${searchVO.searchKeyword}'/>" placeholder="검색어를 입력해주세요.">
+                <input type="submit" class="dark_btn" value="검색" style="height:42px; width:56px; background-color: black; color:white;" />
             </p>
-	</div>
-	
-	<%@ include file="../_inc/footer.jsp" %>
+        </div>
+    </form> <%-- 검색 폼 끝 --%>
+    <div class="num_list">
+        <p class="total">총 <span><c:out value="${paginationInfo.totalRecordCount}"/></span>건의 결과가 있습니다.</p>
+        <select name="orderby" style="float: right;" onchange="fn_egov_sort(this.value);">
+            <option value="pos_code asc" ${searchVO.orderby eq 'pos_code asc' || empty searchVO.orderby ? 'selected' : ''}>코드번호 오름차순</option>
+            <option value="pos_code desc" ${searchVO.orderby eq 'pos_code desc' ? 'selected' : ''}>코드번호 내림차순</option>
+        </select>
+    </div>
+    <p class="addContent">
+        <a href="javascript:void(0);" onclick="openPopup('${ctx}/popup/position/contWriteItmPosition.do?groIdx=${searchVO.groIdx}', 'addPopup');" class="edit">
+            <span></span><span></span><span></span>
+        </a>
+    </p>
+    <div class="Basic">
+        <ul class="adminList">
+            <li class="tit">
+                <p class="num">No</p>
+                <p class="cod">코드번호</p>
+                <p class="tit">직위명</p>
+                <p class="editDel">관리</p>
+            </li>
+            
+            <%-- 데이터가 없을 경우 --%>
+            <c:if test="${empty resultList}">
+                <li class="nocont">일치하는 자료가 없습니다.</li>
+            </c:if>
+            <%-- 데이터가 있을 경우 (c:forEach 사용) --%>
+            <c:forEach var="item" items="${resultList}" varStatus="status">
+            <li>
+                <%-- No. 계산 로직: 전체 개수 - (페이지 인덱스 - 1) * 페이지당 개수 - 현재 인덱스 --%>
+                <p class="num">
+                    <c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage) - status.index}"/>
+                </p>
+                <p class="cod"><c:out value="${item.posCode}"/></p>
+                <p class="tit"><c:out value="${item.posName}"/></p>
+                <p class="editDel">
+                    <a href="javascript:void(0);" onclick="openPopup('${ctx}/popup/position/contUpdateItmPosition.do?posIdx=${item.posIdx}', 'editPopup');" class="edit">수정</a>
+                    <a href="javascript:void(0);" onclick="openDeletePopup('${item.posIdx}');" class="del">삭제</a>
+                </p>
+            </li>
+            </c:forEach>
+        </ul>
+    </div>
+    
+    <%-- eGovFramework 표준 페이지네이션 --%>
+    <div class="paging">
+        <ui:pagination paginationInfo="${paginationInfo}" type="image" jsFunction="fn_egov_link_page"/>
+    </div>
+    
+</div>
+<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    // 페이지 이동 함수
+    function fn_egov_link_page(pageNo) {
+        var form = document.getElementById('searchForm');
+        form.pageIndex.value = pageNo;
+        
+        // 검색 조건과 정렬 조건을 hidden input으로 추가하여 폼 제출
+        var searchConditionInput = document.createElement('input');
+        searchConditionInput.type = 'hidden';
+        searchConditionInput.name = 'searchCondition';
+        searchConditionInput.value = form.querySelector('[name="searchCondition"]').value;
+        form.appendChild(searchConditionInput);
+        
+        var searchKeywordInput = document.createElement('input');
+        searchKeywordInput.type = 'hidden';
+        searchKeywordInput.name = 'searchKeyword';
+        searchKeywordInput.value = form.querySelector('[name="searchKeyword"]').value;
+        form.appendChild(searchKeywordInput);
+
+        var orderbyInput = document.createElement('input');
+        orderbyInput.type = 'hidden';
+        orderbyInput.name = 'orderby';
+        orderbyInput.value = form.querySelector('[name="orderby"]').value;
+        form.appendChild(orderbyInput);
+
+        form.submit();
+    }
+    // 정렬 함수
+    function fn_egov_sort(orderbyValue) {
+        var form = document.getElementById('searchForm');
+        form.orderby.value = orderbyValue;
+        form.pageIndex.value = 1; // 정렬 시에는 첫 페이지로 이동
+        form.submit();
+    }
+    // 팝업 열기 함수
+    function openPopup(url, name) {
+        window.open(url, name, 'width=500, height=500, status=no, toolbar=no, scrollbars=no');
+    }
+    // 삭제 팝업 열기 함수
+    function openDeletePopup(posIdx) {
+        var url = "${ctx}/popup/position/contDeleteItmPosition.do?posIdx=" + posIdx;
+        window.open(url, "deletePopup", "width=400, height=300, status=no, toolbar=no, scrollbars=no");
+    }
+    // 검색 버튼 클릭 시 페이지를 1로 초기화하는 함수
+    function handleSearch() {
+        var form = document.getElementById('searchForm');
+        form.pageIndex.value = 1;
+        return true; // 폼 제출 허용
+    }
+</script>
 </body>
 </html>
-
-<?php
-	function queryCount($sql){
-		include "../_inc/dbconn.php";
-		$query_count = mysqli_query($dbconn, $sql);
-        $count =mysqli_num_rows($query_count); 
-		return $count;
-	}
-
-?>

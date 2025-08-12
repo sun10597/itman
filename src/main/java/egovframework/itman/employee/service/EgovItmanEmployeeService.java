@@ -1,6 +1,8 @@
 package egovframework.itman.employee.service;
 
 import java.util.List;
+
+import egovframework.itman.division.service.EgovItmanDivisionVO;
 import egovframework.itman.group.service.EgovItmanGroupVO; // import 추가
 
 public interface EgovItmanEmployeeService {
@@ -14,7 +16,7 @@ public interface EgovItmanEmployeeService {
     /** 그룹 내 직원 수 조회 */
     int countEmployeeInGroup(EgovItmanGroupVO groupVO);
     
-    void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception;
+    void insertDivision(EgovItmanDivisionVO divisionVO) throws Exception;
     void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception;
     void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception;
     List<?> selectDivisionList(String groIdx) throws Exception;

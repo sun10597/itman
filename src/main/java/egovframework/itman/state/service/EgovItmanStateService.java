@@ -2,12 +2,11 @@ package egovframework.itman.state.service;
 
 import java.util.List;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
-
 public interface EgovItmanStateService {
-
-	List<EgovItmanStateVO> selectStateList(EgovItmanGroupVO egovItmanGroupVO);
-
-	int insertState(EgovItmanStateVO egovItmanStateVO);
-
+    List<EgovItmanStateVO> selectStateList(EgovItmanStateSearchVO searchVO) throws Exception;
+    int selectStateListTotCnt(EgovItmanStateSearchVO searchVO) throws Exception;
+    EgovItmanStateVO selectStateDetail(String stIdx) throws Exception;
+    void insertState(EgovItmanStateVO stateVO) throws Exception;
+    void updateState(EgovItmanStateVO stateVO) throws Exception;
+    void deleteState(EgovItmanStateVO stateVO) throws Exception;
 }

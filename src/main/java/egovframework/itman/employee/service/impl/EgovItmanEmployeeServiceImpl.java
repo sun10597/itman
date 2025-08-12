@@ -8,7 +8,7 @@ import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import org.springframework.stereotype.Service;
 
 import egovframework.itman.division.service.EgovItmanDivisionService;
-import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
+import egovframework.itman.division.service.EgovItmanDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
@@ -18,7 +18,7 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.position.service.EgovItmanPositionService;
 
 @Service("egovItmanEmployeeService")
-// ▼▼▼ abstract 키워드를 반드시 삭제해야 합니다. ▼▼▼
+
 public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implements EgovItmanEmployeeService {
 
 	@Resource(name = "egovItmanEmployeeDAO")
@@ -57,7 +57,7 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 //        }
 //    }
     @Override
-    public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
+    public void insertDivision(EgovItmanDivisionVO divisionVO) throws Exception {
     	 System.out.println("--- ServiceImpl ---");
         egovItmanEmployeeDAO.insertDivision(divisionVO);
     }
