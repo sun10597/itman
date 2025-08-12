@@ -20,4 +20,6 @@ public interface EgovItmanLocationService {
 
 	int updateLocation(EgovItmanLocationVO egovItmanLocationVO);
 
+	int deleteLocation(EgovItmanLocationVO egovItmanLocatsionVO);
+
 }

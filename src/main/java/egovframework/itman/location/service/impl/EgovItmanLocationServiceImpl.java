@@ -47,5 +47,10 @@ public class EgovItmanLocationServiceImpl implements EgovItmanLocationService{
 	public int updateLocation(EgovItmanLocationVO egovItmanLocationVO) {
 		return egovItmanLocationDAO.updateLocation(egovItmanLocationVO);
 	}
+
+	@Override
+	public int deleteLocation(EgovItmanLocationVO egovItmanLocatsionVO) {
+		return egovItmanLocationDAO.deleteLocation(egovItmanLocatsionVO);
+	}
 	
 }
