@@ -16,4 +16,6 @@ public interface EgovItmanAssetService {
 	int deleteAsset(Map<String, Object> params);
 
 	String selectNextUlid(Map<String, Object> params);
+	
+	EgovItmanAssetVO selectAssetByUlid(String assUlid);
 }

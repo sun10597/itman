@@ -46,5 +46,10 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public String selectNextUlid(Map<String, Object> params) {
 		return egovItmanAssetDAO.selectNextUlid(params);
 	}
+	
+	@Override
+	public EgovItmanAssetVO selectAssetByUlid(String assUlid) {
+		return egovItmanAssetDAO.selectAssetByUlid(assUlid);
+	}
 }
 

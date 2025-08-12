@@ -21,8 +21,13 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
+import egovframework.itman.asset.log.service.EgovItmanAssetLogService;
+import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
+import egovframework.itman.division.service.EgovItmanDivisionService;
+import egovframework.itman.employee.service.EgovItmanEmployeeService;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
@@ -30,9 +35,6 @@ import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
-import egovframework.itman.employee.service.EgovItmanEmployeeService;
-import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-import egovframework.itman.division.service.EgovItmanDivisionService;
 
 @Controller
 public class EgovItmanAssetController {
@@ -57,6 +59,9 @@ public class EgovItmanAssetController {
 
 	@Resource(name = "egovItmanDivisionService")
 	EgovItmanDivisionService egovItmanDivisionService;
+	
+	@Resource(name = "egovItmanAssetLogService")
+	EgovItmanAssetLogService egovItmanAssetLogService;
 	
 	@RequestMapping("ingroup/assetList.do")
 	public String assetList(
@@ -120,12 +125,6 @@ public class EgovItmanAssetController {
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
 		model.addAttribute("supplierList", supplierList);
 		
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		System.err.println("supplierList.size(): " + supplierList.size());
-		
 		return "itman/ingroup/assetWrite";
 	}
 	
@@ -136,7 +135,8 @@ public class EgovItmanAssetController {
 			HttpSession session,
 			RedirectAttributes redirectAttributes,
 			@RequestParam("uploadFile") MultipartFile file,
-            HttpServletRequest request
+            HttpServletRequest request,
+            EgovItmanAssetLogVO egovItmanAssetLogVO
             ) throws Exception{
 		
 		String savedFileName = "";
@@ -162,11 +162,29 @@ public class EgovItmanAssetController {
 		int result = egovItmanAssetService.insertAsset(egovItmanAssetVO);
 		
 		if (result == 1) {
+			// Insert asset log: 생성/자산
+			EgovItmanAssetVO inserted = egovItmanAssetService.selectAssetByUlid(egovItmanAssetVO.getAssUlid());
+			if (inserted != null) {
+				egovItmanAssetLogVO.setAssIdx(inserted.getAssIdx());
+				egovItmanAssetLogVO.setAssNameLog(inserted.getAssName());
+				egovItmanAssetLogVO.setAlType("생성");
+				egovItmanAssetLogVO.setAlCat("자산");
+				egovItmanAssetLogVO.setRegIdx(regIdx);
+				egovItmanAssetLogVO.setRegIp(request.getRemoteAddr());
+				egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
+			}
 			redirectAttributes.addFlashAttribute("msg", "자산이 추가되었습니다.");
 		} else if (result == 0) {
 			redirectAttributes.addFlashAttribute("msg", "자산 추가가 취소되었습니다.");
 		}
 		redirectAttributes.addAttribute("groIdx", groIdx);
+		
+//		EgovItmanAssetVO resultAssetVO = egovItmanAssetService.selectAsset(regIdx) 
+//		
+//		egovItmanAssetLogVO.setEgovItmanAssetVO(resultAssetVO);
+//		
+//		egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
+		
 		return "redirect:/ingroup/assetWrite.do";
 	}
 	

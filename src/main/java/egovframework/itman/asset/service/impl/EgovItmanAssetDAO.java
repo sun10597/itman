@@ -34,4 +34,8 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public String selectNextUlid(Map<String, Object> params) {
 		return selectOne("egovItmanAssetDAO.selectNextUlid", params);
 	}
+	
+	public EgovItmanAssetVO selectAssetByUlid(String assUlid) {
+		return selectOne("egovItmanAssetDAO.selectAssetByUlid", assUlid);
+	}
 }

@@ -86,6 +86,16 @@
 		
 	</insert>
 	
+	<select id="selectAssetByUlid" parameterType="string" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
+		SELECT
+			*
+		FROM 
+			ITM_ASSET ASS
+		WHERE
+			ASS.ASS_ULID = #{assUlid}
+		AND ASS.DEL_YN = 'N'
+	</select>
+	
 	<select id="selectAsset" parameterType="String" resultType="egovframework.itman.asset.service.EgovItmanAssetVO">
 		
 		SELECT
