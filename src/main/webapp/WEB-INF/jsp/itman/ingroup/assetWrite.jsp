@@ -2,36 +2,6 @@
     pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-<?php
-    include "../_inc/dbconn.php";
-
-	session_start();
-    $group = $_SESSION['group'];
-
-	$ASS_CAT_CODE = "";
-
-    $ITM_ASSET_CATEGORY = "SELECT * FROM ITM_ASSET_CATEGORY WHERE GRO_IDX=$group";
-
-    $ITM_ASSET_CATEGORY_result = mysqli_query($dbconn, $ITM_ASSET_CATEGORY);
-
-    $STA_IDX = "SELECT * FROM ITM_STATE";
-    $STA_IDX_result = mysqli_query($dbconn, $STA_IDX);
-    $STA_IDX_row = mysqli_fetch_array($STA_IDX_result);
-
-    $ITM_EMPLOYEE = "SELECT * FROM ITM_EMPLOYE WHERE GRO_IDX=$group";
-    $ITM_EMPLOYEE_result = mysqli_query($dbconn, $ITM_EMPLOYEE);
-    $ITM_EMPLOYEE_row = mysqli_fetch_array($ITM_EMPLOYEE_result);
-
-    $locIdx = "SELECT * FROM ITM_LOCATION WHERE GRO_IDX=$group";
-    $locIdx_result = mysqli_query($dbconn, $locIdx);
-
-    $supIdx = "SELECT * FROM ITM_SUPPLIER WHERE GRO_IDX=$group";
-    $supIdx_result = mysqli_query($dbconn, $supIdx);
-
-	$STATE_SQL = "SELECT * FROM ITM_STATE WHERE GRO_IDX = $group";
-	$STATE_RESULT = mysqli_query($dbconn, $STATE_SQL);
-?>
-
 <? $page_num_depth_01 = 1; ?>
 
 <!doctype html>
@@ -167,13 +137,40 @@
         
 		/* 로컬스토리지에 저장된 값으로 input 채우기 */ 
 		function getSavedValue(v){
-            if(!sessionStorage.getItem(v)){
-                // 사용자가 입력하지 않았다면 defualt 값을 반환 
-                return v.value;
-            }
-            return sessionStorage.getItem(v);
-        }
+			if(!sessionStorage.getItem(v)){
+				// 사용자가 입력하지 않았다면 defualt 값을 반환 
+				return v.value;
+			}
+			return sessionStorage.getItem(v);
+		}
 
+		// JSP 값을 안전하게 JS 문자열로 보관
+		var GRO_IDX = '<c:out value="${groIdx}"/>';
+
+		function requestUlidIfPossible(){
+			if(GRO_IDX !== '' && $("#assCat").val() !== '' && $("#empIdx").val() !== ''){
+				$.ajax({
+					url: "./assetAutoUlidProc.do",
+					type: 'POST',
+					data: {
+						groIdx: GRO_IDX,
+						assCatIdx: $("#assCat").val(),
+						empIdx:  $("#empIdx").val()
+					},
+					dataType: 'json',
+					success: function(res) {
+						if (res.status === 'success') {
+							$("#ULID").val(res.ulid);
+						} else {
+							alert('ULID 생성 실패: ' + res.message);
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('AJAX 오류:', status, error);
+					}
+				});	
+			}
+		}
 
 
 		$(document).ready(function(){
@@ -217,111 +214,24 @@
 
 			var assName = getSavedValue("assName");
 			$("#assName").val(assName);
-
-// 			$("#uploadFile").on('change', function (e) {
-// 				e.preventDefault();
-				
-// 				var val = $("#upload-image").val();
-// 				if (val=="") {
-// 					alert("이미지 파일을 선택하여 주십시오.");
-// 					return false;
-// 				}
-
-// 				var fd = new FormData($("#frm")[0]);
-// 				console.log(fd.get('file'));
-// 				fd.append("file",$("input[name=file]")[0].files[0]);
-
-// 				$.ajax({
-// 					type : "post",
-// 					url : "./igProcess/formImgTemporarySave.do",
-// 					data: fd,
-// 					processData: false,
-// 					contentType: false,
-// 				})
-// 				.done(function(data){
-// 					sessionStorage.setItem("showExFilename", data);
-// 					$("#fileName").val(data);
-// 				})
-// 			  })
-
-
-// 			$('#assCat').on('change', function () {
-// 				console.log("2");
-// 				console.log(<?=$group?>);
-// 				console.log($("#assCat").val());
-// 				console.log($("#empIdx").val());
-// 				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
-// 					$.ajax({
-// 					  url: "./igProcess/assetAutoULIDProc.do",
-// 					  type: 'POST',
-// 					  data: {
-// 						gro_idx: <?=$group?>,
-// 						ASS_CAT_IDX: $(this).val(),
-// 						empIdx:  $("#empIdx").val()
-// 					  },
-// 					  dataType: 'json',
-// 					  success: function(res) {
-// 						if (res.status === 'success') {
-// 						  console.log("생성된 ULID:", res.ulid);
-// 						  $("#ULID").val(res.ulid);
-// 						} else {
-// 						  alert('ULID 생성 실패: ' + res.message);
-// 						}
-// 					  },
-// 					  error: function(xhr, status, error) {
-// 						console.error('AJAX 오류:', status, error);
-// 					  }
-// 					});		
-// 				}
-//         	})
 			
-// 			$('#empIdx').on('change', function () {
-// 				if(<?=$group?> !="" && $("#assCat").val() !="" && $("#empIdx").val() != ""){
-// 					$.ajax({
-// 					  url: "./igProcess/assetAutoULIDProc.do",
-// 					  type: 'POST',
-// 					  data: {
-// 						gro_idx: <?=$group?>,
-// 						ASS_CAT_IDX: $("#assCat").val(),
-// 						empIdx:  $("#empIdx").val()
-// 					  },
-// 					  dataType: 'json',
-// 					  success: function(res) {
-// 						if (res.status === 'success') {
-// 						  console.log("생성된 ULID:", res.ulid);
-// 						  $("#ULID").val(res.ulid);
-// 						} else {
-// 						  alert('ULID 생성 실패: ' + res.message);
-// 						}
-// 					  },
-// 					  error: function(xhr, status, error) {
-// 						console.error('AJAX 오류:', status, error);
-// 					  }
-// 					});		
-// 				}
-//         	})
+			// ==================================================
+			// =======================uuid=======================
+			// ==================================================
+				
+			$('#assCat').on('change', function () {
+				requestUlidIfPossible();
+        	})
+			
+			$('#empIdx').on('change', function () {
+				requestUlidIfPossible();
+        	})
 
-		 	/*const changeLocation = document.querySelector("#loc_name");
+			// 팝업에서 직원 선택 후 창이 닫히고 포커스가 돌아올 때도 시도
+			$(window).on('focus', function(){
+				requestUlidIfPossible();
+			});
 
-			changeLocation.addEventListener("DOMSubtreeModified", (e) =>{
-				$ulid_cat = $.trim($ulid_cat);
-				$.ajax({
-					url: "./ig_process/assetsChangeBy.php",
-					data : {which : 'loca' ,
-							ulid_cat : $ulid_cat,
-							locIdx : $("#
-").val()},
-					method : "GET",
-				})
-				.done(function(data){
-					var datas = data.split('*');
-					$ulid_loc = $.trim(datas[0]);
-					$num = Number(datas[1]);
-					$num += 1;
-					$num = (String($num).padStart(4, "0"));
-					$("#ULID").val($ulid_cat+"-"+$ulid_loc+"-"+$num);
-				});
-			});*/
 
 	})
 

@@ -29,9 +29,9 @@
 			<otherwise>
 				AND (
 					SUP_NAME LIKE CONCAT('%', #{like}, '%')
-					OR SUP_BNUM LIKE CONCAT('%', #{like}, '%')
-					OR SUP_MAIL LIKE CONCAT('%', #{like}, '%')
-					OR SUP_TEL LIKE CONCAT('%', #{like}, '%')
+				OR SUP_BNUM LIKE CONCAT('%', #{like}, '%')
+				OR SUP_MAIL LIKE CONCAT('%', #{like}, '%')
+				OR SUP_TEL LIKE CONCAT('%', #{like}, '%')
 				)
 			</otherwise>
 		</choose>

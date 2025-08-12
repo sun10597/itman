@@ -1,5 +1,7 @@
 package egovframework.itman.division.service.impl;
 
+import java.util.Map;
+
 import javax.annotation.Resource;
 
 import org.springframework.stereotype.Service;
@@ -16,6 +18,11 @@ public class EgovItmanDivisionServiceImpl implements EgovItmanDivisionService{
 	@Override
 	public String selectDivision(EgovItmanEmployeeVO egovItmanEmployeeVO) {
 		return egovItmanDivisionDAO.selectDivision(egovItmanEmployeeVO);
+	}
+
+	@Override
+	public String selectDivisionCode(Map<String, Object> params) {
+		return egovItmanDivisionDAO.selectDivisionCode(params);
 	}
 
 }

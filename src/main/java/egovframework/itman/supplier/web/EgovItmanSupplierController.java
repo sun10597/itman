@@ -234,9 +234,13 @@ public class EgovItmanSupplierController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
-		egovItmanGroupVO.setGroIdx(groIdx);
+//		egovItmanGroupVO.setGroIdx(groIdx);
+		
 		Map<String, Object> paramMap = new HashMap<>();
-		paramMap.put("egovItmanGroupVO", egovItmanGroupVO);
+//		paramMap.put("egovItmanGroupVO", egovItmanGroupVO);
+		
+		paramMap.put("groIdx", groIdx);
+		
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
 		model.addAttribute("supplierList", supplierList);
 		

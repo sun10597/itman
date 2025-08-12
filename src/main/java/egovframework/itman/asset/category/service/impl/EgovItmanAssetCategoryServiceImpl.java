@@ -1,6 +1,7 @@
 package egovframework.itman.asset.category.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
@@ -25,6 +26,11 @@ public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategory
 	@Override
 	public int insertAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
 		return egovItmanAssetCategoryDAO.insertAssetCategory(egovItmanAssetCategoryVO);
+	}
+	
+	@Override
+	public String selectAssetCategoryCode(Map<String, Object> params) {
+		return egovItmanAssetCategoryDAO.selectAssetCategoryCode(params);
 	}
 	
 	

@@ -6,15 +6,19 @@ import java.util.Map;
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
+// import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Repository("egovItmanLocationDAO")
 public class EgovItmanLocationDAO extends EgovAbstractMapper{
 
-	public List<EgovItmanLocationVO> selectLocationList(EgovItmanGroupVO egovItmanGroupVO) {
-		return selectList("egovItmanLocationDAO.selectLocationList", egovItmanGroupVO);
+	public List<EgovItmanLocationVO> selectLocationList(EgovItmanLocationVO searchVO) {
+		return selectList("egovItmanLocationDAO.selectLocationList", searchVO);
+	}
+
+	public int selectLocationListTotCnt(EgovItmanLocationVO searchVO) {
+		return selectOne("egovItmanLocationDAO.selectLocationListTotCnt", searchVO);
 	}
 
 	public int insertLocation(EgovItmanLocationVO egovItmanLocationVO) {
