@@ -118,17 +118,16 @@ public class EgovItmanAssetController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-		egovItmanGroupVO.setGroIdx(groIdx);		
-		model.addAttribute("groIdx", groIdx);
+		egovItmanGroupVO.setGroIdx(groIdx);
 		
-		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(paramMap);
 		model.addAttribute("assetCategoryList", assetCategoryList);
 		
 		List<EgovItmanStateVO> stateList = egovItmanStateService.selectStateList(egovItmanGroupVO);
 		model.addAttribute("stateList", stateList);
 		
-		Map<String, Object> paramMap = new HashMap<>();
-		paramMap.put("groIdx",groIdx);
 		List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(paramMap);
 		model.addAttribute("supplierList", supplierList);
 		
@@ -392,9 +391,9 @@ public class EgovItmanAssetController {
 		model.addAttribute("assetVO", assetVO);
 		
 		String groIdx = (String) session.getAttribute("groIdx");
-		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(paramMap);
 		model.addAttribute("assetCategoryList", assetCategoryList);
 		
 		return "itman/popup/asset/assetCategoryInfoEdit";

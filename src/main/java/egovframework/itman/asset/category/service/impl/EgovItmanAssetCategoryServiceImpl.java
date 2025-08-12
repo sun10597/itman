@@ -19,8 +19,8 @@ public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategory
 	EgovItmanAssetCategoryDAO egovItmanAssetCategoryDAO;
 
 	@Override
-	public List<EgovItmanAssetCategoryVO> selectAssetCategoryList(EgovItmanGroupVO egovItmanGroupVO) {
-		return egovItmanAssetCategoryDAO.selectAssetCategoryList(egovItmanGroupVO);
+	public List<EgovItmanAssetCategoryVO> selectAssetCategoryList(Map<String, Object> paramMap) {
+		return egovItmanAssetCategoryDAO.selectAssetCategoryList(paramMap);
 	}
 
 	@Override
@@ -32,6 +32,28 @@ public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategory
 	public String selectAssetCategoryCode(Map<String, Object> params) {
 		return egovItmanAssetCategoryDAO.selectAssetCategoryCode(params);
 	}
-	
-	
+
+	@Override
+	public EgovItmanAssetCategoryVO selectAssetCategory(Map<String, Object> paramMap) {
+		return egovItmanAssetCategoryDAO.selectAssetCategory(paramMap);
+	}
+
+	@Override
+	public int selectAssetCategoryCount(Map<String, Object> paramMap) {
+		return egovItmanAssetCategoryDAO.selectAssetCategoryCount(paramMap);
+	}
+
+	@Override
+	public int updateAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
+		return egovItmanAssetCategoryDAO.updateAssetCategory(egovItmanAssetCategoryVO);
+	}
+
+	@Override
+	public int deleteAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
+		System.out.println("EgovItmanAssetCategoryServiceImpl - deleteAssetCategory - VO: " + egovItmanAssetCategoryVO);
+		int result = egovItmanAssetCategoryDAO.deleteAssetCategory(egovItmanAssetCategoryVO);
+		System.out.println("EgovItmanAssetCategoryServiceImpl - deleteAssetCategory - result: " + result);
+		return result;
+	}
+
 }
