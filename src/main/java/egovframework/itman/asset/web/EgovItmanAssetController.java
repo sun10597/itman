@@ -284,7 +284,7 @@ public class EgovItmanAssetController {
 				return "{\"status\":\"error\",\"message\":\"ULID 생성 실패\"}";
 			}
 
-			return "{\"status\":\"success\",\"ulid\":\"" + nextUlid + "\"}";
+			return "{\"status\":\"success\",\"assUlid\":\"" + nextUlid + "\"}";
 		} catch (Exception e) {
 			return "{\"status\":\"error\",\"message\":\"서버 오류\"}";
 		}
