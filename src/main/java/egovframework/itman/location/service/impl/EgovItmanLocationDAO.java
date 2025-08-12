@@ -41,5 +41,9 @@ public class EgovItmanLocationDAO extends EgovAbstractMapper{
 		return update("updateLocation", egovItmanLocationVO);
 	}
 
+	public int deleteLocation(EgovItmanLocationVO egovItmanLocatsionVO) {
+		return delete("deleteLocation", egovItmanLocatsionVO);
+	}
+
 	
 }
