@@ -204,26 +204,26 @@ public class EgovItmanAssetCategoryController {
 		}
 	}
 	
-	@RequestMapping("ingroup/aStatList.do")
-	public String aStatList(
-			EgovItmanGroupVO egovItmanGroupVO,
-			EgovItmanMemberVO egovItmanMemberVO,
-			HttpSession session,
-			Model model
-			) {
-		
-		String groIdx = (String) session.getAttribute("groIdx");
-		egovItmanGroupVO.setGroIdx(groIdx);
-		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
-		model.addAttribute("groupVO", groupVO);
-		
-		String memIdx = (String) session.getAttribute("memIdx");
-		egovItmanMemberVO.setMemIdx(memIdx);
-		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
-		model.addAttribute("groupList", groupList);
-		
-		return "itman/ingroup/aStatList";
-	}
+//	@RequestMapping("ingroup/aStatList.do")
+//	public String aStatList(
+//			EgovItmanGroupVO egovItmanGroupVO,
+//			EgovItmanMemberVO egovItmanMemberVO,
+//			HttpSession session,
+//			Model model
+//			) {
+//		
+//		String groIdx = (String) session.getAttribute("groIdx");
+//		egovItmanGroupVO.setGroIdx(groIdx);
+//		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+//		model.addAttribute("groupVO", groupVO);
+//		
+//		String memIdx = (String) session.getAttribute("memIdx");
+//		egovItmanMemberVO.setMemIdx(memIdx);
+//		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+//		model.addAttribute("groupList", groupList);
+//		
+//		return "itman/ingroup/aStatList";
+//	}
 	
 	@RequestMapping("ingroup/aHistory.do")
 	public String aHistory(

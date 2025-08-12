@@ -67,9 +67,9 @@ public class EgovItmanLocationController {
 			int totalPage = (int) Math.ceil((double) count / pageResult);
 			
 		//	리스트 조회 검색
-			List<EgovItmanLocationVO> LocationList = egovItmanLocationService.selectLocationMap(paramMap);
+			List<EgovItmanLocationVO> locationList = egovItmanLocationService.selectLocationMap(paramMap);
 			
-			model.addAttribute("LocationList", LocationList);
+			model.addAttribute("locationList", locationList);
 			model.addAttribute("count", count);
 			model.addAttribute("page", page);
 			model.addAttribute("pageResult", pageResult);

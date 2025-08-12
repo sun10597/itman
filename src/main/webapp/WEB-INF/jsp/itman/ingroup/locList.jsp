@@ -39,7 +39,7 @@
 					<p class="tit">위치명</p>
 					<p class="editDel">관리</p>
 				</li>
-          		<c:forEach var="row" items="${LocationList}" varStatus="status">
+          		<c:forEach var="row" items="${locationList}" varStatus="status">
                     <li>
                     	<p class="num">${row.locCode}</p>
         				<p class="tit">${row.locName}</p>
@@ -48,7 +48,7 @@
 						</p>
                     </li>
                 </c:forEach>
-				<c:if test="${empty LocationList}">
+				<c:if test="${empty locationList}">
               		<div style="text-align:center; margin-top:20px;">일치하는 자료가 없습니다.</div>
 				</c:if>
 			</ul>
