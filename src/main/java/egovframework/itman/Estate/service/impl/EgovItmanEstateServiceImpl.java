@@ -13,35 +13,35 @@ import egovframework.itman.Estate.service.EgovItmanEstateVO;
 @Service("egovItmanEstateService")
 public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implements EgovItmanEstateService {
     
-    @Resource(name = "EgovItmanEstateDAO")
-    private EgovItmanEstateDAO EgovItmanEstateDAO;
+    @Resource(name = "egovItmanEstateDAO")
+    private EgovItmanEstateDAO egovItmanEstateDAO;
 
     @Override
     @SuppressWarnings("unchecked")
     public List<EgovItmanEstateVO> selectStateList(EgovItmanEstateSearchVO searchVO) throws Exception {
-        List rawList = EgovItmanEstateDAO.selectStateList(searchVO);
+        List rawList = egovItmanEstateDAO.selectStateList(searchVO);
         return (List<EgovItmanEstateVO>) rawList;
     }
     
     @Override
     public int selectStateListTotCnt(EgovItmanEstateSearchVO searchVO) throws Exception {
-        return EgovItmanEstateDAO.selectStateListTotCnt(searchVO);
+        return egovItmanEstateDAO.selectStateListTotCnt(searchVO);
     }
     
     @Override
     public EgovItmanEstateVO selectStateDetail(String stIdx) throws Exception {
-        return EgovItmanEstateDAO.selectStateDetail(stIdx);
+        return egovItmanEstateDAO.selectStateDetail(stIdx);
     }
     
     @Override
     public void insertState(EgovItmanEstateVO stateVO) throws Exception {
-        EgovItmanEstateDAO.insertState(stateVO);
+        egovItmanEstateDAO.insertState(stateVO);
     }
     
     @Override
     public void updateState(EgovItmanEstateVO vo) throws Exception {
         // 1. 상태 코드가 중복되는지 먼저 확인합니다.
-        int duplicateCount = EgovItmanEstateDAO.checkDuplicateStateCode(vo);
+        int duplicateCount = egovItmanEstateDAO.checkDuplicateStateCode(vo);
         
         // 2. 중복된 코드가 있다면, EgovBizException을 발생시켜 Controller에 알립니다.
         if (duplicateCount > 0) {
@@ -49,12 +49,12 @@ public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implemen
         }
         
         // 3. 중복이 없으면, 업데이트를 수행합니다.
-        EgovItmanEstateDAO.updateState(vo);
+        egovItmanEstateDAO.updateState(vo);
     }
     
     @Override
     public void deleteState(EgovItmanEstateVO stateVO) throws Exception {
-        EgovItmanEstateDAO.deleteState(stateVO);
+        egovItmanEstateDAO.deleteState(stateVO);
     }
     
 }

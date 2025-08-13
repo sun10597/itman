@@ -141,6 +141,8 @@ public class EgovItmanPositionController {
     @GetMapping("/popup/position/contDeleteItmPosition.do")
     public String contDeleteItmPositionForm(@RequestParam("posIdx") String posIdx, Model model) {
         model.addAttribute("posIdx", posIdx);
+        model.addAttribute("idx", posIdx);
+//        model.addAttribute("id", 1);
         return "itman/popup/listDelete"; // listDelete.jsp 사용
     }
 

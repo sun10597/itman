@@ -46,6 +46,13 @@
         </form:form>
     </div>
 </div>
+
+<c:if test="${not empty msg}">
+    <script type="text/javascript">
+        alert("${msg}")
+    </script>
+</c:if>
+
 <script type="text/javascript">
     function formSubmit() {
         if (document.getElementById('divName').value.trim() === '') {

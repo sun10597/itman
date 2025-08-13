@@ -179,12 +179,6 @@ public class EgovItmanAssetCategoryController {
 		egovItmanAssetCategoryVO.setAssCatIdx(assCatIdx);
 		egovItmanAssetCategoryVO.setSlNote(memo);
 	    
-		System.out.println("assetCategoryListDeleteProc - assCatIdx: " + assCatIdx);
-		System.out.println("assetCategoryListDeleteProc - groIdx: " + groIdx);
-		System.out.println("assetCategoryListDeleteProc - memIdx: " + memIdx);
-		System.out.println("assetCategoryListDeleteProc - memo: " + memo);
-		System.out.println("assetCategoryListDeleteProc - egovItmanAssetCategoryVO: " + egovItmanAssetCategoryVO);
-
 		int result = egovItmanAssetCategoryService.deleteAssetCategory(egovItmanAssetCategoryVO);
 
 		System.out.println("assetCategoryListDeleteProc - result from service: " + result);

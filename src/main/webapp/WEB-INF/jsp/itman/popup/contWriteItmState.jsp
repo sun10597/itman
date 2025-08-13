@@ -1,9 +1,10 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+
 <!doctype html>
 <html lang="ko">
  <head>
- <%@include file="../_inc/title.jsp"%>
+  <%@ include file="../_inc/title.jsp" %>
  </head>
 <body>
 
@@ -12,7 +13,7 @@
 			<p class="title">자산 상태 추가 팝업</p>
 		</div>
 		<div class="pop_cont">
-			<form method="post" id="stateCateForm" action="./pp_process/writeItmStateProc.do">
+			<form method="post" id="stateCateForm" action="./ppProcess/writeItmStateProc.do?groIdx=${groIdx }">
 			<ul class="contEdit">
 				<li>
 					<p class="tit">자산 상태명<span>*</span></p>
@@ -31,15 +32,16 @@
 				
 			</ul>
 			<p class="pop_btn"><a href="javascript:window.close();" class="del">취소</a><a href="javascript:formSubmit();" class="comp">등록</a></p>
+			</form>
 		</div>
 	</div>
 <script>
 
     function formSubmit(){
-			$staName_empty = $("#staName").val().trim();
-			$staCode_empty = $("#staCode").val().trim();
+			$sta_name_empty = $("#staName").val().trim();
+			$sta_code_empty = $("#staCode").val().trim();
 
-			if(!$staName_empty || !$staCode_empty){
+			if(!$sta_name_empty || !$sta_code_empty){
 				alert("필수 값을 입력해주세요!");
 			}else{
 				$("#stateCateForm").submit();

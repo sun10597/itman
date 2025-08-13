@@ -42,13 +42,13 @@
                             <form:input path="stCode" placeholder="직원 상태 코드 번호를 입력해 주세요. ex)000" />
                         </p>
                     </li>
-                    <li>
-                        <p class="tit">사용 여부</p>
-                        <p class="cont">
-                            <form:radiobutton path="stYn" value="Y" /> 사용 &nbsp;&nbsp;
-                            <form:radiobutton path="stYn" value="N" /> 미사용
-                        </p>
-                    </li>
+<!--                     <li> -->
+<!--                         <p class="tit">사용 여부</p> -->
+<!--                         <p class="cont"> -->
+<%--                             <form:radiobutton path="stYn" value="Y" /> 사용 &nbsp;&nbsp; --%>
+<%--                             <form:radiobutton path="stYn" value="N" /> 미사용 --%>
+<!--                         </p> -->
+<!--                     </li> -->
                     <li>
                         <p class="tit">비고</p>
                         <p class="cont">

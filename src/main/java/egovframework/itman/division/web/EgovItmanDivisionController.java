@@ -1,7 +1,9 @@
 package egovframework.itman.division.web;
 import java.util.List;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
+
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,9 +13,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import egovframework.itman.division.service.EgovItmanDivisionSearchVO;
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
-import egovframework.itman.division.service.EgovItmanDivisionSearchVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 @Controller
 public class EgovItmanDivisionController {
@@ -52,12 +56,20 @@ public class EgovItmanDivisionController {
         return "itman/popup/employee/emploDivisionWrite";
     }
     @RequestMapping(value = "/popup/employee/emploDivisionWriteProc.do", method = RequestMethod.POST)
-    public String divisionWriteProc(@ModelAttribute("divisionVO") EgovItmanDivisionVO divisionVO,
+    public String divisionWriteProc(
+    		@ModelAttribute("divisionVO") EgovItmanDivisionVO divisionVO,
                                     Model model,
-                                    HttpSession session) throws Exception {
+                                    HttpSession session,
+                                    RedirectAttributes rdab) throws Exception {
         String regIdx = (String) session.getAttribute("memIdx");
+        String groIdx = (String) session.getAttribute("groIdx");
         if (regIdx == null) {
-            regIdx = "0";
+            model.addAttribute("msg", "로그인 후 이용해주세요.");
+            return "itman/common/msgAlertLogin";
+        }
+        if(divisionVO.getDivYn() == null) {
+        	rdab.addFlashAttribute("msg", "사용여부를 선택해주세요.");
+        	return "redirect:/popup/emploDivisionWrite.do?groIdx=" + groIdx;
         }
         divisionVO.setRegIdx(regIdx);
         egovItmanDivisionService.insertDivision(divisionVO);
