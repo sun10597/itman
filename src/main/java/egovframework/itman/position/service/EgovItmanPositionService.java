@@ -18,5 +18,5 @@ public interface EgovItmanPositionService {
 
     void updatePosition(EgovItmanPositionVO positionVO) throws Exception;
     
-    void deletePosition(EgovItmanPositionVO positionVO) throws Exception;
+    int deletePosition(EgovItmanPositionVO positionVO) throws Exception;
 }

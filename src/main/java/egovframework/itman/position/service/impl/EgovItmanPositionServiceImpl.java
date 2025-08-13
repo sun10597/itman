@@ -76,7 +76,7 @@ public class EgovItmanPositionServiceImpl extends EgovAbstractServiceImpl implem
      * @throws Exception
      */
     @Override
-    public void deletePosition(EgovItmanPositionVO positionVO) throws Exception {
-        egovItmanPositionDAO.deletePosition(positionVO);
+    public int deletePosition(EgovItmanPositionVO positionVO) throws Exception {
+        return egovItmanPositionDAO.deletePosition(positionVO);
     }
 }

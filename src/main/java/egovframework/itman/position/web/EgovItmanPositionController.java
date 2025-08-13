@@ -1,8 +1,10 @@
 package egovframework.itman.position.web;
 
 import java.util.List;
+
 import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
+
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,8 +13,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import egovframework.itman.position.service.EgovItmanPositionService;
+
 import egovframework.itman.position.service.EgovItmanPositionSearchVO;
+import egovframework.itman.position.service.EgovItmanPositionService;
 import egovframework.itman.position.service.EgovItmanPositionVO;
 
 @Controller
@@ -138,13 +141,13 @@ public class EgovItmanPositionController {
      * @param model 모델 객체
      * @return 삭제 팝업 화면
      */
-    @GetMapping("/popup/position/contDeleteItmPosition.do")
+    /*@GetMapping("/popup/position/contDeleteItmPosition.do")
     public String contDeleteItmPositionForm(@RequestParam("posIdx") String posIdx, Model model) {
         model.addAttribute("posIdx", posIdx);
         model.addAttribute("idx", posIdx);
 //        model.addAttribute("id", 1);
         return "itman/popup/listDelete"; // listDelete.jsp 사용
-    }
+    }*/
 
     /**
      * POST: 직위 삭제를 처리합니다.
@@ -154,7 +157,7 @@ public class EgovItmanPositionController {
      * @return 알림 메시지 후 페이지 새로고침
      * @throws Exception
      */
-    @PostMapping("/popup/position/deletePositionProc.do")
+    /*@PostMapping("/popup/position/deletePositionProc.do")
     public String deletePositionProc(@ModelAttribute("positionVO") EgovItmanPositionVO positionVO,
                                     HttpSession session,
                                     Model model) throws Exception {
@@ -166,5 +169,56 @@ public class EgovItmanPositionController {
         egovItmanPositionService.deletePosition(positionVO);
         model.addAttribute("msg", "직위가 성공적으로 삭제되었습니다!");
         return "itman/common/msgAlertReload";
-    }
+    }*/
+  //삭제
+  	@RequestMapping(value="popup/listDelete.do", params="id=posDel")
+  	public String assetCategoryListDelete(
+  			@RequestParam(value="id", required=false) String id,
+  			@RequestParam("posIdx") String posIdx,
+  			HttpSession session,
+  			Model model) {
+  		String groIdx = (String) session.getAttribute("groIdx");
+  		model.addAttribute("groIdx", groIdx);
+  		model.addAttribute("idx", posIdx);
+  		model.addAttribute("id", id);
+  		return "itman/popup/listDelete";
+  		
+  	}
+  	
+  	//삭제Proc
+  	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=posDel")
+  	public String assetCategoryListDeleteProc(
+  			@RequestParam("id") String id,
+  			@RequestParam("idx") String posIdx,
+  			@RequestParam(value="memo", required=false) String memo, 
+  			HttpSession session,
+  			Model model,
+  			EgovItmanPositionVO egovItmanPositionVO) throws Exception {
+  		String groIdx = (String) session.getAttribute("groIdx");
+  		String memIdx = (String) session.getAttribute("memIdx");
+  		
+  		if("posDel".equals(id)){
+  			egovItmanPositionVO.setDelIdx(memIdx);
+  			egovItmanPositionVO.setGroIdx(groIdx);
+  			egovItmanPositionVO.setPosIdx(posIdx);
+  	    
+  		int result = egovItmanPositionService.deletePosition(egovItmanPositionVO);
+
+  		System.out.println("assetCategoryListDeleteProc - result from service: " + result);
+  		
+  		if (result == 1) {
+  			model.addAttribute("msg", "삭제되었습니다.");
+  		} else if (result == 0){
+  			model.addAttribute("msg", "실패");
+  		}
+  		
+  		
+  		model.addAttribute("divIdx", posIdx);
+  		model.addAttribute("groIdx", groIdx);
+  		return "itman/common/msgAlertReload";
+  		} else {
+  			model.addAttribute("msg", "id값이 맞지 않습니다.");
+  			return "itman/common/msgAlertReload";
+  		}
+  	}
 }
