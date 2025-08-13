@@ -35,8 +35,8 @@ public class EgovItmanDivisionDAO extends EgovAbstractMapper {
     public void updateDivision(EgovItmanDivisionVO divisionVO) {
         update("egovItmanDivisionDAO.updateDivision", divisionVO);
     }
-    public void deleteDivision(EgovItmanDivisionVO divisionVO) {
-        update("egovItmanDivisionDAO.deleteDivision", divisionVO);
+    public int deleteDivision(EgovItmanDivisionVO divisionVO) {
+        return update("egovItmanDivisionDAO.deleteDivision", divisionVO);
     }
     
 	public String selectDivision(EgovItmanEmployeeVO egovItmanEmployeeVO) {

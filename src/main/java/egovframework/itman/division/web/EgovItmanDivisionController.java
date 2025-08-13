@@ -7,14 +7,14 @@ import javax.servlet.http.HttpSession;
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
+import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.division.service.EgovItmanDivisionSearchVO;
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
@@ -25,6 +25,7 @@ public class EgovItmanDivisionController {
     EgovItmanGroupService egovItmanGroupService;
     @Resource(name = "egovItmanDivisionService")
     EgovItmanDivisionService egovItmanDivisionService;
+    
     @RequestMapping("/ingroup/departList.do")
     public String selectDepartList(
         @ModelAttribute("searchVO") EgovItmanDivisionSearchVO searchVO,
@@ -128,6 +129,7 @@ public class EgovItmanDivisionController {
         model.addAttribute("msg", "부서가 성공적으로 수정되었습니다!");
         return "itman/common/msgAlertReload";
     }
+    /*
     @GetMapping("/popup/contDivisionDel.do")
     public String showDeletePopup(@RequestParam("div_idx") String divIdx,
                                    HttpSession session,
@@ -159,5 +161,57 @@ public class EgovItmanDivisionController {
         egovItmanDivisionService.deleteDivision(divisionVO);
         model.addAttribute("msg", "부서가 성공적으로 삭제되었습니다.");
         return "itman/common/msgAlertReload";
-    }
+    }*/
+    
+  //삭제
+  	@RequestMapping(value="popup/listDelete.do", params="id=divDel")
+  	public String assetCategoryListDelete(
+  			@RequestParam(value="id", required=false) String id,
+  			@RequestParam("divIdx") String divIdx,
+  			HttpSession session,
+  			Model model) {
+  		String groIdx = (String) session.getAttribute("groIdx");
+  		model.addAttribute("groIdx", groIdx);
+  		model.addAttribute("idx", divIdx);
+  		model.addAttribute("id", id);
+  		return "itman/popup/listDelete";
+  		
+  	}
+  	
+  	//삭제Proc
+  	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=divDel")
+  	public String assetCategoryListDeleteProc(
+  			@RequestParam("id") String id,
+  			@RequestParam("idx") String divIdx,
+  			@RequestParam(value="memo", required=false) String memo, 
+  			HttpSession session,
+  			Model model,
+  			EgovItmanDivisionVO egovItmanDivisionVO) throws Exception {
+  		String groIdx = (String) session.getAttribute("groIdx");
+  		String memIdx = (String) session.getAttribute("memIdx");
+  		
+  		if("divDel".equals(id)){
+  			egovItmanDivisionVO.setDelIdx(memIdx);
+  			egovItmanDivisionVO.setGroIdx(groIdx);
+  			egovItmanDivisionVO.setDivIdx(divIdx);
+  	    
+  		int result = egovItmanDivisionService.deleteDivision(egovItmanDivisionVO);
+
+  		System.out.println("assetCategoryListDeleteProc - result from service: " + result);
+  		
+  		if (result == 1) {
+  			model.addAttribute("msg", "삭제되었습니다.");
+  		} else if (result == 0){
+  			model.addAttribute("msg", "실패");
+  		}
+  		
+  		
+  		model.addAttribute("divIdx", divIdx);
+  		model.addAttribute("groIdx", groIdx);
+  		return "itman/common/msgAlertReload";
+  		} else {
+  			model.addAttribute("msg", "id값이 맞지 않습니다.");
+  			return "itman/common/msgAlertReload";
+  		}
+  	}
 }
