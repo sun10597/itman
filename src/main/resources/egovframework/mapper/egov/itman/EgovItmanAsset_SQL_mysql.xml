@@ -84,7 +84,7 @@
 			ITM_ASSET
 			(GRO_IDX, ASS_NAME, ASS_CAT_IDX, STA_IDX, LOC_IDX, EMP_IDX, SUP_IDX, BUY_DATE, PRICE, REG_IDX, IMAGE, REG_DATE, ASS_ULID)
 		VALUES
-			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image}, #{regDate}, #{assUlid})
+			(#{groIdx}, #{assName}, #{assCatIdx}, #{staIdx}, #{locIdx}, #{empIdx}, #{supIdx}, #{buyDate}, #{price}, #{regIdx}, #{image}, now(), #{assUlid})
 		
 	</insert>
 	
