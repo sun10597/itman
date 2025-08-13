@@ -1,73 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%--
-<?php
-    include("../_inc/dbconn.php");
-    
-	session_start();
-    $group = $_SESSION['group'];
-
-	$src = "";
-    $sql = "SELECT * FROM ITM_ASSET WHERE ASS_IDX={$_GET['ASS_IDX']}";
-    $result = mysqli_query($dbconn, $sql);
-    $row = mysqli_fetch_array($result);
-
-    $ITM_ASSET_CATEGORY = "SELECT * FROM ITM_ASSET_CATEGORY WHERE ASS_CAT_IDX={$row['ASS_CAT_IDX']}";
-    $ITM_ASSET_CATEGORY_result = mysqli_query($dbconn, $ITM_ASSET_CATEGORY);
-    $ITM_ASSET_CATEGORY_row = mysqli_fetch_array($ITM_ASSET_CATEGORY_result);
-
-    $STA_IDX = "SELECT * FROM ITM_STATE WHERE STA_IDX={$row['STA_IDX']}";
-    $STA_IDX_result = mysqli_query($dbconn, $STA_IDX);
-    $STA_IDX_row = mysqli_fetch_array($STA_IDX_result);
-
-    $ITM_EMPLOYEE = "SELECT * FROM ITM_EMPLOYE WHERE EMP_IDX={$row['EMP_IDX']}";
-    $ITM_EMPLOYEE_result = mysqli_query($dbconn, $ITM_EMPLOYEE);
-    $ITM_EMPLOYEE_row = mysqli_fetch_array($ITM_EMPLOYEE_result);
-
-    $LOC_IDX = "SELECT * FROM ITM_LOCATION WHERE LOC_IDX={$row['LOC_IDX']}";
-    $LOC_IDX_result = mysqli_query($dbconn, $LOC_IDX);
-    $LOC_IDX_row = mysqli_fetch_array($LOC_IDX_result);
-
-    $SUP_IDX = "SELECT * FROM ITM_SUPPLIER WHERE SUP_IDX={$row['SUP_IDX']}";
-    $SUP_IDX_result = mysqli_query($dbconn, $SUP_IDX);
-    $SUP_IDX_row = mysqli_fetch_array($SUP_IDX_result);
-
-    $ITM_ASS_LOG = "SELECT *, 
-					(
-						SELECT MEM_NAME FROM ITM_MEMBER im 
-						WHERE il.REG_IDX = im.MEM_IDX 
-					) AS MEM_NAME 
-	 				FROM ITM_ASS_LOG il
-					WHERE il.ASS_IDX= '{$_GET['ASS_IDX']}' 
-					ORDER BY il.AL_IDX DESC";
-    $ITM_ASS_LOG_result = mysqli_query($dbconn, $ITM_ASS_LOG);
-
-	$ITM_HARDWARE = "SELECT * FROM ITM_HARDWARE WHERE ASS_IDX = {$_GET['ASS_IDX']}";
-	$ITM_HARDWARE_RESULT = mysqli_query($dbconn, $ITM_HARDWARE);
-	$ITM_HARDWARE_ROW = mysqli_fetch_array($ITM_HARDWARE_RESULT);
-
-	$ITM_HARDWARE_OS_ARR = explode('', $ITM_HARDWARE_ROW['OS']);
-
-	$ITM_HARDWARE_CPU_ARR = explode('', $ITM_HARDWARE_ROW['CPU']);
-
-
-	$ITM_HARDWARE_MEMORY_ARR = explode('', $ITM_HARDWARE_ROW['MEMORY']);
-	$ITM_HARDWARE_MEMORY = "";
-
-
-	$ITM_SOFTWARE = "SELECT * FROM ITM_SOFTWARE WHERE ASS_IDX = {$_GET['ASS_IDX']}";
-	$ITM_SOFTWARE_RESULT = mysqli_query($dbconn, $ITM_SOFTWARE);
-
-	if ($row['IMAGE'] == "") {
-		$src = 'src="../_img/noimg.png" style="width:50px"';
-	}else{
-		$src = 'src="../upload/assetImg/'.$row['IMAGE'].' "alt="자산사진"';
-	}
-?>
- --%>
-
-<%-- Removed legacy PHP page depth declaration --%>
 
 <!doctype html>
 <html lang="ko">
@@ -88,10 +21,11 @@
 		<div class="viewTop">
 			<div class="img">
 				<span><img id="img" src="<c:url value='/upload/asset/${assetVO.image }'/>" onerror = "this.src='../itman_static/_img/noimg.png'" alt="자산이미지 썸네일"/></span>
-				<p class="filebox">
-				  <label for="filename">파일찾기</label> 
-				  <form id="FILE_FORM" method="post" enctype="multipart/form-data" action="">
-					<input type="file" id="filename" class="upload-hidden" style="display:none">
+				  <form id="FILE_FORM" method="post" enctype="multipart/form-data" action="<c:url value='/popup/asset/ppProcess/assetImageEditProc.do'/>">
+				  <input type="hidden" name="assIdx" id="assIdxHidden" value="${assetVO.assIdx}" />
+					<p class="filebox">
+        			<label for="uploadFile">파일찾기</label> 
+					<input type="file" id="uploadFile" name="uploadFile" class="upload-hidden" style="display:none">
 				  </form>
 				</p>
 			</div>
@@ -231,5 +165,47 @@
 	</div>
 	<%@ include file="../_inc/footer.jsp" %>
 	<%-- Removed legacy JS that posted to PHP endpoints --%>
+	<script>
+  (function () {
+    const imgEl = document.getElementById('img');
+    const fileInput = document.getElementById('uploadFile');
+    const form = document.getElementById('FILE_FORM');
+
+    // 이미지(썸네일) 클릭 → 파일 선택 열기
+    imgEl.addEventListener('click', function () {
+      fileInput.click();
+    });
+
+    // 파일 선택 시: 유효성 검사 → 미리보기 → 자동 제출
+    fileInput.addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      // 타입/용량 간단 검사 (필요시 용량 제한 조정)
+      if (!file.type.startsWith('image/')) {
+        alert('이미지 파일만 업로드할 수 있어요.');
+        fileInput.value = '';
+        return;
+      }
+      const maxMB = 10;
+      if (file.size > maxMB * 1024 * 1024) {
+        alert('파일 크기가 너무 큽니다. (최대 ' + maxMB + 'MB)');
+        fileInput.value = '';
+        return;
+      }
+
+      // 미리보기
+      const blobUrl = URL.createObjectURL(file);
+      imgEl.src = blobUrl;
+
+      // 자동 제출
+      form.submit();
+
+      // 메모리 누수 방지 (폼 전송으로 페이지 리로드가 되면 사실 불필요하지만 안전하게)
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    });
+  })();
+</script>
+	
 </body>
 </html>
