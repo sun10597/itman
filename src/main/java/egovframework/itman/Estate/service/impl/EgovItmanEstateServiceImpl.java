@@ -18,8 +18,8 @@ public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implemen
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<EgovItmanEstateVO> selectStateList(EgovItmanEstateSearchVO searchVO) throws Exception {
-        List rawList = egovItmanEstateDAO.selectStateList(searchVO);
+    public List<EgovItmanEstateVO> selectEstateList(EgovItmanEstateSearchVO searchVO) throws Exception {
+        List rawList = egovItmanEstateDAO.selectEstateList(searchVO);
         return (List<EgovItmanEstateVO>) rawList;
     }
     
@@ -34,12 +34,12 @@ public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implemen
     }
     
     @Override
-    public void insertState(EgovItmanEstateVO stateVO) throws Exception {
-        egovItmanEstateDAO.insertState(stateVO);
+    public void insertEstate(EgovItmanEstateVO stateVO) throws Exception {
+        egovItmanEstateDAO.insertEstate(stateVO);
     }
     
     @Override
-    public void updateState(EgovItmanEstateVO vo) throws Exception {
+    public void updateEstate(EgovItmanEstateVO vo) throws Exception {
         // 1. 상태 코드가 중복되는지 먼저 확인합니다.
         int duplicateCount = egovItmanEstateDAO.checkDuplicateStateCode(vo);
         
@@ -49,12 +49,13 @@ public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implemen
         }
         
         // 3. 중복이 없으면, 업데이트를 수행합니다.
-        egovItmanEstateDAO.updateState(vo);
+        egovItmanEstateDAO.updateEstate(vo);
     }
+
+	@Override
+	public int deleteEstate(EgovItmanEstateVO stateVO) throws Exception {
+		return egovItmanEstateDAO.deleteEstate(stateVO);
+	}
     
-    @Override
-    public void deleteState(EgovItmanEstateVO stateVO) throws Exception {
-        egovItmanEstateDAO.deleteState(stateVO);
-    }
     
 }

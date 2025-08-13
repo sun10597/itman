@@ -27,7 +27,7 @@
 		</if>
 	</sql>
 
-	<select id="selectStateList"
+	<select id="selectEstateList"
 		parameterType="egovframework.itman.Estate.service.EgovItmanEstateSearchVO"
 		resultType="egovframework.itman.Estate.service.EgovItmanEstateVO">
 		SELECT
@@ -75,7 +75,7 @@
 		= 'N'
 	</select>
 
-	<insert id="insertState"
+	<insert id="insertEstate"
 		parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
 		INSERT INTO ITM_EMP_STATE (
 		GRO_IDX, EMP_ST_NAME,
@@ -86,21 +86,21 @@
 		)
 	</insert>
 
-	<update id="updateState"
+	<update id="updateEstate"
 		parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
 		UPDATE ITM_EMP_STATE
 		SET
 		EMP_ST_NAME = #{stName},
 		EMP_ST_CODE = #{stCode},
 		SL_NOTE = #{slNote},
-		EMP_ST_YN = #{stYn},
+<!-- 		EMP_ST_YN = #{stYn}, -->
 		MOD_IDX = #{updIdx},
 		MOD_DATE = NOW()
 		WHERE
 		EMP_ST_IDX = #{stIdx}
 	</update>
 
-	<update id="deleteState"
+	<update id="deleteEstate"
 		parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
 		UPDATE ITM_EMP_STATE
 		SET
