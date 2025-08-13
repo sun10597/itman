@@ -5,14 +5,14 @@ import java.util.List;
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.state.service.EgovItmanStateVO;
 
 @Repository("egovItmanDashboardDAO")
 public class EgovItmanDashboardDAO extends EgovAbstractMapper{
 
-	public List<EgovItmanStateVO> selectAssetStateList(EgovItmanGroupVO egovItmanGroupVO) {
+	public List<EgovItmanEstateVO> selectAssetStateList(EgovItmanGroupVO egovItmanGroupVO) {
 		return selectList("egovItmanDashboardDAO.selectAssetStateList", egovItmanGroupVO);
 	}
 

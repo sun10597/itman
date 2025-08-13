@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import egovframework.itman.Estate.service.EgovItmanEstateService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogService;
@@ -51,6 +52,9 @@ public class EgovItmanAssetController {
 	
 	@Resource(name = "egovItmanAssetCategoryService")
 	EgovItmanAssetCategoryService egovItmanAssetCategoryService;
+	
+	@Resource(name = "egovItmanEstateService")
+	EgovItmanEstateService egovItmanEstateService;
 	
 	@Resource(name = "egovItmanStateService")
 	EgovItmanStateService egovItmanStateService;
@@ -115,6 +119,37 @@ public class EgovItmanAssetController {
 		}
 	}
 	
+// <<<<<<< HEAD
+// 	 @RequestMapping("ingroup/assetWrite.do")
+	    // public String assetsWrite(
+	    //         Model model,
+	    //         HttpSession session) throws Exception {
+
+	    //     String groIdx = (String) session.getAttribute("groIdx");
+
+	    //     // Use a single EgovItmanGroupVO for all services that expect it
+	    //     EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
+	    //     egovItmanGroupVO.setGroIdx(groIdx);
+	    //     model.addAttribute("groIdx", groIdx);
+
+	    //     // Fetch Asset Category list
+	    //     List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
+	    //     model.addAttribute("assetCategoryList", assetCategoryList);
+
+	    //     // Fetch State list using the correct SearchVO
+	    //     EgovItmanEstateSearchVO stateSearchVO = new EgovItmanEstateSearchVO();
+	    //     stateSearchVO.setGroIdx(groIdx); // Set groIdx from session for the state search
+	    //     List<EgovItmanEstateVO> statelist = EgovItmanEstateService.selectStateList(stateSearchVO);
+	    //     model.addAttribute("statelist", statelist);
+
+	    //     // Fetch Supplier list
+	    //     List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
+	    //     model.addAttribute("supplierList", supplierList);
+
+	    //     return "itman/ingroup/assetWrite";
+	    // }
+	
+// =======
 	@RequestMapping("ingroup/assetWrite.do")
 	public String assetsWrite(
 			Model model,
@@ -145,6 +180,7 @@ public class EgovItmanAssetController {
 			return "itman/user/login";
 		}
 	}
+// >>>>>>> 3037e4d20b7a85cb5465a63b58f8c2c9da2fe6d7
 	
 	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
 	public String assetWriteProc(

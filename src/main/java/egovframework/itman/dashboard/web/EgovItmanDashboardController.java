@@ -10,12 +10,12 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.dashboard.service.EgovItmanDashboardService;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
-import egovframework.itman.state.service.EgovItmanStateVO;
 
 @Controller
 public class EgovItmanDashboardController {
@@ -47,7 +47,7 @@ public class EgovItmanDashboardController {
 		model.addAttribute("groupList", groupList);
 		
 		egovItmanGroupVO.setGroIdx(groIdx);
-		List<EgovItmanStateVO> assetStateList = egovItmanDashboardService.selectAssetStateList(egovItmanGroupVO);
+		List<EgovItmanEstateVO> assetStateList = egovItmanDashboardService.selectAssetStateList(egovItmanGroupVO);
 		List<EgovItmanAssetLogVO> egovItmanAssetLogList = egovItmanDashboardService.selectAssetLogList(egovItmanGroupVO);
 		model.addAttribute("assetStateList", assetStateList);
 		model.addAttribute("egovItmanAssetLogList", egovItmanAssetLogList);

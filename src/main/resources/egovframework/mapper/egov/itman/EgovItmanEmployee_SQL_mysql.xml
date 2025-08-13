@@ -90,25 +90,6 @@
         NOW()
     )
 </insert>
- <insert id="insertDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
-        INSERT INTO ITM_DIVISION (
-            GRO_IDX,
-            DIV_CODE,
-            DIV_NAME,
-            DIV_YN,     
-            REG_DATE,
-            REG_IDX,
-            DEL_YN
-        ) VALUES (
-            #{groIdx},
-            #{divCode},
-            #{divName},
-            #{useYn},    
-            NOW(),
-            #{regIdx},
-            'N'
-        )
-    </insert>
 <insert id="insertState" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeStateVO">
     INSERT INTO ITM_EMP_STATE (
         GRO_IDX,
@@ -126,7 +107,7 @@
         NOW()
     )
 </insert>
-<select id="selectDivisionList" parameterType="String" resultType="egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO">
+<select id="selectDivisionList" parameterType="String" resultType="egovframework.itman.division.service.EgovItmanDivisionVO">
         SELECT
             DIV_IDX,
             DIV_NAME

@@ -6,7 +6,7 @@ import java.util.Map;
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
-import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
+import egovframework.itman.division.service.EgovItmanDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
@@ -30,7 +30,7 @@ public class EgovItmanEmployeeDAO extends EgovAbstractMapper {
         return (Integer) selectOne("egovItmanEmployeeDAO.countEmployeeInGroup", groupVO);
     }
 
-    public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) {
+    public void insertDivision(EgovItmanDivisionVO divisionVO) {
         insert("egovItmanEmployeeDAO.insertDivision", divisionVO);
     }
 
