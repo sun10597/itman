@@ -91,7 +91,7 @@
                 </c:when>
                 <c:otherwise>
                     <c:forEach var="asset" items="${assetList}">
-                        <li onclick="location.href='<c:url value="/ingroup/assetsView.do?assIdx=${asset.assIdx}"/>'">
+                        <li onclick="location.href='<c:url value="/ingroup/assetView.do?assIdx=${asset.assIdx}"/>'">
                             <p class="img">
                                 <span><img src="<c:url value="/upload/assetImg/${asset.image}"/>" onerror="this.src='<c:url value="/_img/noimg.png"/>'" alt="자산이미지 썸네일"/></span>
                             </p>

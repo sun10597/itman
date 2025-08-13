@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
@@ -478,14 +479,21 @@ public class EgovItmanEmployeeController {
     // 직원 삭제 처리
     // ========================================
     @RequestMapping(value = "/popup/employee/emploDelProc.do", method = RequestMethod.POST)
-    public String emploDeleteProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO, HttpSession session) throws Exception {
+    public String emploDeleteProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO, HttpSession session,
+    		Model model) throws Exception {
+    	
         String delIdx = (String) session.getAttribute("memIdx");
+        String groIdx = (String) session.getAttribute("groIdx");
+        
         if (delIdx == null) {
             delIdx = "tester";
         }
         emploVO.setDelIdx(delIdx);
         egovItmanEmployeeService.deleteEmplo(emploVO);
-        return "itman/common/msgAlertReload";
+        model.addAttribute("msg", "삭제되었습니다.");
+        model.addAttribute("groIdx", groIdx);
+        
+        return "itman/common/msgAlertGoEmploList";
     }
     
     
