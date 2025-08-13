@@ -91,5 +91,10 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO) {
 		return egovItmanAssetDAO.updateAssetPrice(egovItmanAssetVO);
 	}
+	
+	@Override
+	public int updateAssetImage(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetImage(egovItmanAssetVO);
+	}
 }
 

@@ -16,7 +16,7 @@ public class EgovItmanAssetLogVO {
 	private String regIdx;
 	private String regIp;
 	private String groIdx;
-	
+
 	// Search & Paging
 	private String searchCondition = "all";
 	private String searchKeyword = "";

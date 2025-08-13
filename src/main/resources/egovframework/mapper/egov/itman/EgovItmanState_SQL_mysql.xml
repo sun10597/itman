@@ -129,10 +129,8 @@
 		AND
 		GRO_IDX = #{groIdx}
 	</update>
-
-	<update id="deleteState"
-		parameterType="egovframework.itman.state.service.EgovItmanStateVO">
-		UPDATE
+<update id="deleteState"  parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+	UPDATE 
 		ITM_STATE
 		<set>
 			DEL_YN = 'Y',
