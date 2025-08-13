@@ -6,8 +6,10 @@ import java.util.Map;
 
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
+
 import egovframework.itman.division.service.EgovItmanDivisionSearchVO;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 
 @Repository("egovItmanDivisionDAO")
 public class EgovItmanDivisionDAO extends EgovAbstractMapper {
@@ -37,9 +39,6 @@ public class EgovItmanDivisionDAO extends EgovAbstractMapper {
         update("egovItmanDivisionDAO.deleteDivision", divisionVO);
     }
     
-}
-public class EgovItmanDivisionDAO extends EgovAbstractMapper{
-
 	public String selectDivision(EgovItmanEmployeeVO egovItmanEmployeeVO) {
 		return selectOne("egovItmanDivisionDAO.selectDivision", egovItmanEmployeeVO);
 	}

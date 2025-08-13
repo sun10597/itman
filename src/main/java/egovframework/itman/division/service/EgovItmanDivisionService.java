@@ -20,7 +20,6 @@ public interface EgovItmanDivisionService {
     void updateDivision(EgovItmanDivisionVO divisionVO) throws Exception;
 
     void deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception;
-}
 	String selectDivisionCode(Map<String, Object> params);
 
 }

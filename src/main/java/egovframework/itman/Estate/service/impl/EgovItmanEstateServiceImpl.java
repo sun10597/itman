@@ -10,7 +10,7 @@ import egovframework.itman.Estate.service.EgovItmanEstateSearchVO;
 import egovframework.itman.Estate.service.EgovItmanEstateService;
 import egovframework.itman.Estate.service.EgovItmanEstateVO;
 
-@Service("EgovItmanEstateService")
+@Service("egovItmanEstateService")
 public class EgovItmanEstateServiceImpl extends EgovAbstractServiceImpl implements EgovItmanEstateService {
     
     @Resource(name = "EgovItmanEstateDAO")

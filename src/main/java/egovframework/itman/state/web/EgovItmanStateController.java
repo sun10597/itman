@@ -13,8 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.location.service.EgovItmanLocationVO;
-import egovframework.itman.member.service.EgovItmanMemberVO;
 import egovframework.itman.state.service.EgovItmanStateService;
 import egovframework.itman.state.service.EgovItmanStateVO;
 

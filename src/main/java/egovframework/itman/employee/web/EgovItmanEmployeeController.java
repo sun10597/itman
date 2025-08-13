@@ -167,26 +167,26 @@ public class EgovItmanEmployeeController {
     // ========================================
     // 직원 상세 정보 폼 이동
     // ========================================
-    @RequestMapping("/ingroup/emploView.do")
-    public String selectEmploView(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
-        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
-        List<?> assetList = egovItmanEmployeeService.selectEmploAssetList(empIdx);
-        
-        model.addAttribute("emploVO", emploVO);
-        model.addAttribute("assetList", assetList);
-        
-        return "itman/ingroup/emploView";
-    }
+//    @RequestMapping("/ingroup/emploView.do")
+//    public String selectEmploView(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
+//        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
+//        List<?> assetList = egovItmanEmployeeService.selectEmploAssetList(empIdx);
+//        
+//        model.addAttribute("emploVO", emploVO);
+//        model.addAttribute("assetList", assetList);
+//        
+//        return "itman/ingroup/emploView";
+//    }
 
     // ========================================
     // 직원 사번 변경 팝업 폼 이동 (GET)
     // ========================================
-    @RequestMapping(value = "/popup/employee/emploNumInfoEdit.do", method = RequestMethod.GET)
-    public String emploNumInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
-        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
-        model.addAttribute("emploVO", emploVO);
-        return "itman/popup/employee/emploNumInfoEdit";
-    }
+//    @RequestMapping(value = "/popup/employee/emploNumInfoEdit.do", method = RequestMethod.GET)
+//    public String emploNumInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+//        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
+//        model.addAttribute("emploVO", emploVO);
+//        return "itman/popup/employee/emploNumInfoEdit";
+//    }
 
 // <<<<<<< HEAD
 //     // ========================================

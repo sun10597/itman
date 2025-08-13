@@ -5,11 +5,11 @@ import java.util.Map;
 
 import javax.annotation.Resource;
 
+import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import org.springframework.stereotype.Service;
 
-import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
-import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
+//import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
@@ -33,44 +33,44 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 		return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
 	}
 
-	@Override
-	public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
-
-		egovItmanEmployeeDAO.insertDivision(divisionVO);
-	}
-	@Override
-	public void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception {
-		egovItmanEmployeeDAO.insertPosition(positionVO);
-	}
-	@Override
-	public void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception {
-		egovItmanEmployeeDAO.insertState(stateVO);
-	}
-	@Override
-	public List<?> selectDivisionList(String groIdx) throws Exception {
-		return egovItmanEmployeeDAO.selectDivisionList(groIdx);
-	}
-
-	@Override
-	public List<?> selectPositionList(String groIdx) throws Exception {
-		return egovItmanEmployeeDAO.selectPositionList(groIdx);
-	}
+//	@Override
+//	public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
+//
+//		egovItmanEmployeeDAO.insertDivision(divisionVO);
+//	}
+//	@Override
+//	public void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception {
+//		egovItmanEmployeeDAO.insertPosition(positionVO);
+//	}
+//	@Override
+//	public void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception {
+//		egovItmanEmployeeDAO.insertState(stateVO);
+//	}
+//	@Override
+//	public List<?> selectDivisionList(String groIdx) throws Exception {
+//		return egovItmanEmployeeDAO.selectDivisionList(groIdx);
+//	}
+//
+//	@Override
+//	public List<?> selectPositionList(String groIdx) throws Exception {
+//		return egovItmanEmployeeDAO.selectPositionList(groIdx);
+//	}
 
     // group 기능이 정상 동작하기 위해 필요한 메서드입니다.
-//    @Override
-//    public int countEmployeeInGroup(EgovItmanGroupVO groupVO) { // throws Exception 삭제
-//
-//        try {
-//            // DAO 호출 시 발생할 수 있는 예외를 try 블록으로 감쌉니다.
-//            return egovItmanEmployeeDAO.countEmployeeInGroup(groupVO);
-//
-//        } catch (Exception e) {
-//            // 만약 DAO에서 예외가 발생하면, 여기서 직접 처리합니다.
-//            // 예를 들어, 에러 로그를 남기고 0을 반환하여 프로그램이 멈추지 않게 할 수 있습니다.
-//            egovLogger.error("그룹별 직원 수 조회 중 에러 발생", e);
-//            return 0; // 또는 throw new EgovBizException("에러 메시지"); 와 같이 런타임 예외로 전환
-//        }
-//    }
+    @Override
+    public int countEmployeeInGroup(EgovItmanGroupVO groupVO) { // throws Exception 삭제
+
+        try {
+            // DAO 호출 시 발생할 수 있는 예외를 try 블록으로 감쌉니다.
+            return egovItmanEmployeeDAO.countEmployeeInGroup(groupVO);
+
+        } catch (Exception e) {
+            // 만약 DAO에서 예외가 발생하면, 여기서 직접 처리합니다.
+            // 예를 들어, 에러 로그를 남기고 0을 반환하여 프로그램이 멈추지 않게 할 수 있습니다.
+            egovLogger.error("그룹별 직원 수 조회 중 에러 발생", e);
+            return 0; // 또는 throw new EgovBizException("에러 메시지"); 와 같이 런타임 예외로 전환
+        }
+    }
     @Override
     public void insertDivision(EgovItmanDivisionVO divisionVO) throws Exception {
     	 System.out.println("--- ServiceImpl ---");
@@ -103,11 +103,11 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
         egovItmanEmployeeDAO.insertEmplo(emploVO);
     }
 
-	@Override
-	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+//	@Override
+//	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
+//		// TODO Auto-generated method stub
+//		return 0;
+//	}
 
 	@Override
 	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {
