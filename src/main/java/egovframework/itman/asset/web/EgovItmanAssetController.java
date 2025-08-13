@@ -83,12 +83,14 @@ public class EgovItmanAssetController {
 			Model model
 			) {
 		
+		String memIdx = (String) session.getAttribute("memIdx");
 		String groIdx = (String) session.getAttribute("groIdx");
+		
+		if(memIdx != null) {
 		egovItmanGroupVO.setGroIdx(groIdx);
 		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
 		model.addAttribute("groupVO", groupVO);
 		
-		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
@@ -111,6 +113,10 @@ public class EgovItmanAssetController {
 		model.addAttribute("paginationInfo", paginationInfo);
 		
 		return "itman/ingroup/assetList";
+		}else {
+			model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/user/login";
+		}
 	}
 	
 // <<<<<<< HEAD
@@ -151,7 +157,9 @@ public class EgovItmanAssetController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
 		
+		if(memIdx != null) {
 		EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
 		egovItmanGroupVO.setGroIdx(groIdx);
 		
@@ -167,6 +175,10 @@ public class EgovItmanAssetController {
 		model.addAttribute("supplierList", supplierList);
 		
 		return "itman/ingroup/assetWrite";
+		}else {
+			model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/user/login";
+		}
 	}
 // >>>>>>> 3037e4d20b7a85cb5465a63b58f8c2c9da2fe6d7
 	

@@ -34,12 +34,14 @@ public class EgovItmanDashboardController {
 			Model model
 			) {
 		
+		String memIdx = (String) session.getAttribute("memIdx");
 		String groIdx = (String) session.getAttribute("groIdx");
+		
+		if(memIdx != null) {
 		egovItmanGroupVO.setGroIdx(groIdx);
 		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
 		model.addAttribute("groupVO", groupVO);
 		
-		String memIdx = (String) session.getAttribute("memIdx");
 		egovItmanMemberVO.setMemIdx(memIdx);
 		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
 		model.addAttribute("groupList", groupList);
@@ -49,9 +51,10 @@ public class EgovItmanDashboardController {
 		List<EgovItmanAssetLogVO> egovItmanAssetLogList = egovItmanDashboardService.selectAssetLogList(egovItmanGroupVO);
 		model.addAttribute("assetStateList", assetStateList);
 		model.addAttribute("egovItmanAssetLogList", egovItmanAssetLogList);
-		
-		
-		
-		return "itman/ingroup/dashboard";
+		return "itman/ingroup/dashboard";		
+		} else {
+			model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/user/login";
+		}
 	}
 }

@@ -60,7 +60,9 @@ public class EgovItmanStateController {
 			model.addAttribute("page", page);
 			model.addAttribute("totalPage", totalPage);
 			
-// count해서 STA_YN 'Y' => 'N'			
+// STA_YN가 뭐임???
+			//count해서 result > 1 == ('Y' => 'N' 아님 'N' => 'Y') ???
+			
 //			int result = egovItmanStateService.updateCount(egovItmanStateVO);
 //			if (result == 1) {
 //				
@@ -159,17 +161,53 @@ public class EgovItmanStateController {
 	}
 	
 	//삭제
-//	@RequestMapping(value="popup/contDel.do", params="id=loc_del")
-//	public String locListDelete(
-//			@RequestParam(value="id", required=false) String id,
-//			@RequestParam("idx") String idx,
-//			HttpSession session,
-//			Model model) {
-//		String groIdx = (String) session.getAttribute("groIdx");
-//		model.addAttribute("groIdx", groIdx);
-//		model.addAttribute("idx", idx);
-//		model.addAttribute("id", id);
-//		return "itman/popup/listDelete";
-//		
-//	}
+	@RequestMapping(value="popup/contDel.do", params="id=sta_del")
+	public String staListDelete(
+			@RequestParam(value="id", required=false) String id,
+			@RequestParam("idx") String idx,
+			HttpSession session,
+			Model model) {
+		String groIdx = (String) session.getAttribute("groIdx");
+		model.addAttribute("groIdx", groIdx);
+		model.addAttribute("idx", idx);
+		model.addAttribute("id", id);
+		return "itman/popup/listDelete";
+		
+	}
+	
+	//삭ㅈ제Proc
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=sta_del")
+	public String staListDeleteProc(
+			@RequestParam("id") String id,
+			@RequestParam("idx") String idx,
+			@RequestParam(value="memo", required=false) String memo, 
+			HttpSession session,
+			Model model,
+			EgovItmanStateVO egovItmanStateVO) {
+		String groIdx = (String) session.getAttribute("groIdx");
+		String memIdx = (String) session.getAttribute("memIdx");
+		
+		if("sta_del".equals(id)){
+			egovItmanStateVO.setDelIdx(memIdx);
+			egovItmanStateVO.setGroIdx(groIdx);
+			egovItmanStateVO.setStaIdx(idx);
+			egovItmanStateVO.setStaNote(memo);
+	    
+			int result = egovItmanStateService.deleteState(egovItmanStateVO);
+		
+			if (result == 1) {
+				model.addAttribute("msg", "삭제되었습니다.");
+			} else if (result == 0){
+				model.addAttribute("msg", "실패");
+			}
+			
+			
+			model.addAttribute("supIdx", idx);
+			model.addAttribute("groIdx", groIdx);
+			return "itman/common/msgAlertReload";
+			} else {
+				model.addAttribute("msg", "id값이 맞지 않습니다.");
+				return "itman/common/msgAlertReload";
+		}
+	}
 }
