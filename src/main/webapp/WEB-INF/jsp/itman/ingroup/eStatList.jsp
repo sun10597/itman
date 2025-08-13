@@ -37,7 +37,7 @@
     <p class="addContent">
         <%-- 수정 1: Controller의 새로운 URL 규칙에 맞게 경로 수정 --%>
         <a onclick="openPopup('<c:url value="/popup/state/contWriteItmState.do?groIdx=${searchVO.groIdx}"/>', 'addPopup');" class="edit">
-            <span>+</span>
+            <span></span><span></span><span></span>
         </a>
     </p>
     <div class="Basic">
