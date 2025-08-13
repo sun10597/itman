@@ -9,7 +9,7 @@ public class EgovItmanLocationVO {
 	private String regDate;
 	private String regIdx;
 	private String modDate;
-	private String modeIdx;
+	private String modIdx;
 	private String delYn;
 	private String delIdx;
 	private String delDate;
@@ -71,12 +71,12 @@ public class EgovItmanLocationVO {
 		this.modDate = modDate;
 	}
 
-	public String getModeIdx() {
-		return modeIdx;
+	public String getModIdx() {
+		return modIdx;
 	}
 
-	public void setModeIdx(String modeIdx) {
-		this.modeIdx = modeIdx;
+	public void setModIdx(String modeIdx) {
+		this.modIdx = modeIdx;
 	}
 
 	public String getDelYn() {
@@ -109,6 +109,62 @@ public class EgovItmanLocationVO {
 
 	public void setSlNote(String slNote) {
 		this.slNote = slNote;
+	}
+
+	// 페이징 관련 필드
+	private int pageIndex = 1;
+	private int firstIndex;
+	private int lastIndex;
+		private int recordCountPerPage = 10;
+	private int pageSize = 10;
+	private int pageUnit = 10;
+
+	public int getPageIndex() {
+		return pageIndex;
+	}
+
+	public void setPageIndex(int pageIndex) {
+		this.pageIndex = pageIndex;
+	}
+
+	public int getFirstIndex() {
+		return firstIndex;
+	}
+
+	public void setFirstIndex(int firstIndex) {
+		this.firstIndex = firstIndex;
+	}
+
+	public int getLastIndex() {
+		return lastIndex;
+	}
+
+	public void setLastIndex(int lastIndex) {
+		this.lastIndex = lastIndex;
+	}
+
+	public int getRecordCountPerPage() {
+		return recordCountPerPage;
+	}
+
+	public void setRecordCountPerPage(int recordCountPerPage) {
+		this.recordCountPerPage = recordCountPerPage;
+	}
+
+		public int getPageSize() {
+		return pageSize;
+	}
+
+	public void setPageSize(int pageSize) {
+		this.pageSize = pageSize;
+	}
+
+	public int getPageUnit() {
+		return pageUnit;
+	}
+
+	public void setPageUnit(int pageUnit) {
+		this.pageUnit = pageUnit;
 	}
 
 }

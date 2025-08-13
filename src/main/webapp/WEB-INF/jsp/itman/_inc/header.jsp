@@ -5,8 +5,8 @@
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <!-- 그룹 이미지가 없을 경우 기본 이미지로 설정 -->
-<c:if test="${empty groupImage}">
-    <c:set var="groupImage" value="no_img.png" />
+<c:if test="${empty groupVO.groImg}">
+    <c:set var="groupVO.groImg" value="no_img.png" />
 </c:if>
 
 <header>

@@ -107,4 +107,21 @@
         GRO_IDX = #{groIdx}
         AND DEL_YN = 'N'
 </select>
+	<select id="selectDivision" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO" resultType="String">
+		
+			SELECT
+				DIV_NAME
+			FROM
+				ITM_DIVISION
+			WHERE
+				DIV_IDX = #{divIdx}
+				 
+	</select>
+
+	<select id="selectDivisionCode" parameterType="map" resultType="string">
+		SELECT DIV_CODE 
+		FROM ITM_DIVISION 
+		WHERE GRO_IDX = #{groIdx} AND DIV_IDX = #{divIdx}
+	</select>
+
 </mapper>

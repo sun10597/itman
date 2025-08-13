@@ -263,5 +263,10 @@
             EMP_IDX = #{empIdx}
     </update>
 
-
+	<select id="selectEmploBasicByGroup" parameterType="map" resultType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
+		SELECT EMP_NUM as empNum, DIV_IDX as divIdx
+		FROM ITM_EMPLOYE
+		WHERE GRO_IDX = #{groIdx} AND EMP_IDX = #{empIdx} AND DEL_YN = 'N'
+	</select>
+	
 </mapper>

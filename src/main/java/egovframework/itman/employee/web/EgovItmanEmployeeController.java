@@ -188,52 +188,160 @@ public class EgovItmanEmployeeController {
         return "itman/popup/employee/emploNumInfoEdit";
     }
 
-    // ========================================
-    // 직원 사번 변경 저장 처리 (POST)
-    // ========================================
-    @RequestMapping(value = "/popup/employee/emploNumInfoEditProc.do", method = RequestMethod.POST)
-    public String emploNumInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
-                                       Model model) throws Exception {
-        egovItmanEmployeeService.updateEmploNum(emploVO);
-        model.addAttribute("msg", "사번이 성공적으로 변경되었습니다!");
-        return "itman/common/msgAlertReload";
-    }
+// <<<<<<< HEAD
+//     // ========================================
+//     // 직원 사번 변경 저장 처리 (POST)
+//     // ========================================
+//     @RequestMapping(value = "/popup/employee/emploNumInfoEditProc.do", method = RequestMethod.POST)
+//     public String emploNumInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
+//                                        Model model) throws Exception {
+//         egovItmanEmployeeService.updateEmploNum(emploVO);
+//         model.addAttribute("msg", "사번이 성공적으로 변경되었습니다!");
+//         return "itman/common/msgAlertReload";
+//     }
 
-    // ========================================
-    // 직원 이름 변경 팝업 폼 이동 (GET)
-    // ========================================
-    @RequestMapping(value = "/popup/employee/emploNameInfoEdit.do", method = RequestMethod.GET)
-    public String emploNameInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
-        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
-        model.addAttribute("emploVO", emploVO);
-        return "itman/popup/employee/emploNameInfoEdit";
-    }
+//     // ========================================
+//     // 직원 이름 변경 팝업 폼 이동 (GET)
+//     // ========================================
+//     @RequestMapping(value = "/popup/employee/emploNameInfoEdit.do", method = RequestMethod.GET)
+//     public String emploNameInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+//         EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
+//         model.addAttribute("emploVO", emploVO);
+//         return "itman/popup/employee/emploNameInfoEdit";
+//     }
     
-    // ========================================
-    // 직원 이름 변경 저장 처리 (POST)
-    // ========================================
-    @RequestMapping(value = "/popup/employee/emploNameInfoEditProc.do", method = RequestMethod.POST)
-    public String emploNameInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
-                                        Model model) throws Exception {
-        egovItmanEmployeeService.updateEmploName(emploVO);
-        model.addAttribute("msg", "이름이 성공적으로 변경되었습니다!");
-        return "itman/common/msgAlertReload";
-    }
+//     // ========================================
+//     // 직원 이름 변경 저장 처리 (POST)
+//     // ========================================
+//     @RequestMapping(value = "/popup/employee/emploNameInfoEditProc.do", method = RequestMethod.POST)
+//     public String emploNameInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
+//                                         Model model) throws Exception {
+//         egovItmanEmployeeService.updateEmploName(emploVO);
+//         model.addAttribute("msg", "이름이 성공적으로 변경되었습니다!");
+//         return "itman/common/msgAlertReload";
+//     }
 
-    // ========================================
-    // 직원 이메일 변경 팝업 폼 이동 (GET)
-    // ========================================
-    @RequestMapping(value = "/popup/employee/emploMailInfoEdit.do", method = RequestMethod.GET)
-    public String emploMailInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
-        EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
-        model.addAttribute("emploVO", emploVO);
-        return "itman/popup/employee/emploMailInfoEdit";
-    }
+//     // ========================================
+//     // 직원 이메일 변경 팝업 폼 이동 (GET)
+//     // ========================================
+//     @RequestMapping(value = "/popup/employee/emploMailInfoEdit.do", method = RequestMethod.GET)
+//     public String emploMailInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+//         EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
+//         model.addAttribute("emploVO", emploVO);
+//         return "itman/popup/employee/emploMailInfoEdit";
+//     }
 
-    // ========================================
-    // 직원 이메일 변경 저장 처리 (POST)
-    // ========================================
-    @RequestMapping(value = "/popup/employee/emploMailInfoEditProc.do", method = RequestMethod.POST)
+//     // ========================================
+//     // 직원 이메일 변경 저장 처리 (POST)
+//     // ========================================
+//     @RequestMapping(value = "/popup/employee/emploMailInfoEditProc.do", method = RequestMethod.POST)
+// =======
+    // --- 여기서부터 필요하면 추가 기능 구현 ---
+	@RequestMapping("popup/searchPop.do")
+	public String searchPop(
+			@ModelAttribute("searchVO") EgovItmanEmployeeSearchVO searchVO,
+			HttpSession session,
+			Model model
+			) throws Exception {
+
+		String groIdx = (String) session.getAttribute("groIdx");
+		searchVO.setGroIdx(groIdx);
+
+        PaginationInfo paginationInfo = new PaginationInfo();
+        paginationInfo.setCurrentPageNo(searchVO.getPageIndex());
+        paginationInfo.setRecordCountPerPage(searchVO.getPageUnit());
+        paginationInfo.setPageSize(searchVO.getPageSize());
+
+        searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
+        searchVO.setLastIndex(paginationInfo.getLastRecordIndex());
+        searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
+
+	    List<?> resultList = egovItmanEmployeeService.selectEmploList(searchVO);
+	    int totCnt = egovItmanEmployeeService.selectEmploListTotCnt(searchVO);
+	    paginationInfo.setTotalRecordCount(totCnt);
+
+	    model.addAttribute("resultList", resultList);
+	    model.addAttribute("paginationInfo", paginationInfo);
+
+		return "itman/popup/searchPop";
+	}
+	
+	@RequestMapping("ingroup/eStatList.do")
+	public String eStatList(
+			EgovItmanGroupVO egovItmanGroupVO,
+			EgovItmanMemberVO egovItmanMemberVO,
+			HttpSession session,
+			Model model
+			) {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		egovItmanGroupVO.setGroIdx(groIdx);
+		EgovItmanGroupVO groupVO = egovItmanGroupService.selectGroup(egovItmanGroupVO);
+		model.addAttribute("groupVO", groupVO);
+		
+		String memIdx = (String) session.getAttribute("memIdx");
+		egovItmanMemberVO.setMemIdx(memIdx);
+		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(egovItmanMemberVO);
+		model.addAttribute("groupList", groupList);
+		
+		return "itman/ingroup/eStatList";
+	}
+	@RequestMapping("/ingroup/emploView.do")
+	public String selectEmploView(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
+	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
+	    List<?> assetList = egovItmanEmployeeService.selectEmploAssetList(empIdx);
+	    
+	    model.addAttribute("emploVO", emploVO);
+	    model.addAttribute("assetList", assetList);
+	    
+	    return "itman/ingroup/emploView";
+	}
+	// EgovItmanEmployeeController.java
+	// ========================================
+	// 직원 사번 변경 팝업 폼 이동 (GET)
+	// ========================================
+	@RequestMapping(value = "/popup/employee/emploNumInfoEdit.do", method = RequestMethod.GET)
+	public String emploNumInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	    // ...
+	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
+	    model.addAttribute("emploVO", emploVO);
+	    return "itman/popup/employee/emploNumInfoEdit";
+	}
+	// EgovItmanEmployeeController.java
+	// ========================================
+	// 직원 사번 변경 저장 처리 (POST)
+	// ========================================
+	@RequestMapping(value = "/popup/employee/emploNumInfoEditProc.do", method = RequestMethod.POST)
+	public String emploNumInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
+	                                   Model model) throws Exception {
+	    egovItmanEmployeeService.updateEmploNum(emploVO);
+	    
+	    model.addAttribute("msg", "사번이 성공적으로 변경되었습니다!");
+	    return "itman/common/msgAlertReload"; // 팝업창을 닫고 부모창을 새로고침하는 공통 JSP
+	}
+	@RequestMapping(value = "/popup/employee/emploNameInfoEdit.do", method = RequestMethod.GET)
+	public String emploNameInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
+	    model.addAttribute("emploVO", emploVO);
+	    return "itman/popup/employee/emploNameInfoEdit";
+	}
+	@RequestMapping(value = "/popup/employee/emploNameInfoEditProc.do", method = RequestMethod.POST)
+	public String emploNameInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
+	                                    Model model) throws Exception {
+	    egovItmanEmployeeService.updateEmploName(emploVO);
+	    
+	    model.addAttribute("msg", "이름이 성공적으로 변경되었습니다!");
+	    return "itman/common/msgAlertReload"; 
+	    
+	}
+	@RequestMapping(value = "/popup/employee/emploMailInfoEdit.do", method = RequestMethod.GET)
+	public String emploMailInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
+	    model.addAttribute("emploVO", emploVO);
+	    return "itman/popup/employee/emploMailInfoEdit";
+	}
+	@RequestMapping(value = "/popup/employee/emploMailInfoEditProc.do", method = RequestMethod.POST)
+// >>>>>>> 3037e4d20b7a85cb5465a63b58f8c2c9da2fe6d7
     public String emploMailInfoEditProc(@ModelAttribute("emploVO") EgovItmanEmployeeVO emploVO,
                                         Model model) throws Exception {
         egovItmanEmployeeService.updateEmploMail(emploVO);

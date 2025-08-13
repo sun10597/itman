@@ -1,6 +1,9 @@
 package egovframework.itman.division.service;
 
 import java.util.List;
+import java.util.Map;
+
+import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 
 public interface EgovItmanDivisionService {
 
@@ -17,4 +20,7 @@ public interface EgovItmanDivisionService {
     void updateDivision(EgovItmanDivisionVO divisionVO) throws Exception;
 
     void deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception;
+}
+	String selectDivisionCode(Map<String, Object> params);
+
 }

@@ -15,6 +15,17 @@ public class EgovItmanAssetLogVO {
 	private String regDate;
 	private String regIdx;
 	private String regIp;
+	private String groIdx;
+	
+	// Search & Paging
+	private String searchCondition = "all";
+	private String searchKeyword = "";
+	private String orderBy = "regDate_desc"; // 추가할 필드
+	private int pageIndex = 1;
+	private int pageSize = 10;
+	private int recordCountPerPage = 10;
+	private int firstIndex = 0;
+	private int totalRecordCount = 0;
 	
 	private EgovItmanMemberVO egovItmanMemberVO;
 	private EgovItmanAssetVO egovItmanAssetVO;
@@ -115,4 +126,75 @@ public class EgovItmanAssetLogVO {
 		this.regIp = regIp;
 	}
 
+	public String getGroIdx() {
+		return groIdx;
+	}
+
+	public void setGroIdx(String groIdx) {
+		this.groIdx = groIdx;
+	}
+
+	public String getSearchCondition() {
+		return searchCondition;
+	}
+
+	public void setSearchCondition(String searchCondition) {
+		this.searchCondition = searchCondition;
+	}
+
+	public String getSearchKeyword() {
+		return searchKeyword;
+	}
+
+	public void setSearchKeyword(String searchKeyword) {
+		this.searchKeyword = searchKeyword;
+	}
+
+	public int getPageIndex() {
+		return pageIndex;
+	}
+
+	public void setPageIndex(int pageIndex) {
+		this.pageIndex = pageIndex;
+	}
+
+	public int getPageSize() {
+		return pageSize;
+	}
+
+	public void setPageSize(int pageSize) {
+		this.pageSize = pageSize;
+	}
+
+	public int getRecordCountPerPage() {
+		return recordCountPerPage;
+	}
+
+	public void setRecordCountPerPage(int recordCountPerPage) {
+		this.recordCountPerPage = recordCountPerPage;
+	}
+
+	public int getFirstIndex() {
+		return firstIndex;
+	}
+
+	public void setFirstIndex(int firstIndex) {
+		this.firstIndex = firstIndex;
+	}
+
+		public int getTotalRecordCount() {
+		return totalRecordCount;
+	}
+
+	public void setTotalRecordCount(int totalRecordCount) {
+		this.totalRecordCount = totalRecordCount;
+	}
+
+	public String getOrderBy() {
+		return orderBy;
+	}
+
+	public void setOrderBy(String orderBy) {
+		this.orderBy = orderBy;
+	}
 }

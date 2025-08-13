@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import egovframework.itman.asset.service.EgovItmanAssetService;
 import egovframework.itman.asset.service.EgovItmanAssetVO;
-import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Service("egovItmanAssetService")
 public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
@@ -18,15 +17,14 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	EgovItmanAssetDAO egovItmanAssetDAO;
 
 	@Override
-	public List<EgovItmanAssetVO> selectAssetList(EgovItmanGroupVO egovItmanGroupVO) {
+	public List<EgovItmanAssetVO> selectAssetList(EgovItmanAssetVO egovItmanAssetVO) {
 		
-		return egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
+		return egovItmanAssetDAO.selectAssetList(egovItmanAssetVO);
 	}
 
 	@Override
-	public int countAssetInGroup(EgovItmanGroupVO egovItmanGroupVO) {
-		List<EgovItmanAssetVO> assetList = egovItmanAssetDAO.selectAssetList(egovItmanGroupVO);
-		return assetList.size();
+	public int selectAssetListTotCnt(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.selectAssetListTotCnt(egovItmanAssetVO);
 	}
 
 	@Override
@@ -43,4 +41,55 @@ public class EgovItmanAssetServiceImpl implements EgovItmanAssetService{
 	public int deleteAsset(Map<String, Object> params) {
 		return egovItmanAssetDAO.deleteAsset(params);
 	}
+
+	@Override
+	public String selectNextUlid(Map<String, Object> params) {
+		return egovItmanAssetDAO.selectNextUlid(params);
+	}
+	
+	@Override
+	public EgovItmanAssetVO selectAssetByUlid(String assUlid) {
+		return egovItmanAssetDAO.selectAssetByUlid(assUlid);
+	}
+	
+	@Override
+	public int updateAssetName(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetName(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetCategory(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetCategory(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetState(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetState(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetLocation(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetLocation(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetEmployee(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetEmployee(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetSupplier(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetSupplier(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetBuyDate(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetBuyDate(egovItmanAssetVO);
+	}
+	
+	@Override
+	public int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO) {
+		return egovItmanAssetDAO.updateAssetPrice(egovItmanAssetVO);
+	}
 }
+

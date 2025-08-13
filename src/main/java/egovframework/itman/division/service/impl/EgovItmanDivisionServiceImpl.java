@@ -1,6 +1,8 @@
 package egovframework.itman.division.service.impl;
 
 import java.util.List;
+import java.util.Map;
+
 import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
@@ -48,4 +50,10 @@ public class EgovItmanDivisionServiceImpl extends EgovAbstractServiceImpl implem
     public void deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception {
         egovItmanDivisionDAO.deleteDivision(divisionVO);
     }
+}
+	@Override
+	public String selectDivisionCode(Map<String, Object> params) {
+		return egovItmanDivisionDAO.selectDivisionCode(params);
+	}
+
 }

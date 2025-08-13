@@ -1,21 +1,21 @@
 package egovframework.itman.employee.service.impl;
 
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Resource;
 
-import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import org.springframework.stereotype.Service;
 
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
+import egovframework.itman.employee.service.EgovItmanEmployeeDivisionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeePositionVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeSearchVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeService;
 import egovframework.itman.employee.service.EgovItmanEmployeeStateVO;
 import egovframework.itman.employee.service.EgovItmanEmployeeVO;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.position.service.EgovItmanPositionService;
 
 @Service("egovItmanEmployeeService")
 
@@ -24,22 +24,37 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 	@Resource(name = "egovItmanEmployeeDAO")
 	EgovItmanEmployeeDAO egovItmanEmployeeDAO;
 
-	@Resource(name = "egovItmanDivisionService")
-	EgovItmanDivisionService egovItmanDivisionService;
+	@Override
+	public List<?> selectEmploList(EgovItmanEmployeeSearchVO searchVO) throws Exception {
+		return egovItmanEmployeeDAO.selectEmploList(searchVO);
+	}
+	@Override
+	public int selectEmploListTotCnt(EgovItmanEmployeeSearchVO searchVO) throws Exception {
+		return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
+	}
 
-	@Resource(name = "egovItmanPositionService")
-	EgovItmanPositionService egovItmanPositionService;
+	@Override
+	public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
 
-    @Override
-    public List<?> selectEmploList(EgovItmanEmployeeSearchVO searchVO) throws Exception {
-        return egovItmanEmployeeDAO.selectEmploList(searchVO);
-    }
+		egovItmanEmployeeDAO.insertDivision(divisionVO);
+	}
+	@Override
+	public void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception {
+		egovItmanEmployeeDAO.insertPosition(positionVO);
+	}
+	@Override
+	public void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception {
+		egovItmanEmployeeDAO.insertState(stateVO);
+	}
+	@Override
+	public List<?> selectDivisionList(String groIdx) throws Exception {
+		return egovItmanEmployeeDAO.selectDivisionList(groIdx);
+	}
 
-    @Override
-    public int selectEmploListTotCnt(EgovItmanEmployeeSearchVO searchVO) throws Exception {
-        return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
-    }
-    
+	@Override
+	public List<?> selectPositionList(String groIdx) throws Exception {
+		return egovItmanEmployeeDAO.selectPositionList(groIdx);
+	}
 
     // group 기능이 정상 동작하기 위해 필요한 메서드입니다.
 //    @Override
@@ -119,13 +134,16 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
     @Override
     public void updateEmploMail(EgovItmanEmployeeVO emploVO) throws Exception {
         egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploMail", emploVO);
-    }@Override
+    }
+    @Override
     public void updateEmploTel(EgovItmanEmployeeVO emploVO) throws Exception {
         egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploTel", emploVO);
-    }@Override
+    }
+    @Override
     public void updateEmploDivision(EgovItmanEmployeeVO emploVO) throws Exception {
         egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploDivision", emploVO);
-    }@Override
+    }
+    @Override
     public void updateEmploPos(EgovItmanEmployeeVO emploVO) throws Exception {
         egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.updateEmploPos", emploVO);
     }
@@ -135,8 +153,12 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
     }
     @Override
     public void deleteEmplo(EgovItmanEmployeeVO emploVO) throws Exception {
-        egovItmanEmployeeDAO.delete("egovItmanEmployeeDAO.deleteEmplo", emploVO);
+        egovItmanEmployeeDAO.update("egovItmanEmployeeDAO.deleteEmplo", emploVO);
     }
-    
+
+	@Override
+	public EgovItmanEmployeeVO selectEmploBasicByGroup(Map<String, Object> params) {
+		return egovItmanEmployeeDAO.selectEmploBasicByGroup(params);
+	}
 }
 
