@@ -6,10 +6,10 @@ import javax.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.dashboard.service.EgovItmanDashboardService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.state.service.EgovItmanStateVO;
 
 @Service("egovItmanDashboardService")
 public class EgovItmanDashboardServiceImpl implements EgovItmanDashboardService{
@@ -18,7 +18,7 @@ public class EgovItmanDashboardServiceImpl implements EgovItmanDashboardService{
 	EgovItmanDashboardDAO egovItmanDashboardDAO;
 	
 	@Override
-	public List<EgovItmanStateVO> selectAssetStateList(EgovItmanGroupVO egovItmanGroupVO) {
+	public List<EgovItmanEstateVO> selectAssetStateList(EgovItmanGroupVO egovItmanGroupVO) {
 		return egovItmanDashboardDAO.selectAssetStateList(egovItmanGroupVO);
 	}
 

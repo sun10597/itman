@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="egovItmanStateDAO">
+<mapper namespace="EgovItmanEstateDAO">
 
     <sql id="commonWhere">
         WHERE
@@ -23,8 +23,8 @@
     </sql>
 
     <select id="selectStateList"
-            parameterType="egovframework.itman.state.service.EgovItmanStateSearchVO"
-            resultType="egovframework.itman.state.service.EgovItmanStateVO">
+            parameterType="egovframework.itman.Estate.service.EgovItmanEstateSearchVO"
+            resultType="egovframework.itman.Estate.service.EgovItmanEstateVO">
         SELECT
             IES.EMP_ST_IDX AS stIdx,
             IES.EMP_ST_NAME AS stName,
@@ -41,13 +41,13 @@
         LIMIT #{firstIndex}, #{recordCountPerPage}
     </select>
 
-    <select id="selectStateListTotCnt" parameterType="egovframework.itman.state.service.EgovItmanStateSearchVO" resultType="int">
+    <select id="selectStateListTotCnt" parameterType="egovframework.itman.Estate.service.EgovItmanEstateSearchVO" resultType="int">
         SELECT COUNT(*)
         FROM ITM_EMP_STATE IES
         <include refid="commonWhere"/>
     </select>
 
-    <select id="selectStateDetail" parameterType="String" resultType="egovframework.itman.state.service.EgovItmanStateVO">
+    <select id="selectStateDetail" parameterType="String" resultType="egovframework.itman.Estate.service.EgovItmanEstateVO">
         SELECT
             EMP_ST_IDX AS stIdx,
             GRO_IDX AS groIdx,
@@ -62,7 +62,7 @@
             AND DEL_YN = 'N'
     </select>
 
-    <insert id="insertState" parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+    <insert id="insertState" parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
         INSERT INTO ITM_EMP_STATE (
             GRO_IDX, EMP_ST_NAME, EMP_ST_CODE, SL_NOTE, EMP_ST_YN, DEL_YN, REG_IDX, REG_DATE
         ) VALUES (
@@ -70,7 +70,7 @@
         )
     </insert>
 
-    <update id="updateState" parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+    <update id="updateState" parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
         UPDATE ITM_EMP_STATE
         SET
             EMP_ST_NAME = #{stName},
@@ -83,7 +83,7 @@
             EMP_ST_IDX = #{stIdx}
     </update>
 
-    <update id="deleteState" parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+    <update id="deleteState" parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO">
         UPDATE ITM_EMP_STATE
         SET
             DEL_YN = 'Y',
@@ -93,7 +93,7 @@
             EMP_ST_IDX = #{stIdx}
     </update>
 
-    <select id="checkDuplicateStateCode" parameterType="egovframework.itman.state.service.EgovItmanStateVO" resultType="int">
+    <select id="checkDuplicateStateCode" parameterType="egovframework.itman.Estate.service.EgovItmanEstateVO" resultType="int">
         SELECT COUNT(*)
         FROM ITM_EMP_STATE
         WHERE

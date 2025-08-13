@@ -1,4 +1,4 @@
-package egovframework.itman.state.web;
+package egovframework.itman.Estate.web;
 
 import java.util.List;
 import javax.annotation.Resource;
@@ -13,22 +13,22 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import egovframework.itman.state.service.EgovItmanStateSearchVO;
-import egovframework.itman.state.service.EgovItmanStateService;
-import egovframework.itman.state.service.EgovItmanStateVO;
+import egovframework.itman.Estate.service.EgovItmanEstateSearchVO;
+import egovframework.itman.Estate.service.EgovItmanEstateService;
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 
 @Controller
-public class EgovItmanStateController {
+public class EgovItmanEstateController {
 
-    @Resource(name = "egovItmanStateService")
-    private EgovItmanStateService egovItmanStateService;
+    @Resource(name = "EgovItmanEstateService")
+    private EgovItmanEstateService EgovItmanEstateService;
 
     /**
      * 직원 상태 목록을 조회합니다. (페이징, 검색 포함)
      */
     @GetMapping("/ingroup/eStatList.do")
     public String selectStateList(
-            @ModelAttribute("searchVO") EgovItmanStateSearchVO searchVO,
+            @ModelAttribute("searchVO") EgovItmanEstateSearchVO searchVO,
             HttpSession session,
             Model model) throws Exception {
 
@@ -46,10 +46,10 @@ public class EgovItmanStateController {
         searchVO.setFirstIndex(paginationInfo.getFirstRecordIndex());
         searchVO.setRecordCountPerPage(paginationInfo.getRecordCountPerPage());
 
-        int totCnt = egovItmanStateService.selectStateListTotCnt(searchVO);
+        int totCnt = EgovItmanEstateService.selectStateListTotCnt(searchVO);
         paginationInfo.setTotalRecordCount(totCnt);
 
-        List<EgovItmanStateVO> resultList = egovItmanStateService.selectStateList(searchVO);
+        List<EgovItmanEstateVO> resultList = EgovItmanEstateService.selectStateList(searchVO);
 
         model.addAttribute("resultList", resultList);
         model.addAttribute("paginationInfo", paginationInfo);
@@ -67,7 +67,7 @@ public class EgovItmanStateController {
         // String groName = groupService.selectGroupName(groIdx);
         // model.addAttribute("groName", groName);
 
-        EgovItmanStateVO stateVO = new EgovItmanStateVO();
+        EgovItmanEstateVO stateVO = new EgovItmanEstateVO();
         stateVO.setGroIdx(groIdx);
         model.addAttribute("stateVO", stateVO);
         
@@ -78,13 +78,13 @@ public class EgovItmanStateController {
      * POST: 폼에서 전송된 직원 상태 정보를 DB에 저장합니다.
      */
     @PostMapping("/popup/state/writeStateProc.do")
-    public String writeStateProc(@ModelAttribute("stateVO") EgovItmanStateVO stateVO,
+    public String writeStateProc(@ModelAttribute("stateVO") EgovItmanEstateVO stateVO,
                                  HttpSession session,
                                  Model model) throws Exception {
         String regIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
         stateVO.setRegIdx(regIdx);
 
-        egovItmanStateService.insertState(stateVO);
+        EgovItmanEstateService.insertState(stateVO);
 
         model.addAttribute("msg", "상태가 성공적으로 등록되었습니다!");
         return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용
@@ -95,7 +95,7 @@ public class EgovItmanStateController {
      */
     @GetMapping("/popup/state/contUpdateItmState.do")
     public String contUpdateStateForm(@RequestParam("stIdx") String stIdx, Model model) throws Exception {
-        EgovItmanStateVO stateVO = egovItmanStateService.selectStateDetail(stIdx);
+        EgovItmanEstateVO stateVO = EgovItmanEstateService.selectStateDetail(stIdx);
         model.addAttribute("stateVO", stateVO);
         return "itman/popup/contEditItmState"; // JSP 경로 변경
     }
@@ -104,13 +104,13 @@ public class EgovItmanStateController {
      * POST: 폼에서 전송된 직원 상태 정보를 수정합니다.
      */
     @PostMapping("/popup/state/updateStateProc.do")
-    public String updateStateProc(@ModelAttribute("stateVO") EgovItmanStateVO stateVO,
+    public String updateStateProc(@ModelAttribute("stateVO") EgovItmanEstateVO stateVO,
                                   HttpSession session,
                                   Model model) throws Exception {
         String updIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
         stateVO.setUpdIdx(updIdx);
 
-        egovItmanStateService.updateState(stateVO);
+        EgovItmanEstateService.updateState(stateVO);
 
         model.addAttribute("msg", "상태가 성공적으로 수정되었습니다!");
         return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용
@@ -129,13 +129,13 @@ public class EgovItmanStateController {
      * POST: 직원 상태 삭제를 처리합니다.
      */
     @PostMapping("/popup/state/deleteStateProc.do")
-    public String deleteStateProc(@ModelAttribute("stateVO") EgovItmanStateVO stateVO,
+    public String deleteStateProc(@ModelAttribute("stateVO") EgovItmanEstateVO stateVO,
                                   HttpSession session,
                                   Model model) throws Exception {
         String delIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
         stateVO.setDelIdx(delIdx);
 
-        egovItmanStateService.deleteState(stateVO);
+        EgovItmanEstateService.deleteState(stateVO);
 
         model.addAttribute("msg", "상태가 성공적으로 삭제되었습니다!");
         return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용

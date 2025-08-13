@@ -10,13 +10,13 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
-import egovframework.itman.state.service.EgovItmanStateVO;
 
 @Controller
 public class EgovItmanAssetCategoryController {

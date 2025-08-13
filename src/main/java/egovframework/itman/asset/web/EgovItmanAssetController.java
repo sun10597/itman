@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import egovframework.itman.Estate.service.EgovItmanEstateSearchVO;
+import egovframework.itman.Estate.service.EgovItmanEstateService;
+import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.asset.service.EgovItmanAssetService;
@@ -26,9 +29,6 @@ import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.member.service.EgovItmanMemberVO;
-import egovframework.itman.state.service.EgovItmanStateSearchVO;
-import egovframework.itman.state.service.EgovItmanStateService;
-import egovframework.itman.state.service.EgovItmanStateVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
@@ -44,8 +44,8 @@ public class EgovItmanAssetController {
 	@Resource(name = "egovItmanAssetCategoryService")
 	EgovItmanAssetCategoryService egovItmanAssetCategoryService;
 	
-	@Resource(name = "egovItmanStateService")
-	EgovItmanStateService egovItmanStateService;
+	@Resource(name = "EgovItmanEstateService")
+	EgovItmanEstateService EgovItmanEstateService;
 	
 	@Resource(name = "egovItmanSupplierService")
 	EgovItmanSupplierService egovItmanSupplierService;
@@ -92,9 +92,9 @@ public class EgovItmanAssetController {
 	        model.addAttribute("assetCategoryList", assetCategoryList);
 
 	        // Fetch State list using the correct SearchVO
-	        EgovItmanStateSearchVO stateSearchVO = new EgovItmanStateSearchVO();
+	        EgovItmanEstateSearchVO stateSearchVO = new EgovItmanEstateSearchVO();
 	        stateSearchVO.setGroIdx(groIdx); // Set groIdx from session for the state search
-	        List<EgovItmanStateVO> statelist = egovItmanStateService.selectStateList(stateSearchVO);
+	        List<EgovItmanEstateVO> statelist = EgovItmanEstateService.selectStateList(stateSearchVO);
 	        model.addAttribute("statelist", statelist);
 
 	        // Fetch Supplier list

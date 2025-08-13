@@ -1,8 +1,8 @@
-package egovframework.itman.state.service;
+package egovframework.itman.Estate.service;
 
 import egovframework.com.cmm.ComDefaultVO;
 
-public class EgovItmanStateSearchVO extends ComDefaultVO {
+public class EgovItmanEstateSearchVO extends ComDefaultVO {
     private static final long serialVersionUID = 1L;
     
     private String groIdx; // This field was missing
