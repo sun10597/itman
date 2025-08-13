@@ -72,7 +72,8 @@
                 <p class="tit"><c:out value="${item.posName}"/></p>
                 <p class="editDel">
                     <a href="javascript:void(0);" onclick="openPopup('${ctx}/popup/position/contUpdateItmPosition.do?posIdx=${item.posIdx}', 'editPopup');" class="edit">수정</a>
-                    <a href="javascript:void(0);" onclick="openDeletePopup('${item.posIdx}');" class="del">삭제</a>
+<%--                     <a href="javascript:void(0);" onclick="openDeletePopup('${item.posIdx}');" class="del">삭제</a> --%>
+                    <a onclick="window.open('../popup/listDelete.do?id=posDel&posIdx=${item.posIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
                 </p>
             </li>
             </c:forEach>

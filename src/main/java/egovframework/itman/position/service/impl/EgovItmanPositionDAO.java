@@ -57,7 +57,7 @@ public class EgovItmanPositionDAO extends EgovAbstractMapper {
      * 직위 정보를 삭제(논리적 삭제)합니다.
      * @param positionVO 삭제할 직위 정보를 담고 있는 VO
      */
-    public void deletePosition(EgovItmanPositionVO positionVO) {
-        update("egovItmanPositionDAO.deletePosition", positionVO);
+    public int deletePosition(EgovItmanPositionVO positionVO) {
+        return update("egovItmanPositionDAO.deletePosition", positionVO);
     }
 }

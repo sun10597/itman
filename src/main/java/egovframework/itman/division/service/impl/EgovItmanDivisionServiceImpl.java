@@ -47,8 +47,8 @@ public class EgovItmanDivisionServiceImpl extends EgovAbstractServiceImpl implem
     }
     
     @Override
-    public void deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception {
-        egovItmanDivisionDAO.deleteDivision(divisionVO);
+    public int deleteDivision(EgovItmanDivisionVO divisionVO) throws Exception {
+        return egovItmanDivisionDAO.deleteDivision(divisionVO);
     }
 	@Override
 	public String selectDivisionCode(Map<String, Object> params) {
