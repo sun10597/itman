@@ -194,6 +194,8 @@
         WHERE
             A.EMP_IDX = #{empIdx}
             AND A.DEL_YN = 'N'
+        ORDER BY 
+        	A.ASS_IDX DESC;
     </select>
     <update id="updateEmploNum" parameterType="egovframework.itman.employee.service.EgovItmanEmployeeVO">
         UPDATE ITM_EMPLOYE
