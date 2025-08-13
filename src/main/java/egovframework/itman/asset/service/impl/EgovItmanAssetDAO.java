@@ -70,4 +70,8 @@ public class EgovItmanAssetDAO extends EgovAbstractMapper{
 	public int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO) {
 		return update("egovItmanAssetDAO.updateAssetPrice", egovItmanAssetVO);
 	}
+	
+	public int updateAssetImage(EgovItmanAssetVO egovItmanAssetVO) {
+		return update("egovItmanAssetDAO.updateAssetImage", egovItmanAssetVO);
+	}
 }

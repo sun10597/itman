@@ -27,4 +27,5 @@ public interface EgovItmanAssetService {
 	int updateAssetSupplier(EgovItmanAssetVO egovItmanAssetVO);
 	int updateAssetBuyDate(EgovItmanAssetVO egovItmanAssetVO);
 	int updateAssetPrice(EgovItmanAssetVO egovItmanAssetVO);
+	int updateAssetImage(EgovItmanAssetVO egovItmanAssetVO);
 }

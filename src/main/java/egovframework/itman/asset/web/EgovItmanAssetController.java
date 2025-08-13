@@ -627,6 +627,35 @@ public class EgovItmanAssetController {
 		return "itman/common/msgAlertReload";
 	}
 	
+	@RequestMapping(value="/popup/asset/ppProcess/assetImageEditProc.do", method = RequestMethod.POST)
+	public String assetImageInfoEditProc(@RequestParam("assIdx") String assIdx,
+			@RequestParam("uploadFile") MultipartFile file,
+			HttpSession session, HttpServletRequest request, Model model) throws Exception{
+		
+		String savedFileName = "";
+
+		if (!file.isEmpty()) {
+			// 이미지 업로드 경로: C:/eGovFrameDev-4.3.1-64bit/workspace-egov/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/DRINK/upload/group
+	        String uploadPath = request.getServletContext().getRealPath("/upload/asset");
+	        File uploadDir = new File(uploadPath);
+	        if (!uploadDir.exists()) uploadDir.mkdirs();
+
+	        String originalFilename = file.getOriginalFilename();
+	        savedFileName = UUID.randomUUID().toString() + "_" + originalFilename;
+	        File target = new File(uploadPath, savedFileName);
+	        file.transferTo(target);
+	    }
+		
+		String modIdx = (String) session.getAttribute("memIdx");
+		EgovItmanAssetVO before = egovItmanAssetService.selectAsset(assIdx);
+		EgovItmanAssetVO vo = new EgovItmanAssetVO();
+		vo.setAssIdx(assIdx);
+		vo.setImage(savedFileName); vo.setModIdx(modIdx);
+		int upd = egovItmanAssetService.updateAssetImage(vo);
+		if (upd > 0) {writeLog(assIdx, before.getAssName(), "수정", "자산", "이미지 변경: " + before.getImage() + " → " + savedFileName, "", modIdx, request.getRemoteAddr());}
+		return "redirect:/ingroup/assetView.do?assIdx=" + assIdx;
+	}
+	
 	private void writeLog(String assIdx, String assNameLog, String alType, String alCat, String alCont, String alNote, String regIdx, String regIp) {
 		EgovItmanAssetLogVO logVO = new EgovItmanAssetLogVO();
 		logVO.setAssIdx(assIdx);
