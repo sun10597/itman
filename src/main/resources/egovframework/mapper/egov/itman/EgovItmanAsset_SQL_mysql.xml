@@ -41,6 +41,8 @@
 					AND ASS_CAT.ASS_CAT_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
 				</if>
 			</if>
+			ORDER BY
+				ASS.ASS_IDX DESC
 			LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
 				
 	</select>
