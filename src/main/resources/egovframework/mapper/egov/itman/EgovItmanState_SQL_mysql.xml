@@ -122,19 +122,6 @@
 		AND
 		GRO_IDX = #{groIdx}
 	</update>
-	
-	<set>
-    	STA_CODE = #{staCode},
-    	STA_NAME = #{staName},
-    	MOD_DATE = now(),
-    	MOD_IDX = #{modIdx},
-    	STA_NOTE = #{staNote}
-  	</set>
-  	WHERE 
-  		STA_IDX = #{staIdx}  
-    AND 
-    	GRO_IDX = #{groIdx}  
-</update>
 <update id="deleteState"  parameterType="egovframework.itman.state.service.EgovItmanStateVO">
 	UPDATE 
 		ITM_STATE
