@@ -36,5 +36,9 @@ public class EgovItmanStateDAO extends EgovAbstractMapper{
 		return update("updateState", egovItmanStateVO);
 	}
 
+	public int deleteState(EgovItmanStateVO egovItmanStateVO) {
+		return delete("deleteState", egovItmanStateVO);
+	}
+
 	
 }

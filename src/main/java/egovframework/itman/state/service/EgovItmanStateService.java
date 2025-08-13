@@ -19,4 +19,6 @@ public interface EgovItmanStateService {
 
 	int updateState(EgovItmanStateVO egovItmanStateVO);
 
+	int deleteState(EgovItmanStateVO egovItmanStateVO);
+
 }

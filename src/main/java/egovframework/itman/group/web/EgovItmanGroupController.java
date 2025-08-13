@@ -125,13 +125,13 @@ public class EgovItmanGroupController {
 	@RequestMapping("/popup/addGroup.do")
 	public String addGroup(
 			HttpSession hsession,
-			RedirectAttributes rdab) {
+			Model model) {
 		String memIdx = (String) hsession.getAttribute("memIdx");
         if (memIdx != null) {
             return "itman/popup/addGroup";
         } else {
-        	rdab.addFlashAttribute("msg", "로그인 후 이용해주세요.");
-			return "redirect:/user/login.do";
+        	model.addAttribute("msg", "로그인 후 이용해주세요.");
+			return "itman/common/msgAlertLogin";
         }
 	}
 

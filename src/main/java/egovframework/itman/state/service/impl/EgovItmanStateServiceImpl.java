@@ -47,5 +47,10 @@ public class EgovItmanStateServiceImpl implements EgovItmanStateService{
 		return egovItmanStateDAO.updateState(egovItmanStateVO);
 	}
 
+	@Override
+	public int deleteState(EgovItmanStateVO egovItmanStateVO) {
+		return egovItmanStateDAO.deleteState(egovItmanStateVO);
+	}
+
 	
 }

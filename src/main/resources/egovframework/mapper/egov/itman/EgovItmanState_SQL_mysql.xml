@@ -108,4 +108,18 @@
     AND 
     	GRO_IDX = #{groIdx}  
 </update>
+<update id="deleteState"  parameterType="egovframework.itman.state.service.EgovItmanStateVO">
+	UPDATE 
+		ITM_STATE
+	<set>
+    	DEL_YN = 'Y',
+    	DEL_IDX = #{delIdx},
+    	DEL_DATE = now(),
+    	STA_NOTE = #{staNote}
+  	</set>
+  	WHERE 
+  		STA_IDX = #{staIdx}  
+    AND 
+    	GRO_IDX = #{groIdx}  
+</update>
 </mapper>
