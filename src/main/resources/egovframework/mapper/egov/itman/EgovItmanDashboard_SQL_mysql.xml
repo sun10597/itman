@@ -4,7 +4,7 @@
 <mapper namespace="egovItmanDashboardDAO">
 	<select id="selectAssetStateList"
 		parameterType="egovframework.itman.group.service.EgovItmanGroupVO"
-		resultType="egovframework.itman.Estate.service.EgovItmanEstateVO">
+		resultType="egovframework.itman.state.service.EgovItmanStateVO">
 
 		SELECT
 			*, (SELECT COUNT(*) FROM ITM_ASSET WHERE GRO_IDX = #{groIdx} and STA_IDX = ITS.STA_IDX and DEL_YN = 'N') as STA_CNT
