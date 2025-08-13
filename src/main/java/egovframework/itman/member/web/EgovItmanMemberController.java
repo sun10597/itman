@@ -53,8 +53,11 @@ public class EgovItmanMemberController {
             
     		List<EgovItmanGroupVO> groupList = egovItmanGroupService.selectGroupList(vo);
             model.addAttribute("groupList", groupList);
-        }
-        return "itman/user/mypage"; 
+            return "itman/user/mypage";
+        } else {
+        	model.addAttribute("msg", "로그인 후 이용해주세요.");
+        }return "itman/user/login";
+         
     }
 	
 	@RequestMapping("/popup/phoneEdit.do")

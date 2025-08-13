@@ -37,7 +37,7 @@ function fn_submit(){
     frm.submit();
 }
 </script>
-<c:if test="${not empty msg}s">
+<c:if test="${not empty msg}">
 	<script type="text/javascript">
 		alert('${msg}');
 	</script>
