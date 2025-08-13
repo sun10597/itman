@@ -13,7 +13,8 @@
 		ITM_STATE
 		WHERE
 		GRO_IDX = #{groIdx}
-		AND DEL_YN = 'N'
+		AND DEL_YN =
+		'N'
 
 	</select>
 
@@ -21,12 +22,14 @@
 		parameterType="egovframework.itman.state.service.EgovItmanStateVO">
 		INSERT INTO
 		ITM_STATE
-		(GRO_IDX, STA_CODE, STA_NAME, STA_YN, STA_NOTE,
+		(GRO_IDX, STA_CODE, STA_NAME,
+		STA_YN, STA_NOTE,
 		REG_DATE, REG_IDX)
 		VALUES
-		(#{groIdx}, #{staCode}, #{staName}, 'Y', #{staNote}, now(), #{regIdx})
+		(#{groIdx}, #{staCode},
+		#{staName}, 'Y', #{staNote}, now(), #{regIdx})
 	</insert>
-	
+
 	<select id="selectStateCount" parameterType="map"
 		resultType="int">
 		SELECT
@@ -44,12 +47,13 @@
 				</when>
 				<otherwise>
 					AND ( STA_CODE LIKE CONCAT('%', #{like}, '%') )
-					AND ( STA_NOTE LIKE CONCAT('%', #{like}, '%') )
+					AND (
+					STA_NOTE LIKE CONCAT('%', #{like}, '%') )
 				</otherwise>
 			</choose>
 		</if>
 	</select>
-	
+
 	<select id="selectStateMap" parameterType="map"
 		resultType="egovframework.itman.state.service.EgovItmanStateVO">
 		SELECT
@@ -76,8 +80,10 @@
 				<otherwise>
 					AND (
 					STA_CODE LIKE CONCAT('%', #{like}, '%')
-					OR STA_NAME LIKE CONCAT('%', #{like}, '%')
-					OR STA_NOTE LIKE CONCAT('%', #{like}, '%')
+					OR STA_NAME
+					LIKE CONCAT('%', #{like}, '%')
+					OR STA_NOTE LIKE CONCAT('%', #{like},
+					'%')
 					)
 				</otherwise>
 			</choose>
@@ -93,7 +99,7 @@
 			</otherwise>
 		</choose>
 	</select>
-	
+
 	<select id="selectStateOne" parameterType="map"
 		resultType="egovframework.itman.state.service.EgovItmanStateVO">
 		SELECT
@@ -103,9 +109,10 @@
 		WHERE
 		STA_IDX = #{staIdx}
 		AND
-		GRO_IDX = #{groIdx}
+		GRO_IDX =
+		#{groIdx}
 	</select>
-	
+
 	<update id="updateState"
 		parameterType="egovframework.itman.state.service.EgovItmanStateVO">
 		UPDATE
@@ -125,15 +132,15 @@
 <update id="deleteState"  parameterType="egovframework.itman.state.service.EgovItmanStateVO">
 	UPDATE 
 		ITM_STATE
-	<set>
-    	DEL_YN = 'Y',
-    	DEL_IDX = #{delIdx},
-    	DEL_DATE = now(),
-    	STA_NOTE = #{staNote}
-  	</set>
-  	WHERE 
-  		STA_IDX = #{staIdx}  
-    AND 
-    	GRO_IDX = #{groIdx}  
-</update>
+		<set>
+			DEL_YN = 'Y',
+			DEL_IDX = #{delIdx},
+			DEL_DATE = now(),
+			STA_NOTE = #{staNote}
+		</set>
+		WHERE
+		STA_IDX = #{staIdx}
+		AND
+		GRO_IDX = #{groIdx}
+	</update>
 </mapper>
