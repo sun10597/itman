@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import egovframework.itman.Estate.service.EgovItmanEstateSearchVO;
@@ -49,7 +50,7 @@ public class EgovItmanEstateController {
         int totCnt = egovItmanEstateService.selectStateListTotCnt(searchVO);
         paginationInfo.setTotalRecordCount(totCnt);
 
-        List<EgovItmanEstateVO> resultList = egovItmanEstateService.selectStateList(searchVO);
+        List<EgovItmanEstateVO> resultList = egovItmanEstateService.selectEstateList(searchVO);
 
         model.addAttribute("resultList", resultList);
         model.addAttribute("paginationInfo", paginationInfo);
@@ -84,7 +85,7 @@ public class EgovItmanEstateController {
         String regIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
         stateVO.setRegIdx(regIdx);
 
-        egovItmanEstateService.insertState(stateVO);
+        egovItmanEstateService.insertEstate(stateVO);
 
         model.addAttribute("msg", "상태가 성공적으로 등록되었습니다!");
         return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용
@@ -110,7 +111,7 @@ public class EgovItmanEstateController {
         String updIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
         stateVO.setUpdIdx(updIdx);
 
-        egovItmanEstateService.updateState(stateVO);
+        egovItmanEstateService.updateEstate(stateVO);
 
         model.addAttribute("msg", "상태가 성공적으로 수정되었습니다!");
         return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용
@@ -119,25 +120,42 @@ public class EgovItmanEstateController {
     /**
      * GET: 삭제 확인 팝업을 보여줍니다.
      */
-    @GetMapping("/popup/state/contDeleteItmState.do")
-    public String contDeleteItmStateForm(@RequestParam("stIdx") String stIdx, Model model) {
-        model.addAttribute("stIdx", stIdx);
+    @RequestMapping(value="popup/listDelete.do", params="id=eState_del")
+    public String contDeleteItmStateForm(
+    		@RequestParam(value="id", required=false) String id,
+			@RequestParam("idx") String idx,
+    		Model model) {
+    	model.addAttribute("idx", idx);
+		model.addAttribute("id", id);
         return "itman/popup/listDelete"; // 공용 삭제 확인 페이지 사용
     }
 
     /**
      * POST: 직원 상태 삭제를 처리합니다.
      */
-    @PostMapping("/popup/state/deleteStateProc.do")
-    public String deleteStateProc(@ModelAttribute("stateVO") EgovItmanEstateVO stateVO,
+    @RequestMapping(value = "/pp_process/listDeleteProc.do", params="id=eState_del")
+    public String deleteEstateProc(
+    		@RequestParam("id") String id,
+			@RequestParam("idx") String idx,
+			@RequestParam(value="memo", required=false) String memo, 
+    		@ModelAttribute("stateVO") EgovItmanEstateVO stateVO,
                                   HttpSession session,
-                                  Model model) throws Exception {
+                                  Model model
+                                  ) throws Exception {
         String delIdx = (String) session.getAttribute("memIdx"); // 세션 Key를 'memIdx'로 통일
+        String groIdx = (String) session.getAttribute("groIdx");
         stateVO.setDelIdx(delIdx);
+        stateVO.setGroIdx(groIdx);
+        stateVO.setStIdx(idx);
+        stateVO.setSlNote(memo);
 
-        egovItmanEstateService.deleteState(stateVO);
-
-        model.addAttribute("msg", "상태가 성공적으로 삭제되었습니다!");
-        return "itman/common/msgAlertReload"; // 공용 결과 페이지 사용
+        int result = egovItmanEstateService.deleteEstate(stateVO);
+		if (result == 1) {
+			model.addAttribute("msg", "상태가 성공적으로 삭제되었습니다!");
+			return "itman/common/msgAlertReload";
+		}else {
+			model.addAttribute("msg", "id값이 맞지 않습니다.");
+			return "itman/common/msgAlertReload";
+		}
     }
 }

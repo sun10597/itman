@@ -67,7 +67,7 @@
                             <p class="editDel">
                                 <%-- 수정 3: 수정/삭제 링크의 URL과 파라미터명(stIdx) 수정 --%>
                                 <a onclick="openPopup('<c:url value="/popup/state/contUpdateItmState.do?stIdx=${item.stIdx}"/>', 'editPopup');" class="edit">수정</a>
-                                <a onclick="openPopup('<c:url value="/popup/state/contDeleteItmState.do?stIdx=${item.stIdx}"/>', 'delPopup');" class="del">삭제</a>
+                                <a onclick="openPopup('<c:url value="/popup/listDelete.do?id=eState_del&idx=${item.stIdx}"/>', 'delPopup');" class="del">삭제</a>
                             </p>
                         </li>
                     </c:forEach>
