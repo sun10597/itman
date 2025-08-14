@@ -93,7 +93,7 @@
                     <c:forEach var="asset" items="${assetList}">
            	        	<c:choose>
 					    	<c:when test="${empty asset.image}">
-					        	<c:set var="imgSrc" value="${ctx}/itman_static/_img/groupImage/no_img.png" />
+					        	<c:set var="imgSrc" value="${ctx}/itman_static/_img/noimg.png" />
 					    	</c:when>
 					    	<c:otherwise>
 					        	<c:set var="imgSrc" value="${ctx}/upload/asset/${asset.image}" />
