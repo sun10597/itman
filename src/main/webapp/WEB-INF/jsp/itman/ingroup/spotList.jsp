@@ -9,41 +9,6 @@
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
     <%-- 공통 CSS/JS 등을 포함하는 title.jsp --%>
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
-    <style>
-        /* 페이지네이션 컨테이너 스타일 */
-        .paging { 
-            text-align: center;
-            padding: 20px 0;
-            font-size: 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        /* 모든 페이지 링크에 공통 스타일 적용 */
-        .paging a {
-            text-decoration: none;
-            color: #333;
-            padding: 8px 12px;
-            margin: 0 4px;
-            display: inline-block;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-        }
-        /* 현재 페이지 스타일 */
-        .paging a.on {
-            background-color: #007bff; /* 파란색 배경 */
-            color: #fff; /* 흰색 글씨 */
-            border-color: #007bff;
-            font-weight: bold;
-        }
-        /* 이미지 버튼 스타일 */
-        .paging img {
-            border: none;
-            vertical-align: middle;
-        }
-        /* 데이터가 없을 경우 */
-        .nocont { text-align: center; padding: 20px; border-bottom: 1px solid #ddd; }
-    </style>
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />

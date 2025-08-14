@@ -9,42 +9,6 @@
     <%-- 공통 CSS, 파비콘 등을 포함하는 title.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
     <title>ITMAN 직원 관리</title>
-    <style>
-        /* General pagination container */
-        .paging {
-            text-align: center;
-            padding: 20px 0;
-            font-size: 16px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Styling for all pagination links */
-        .paging a {
-            text-decoration: none;
-            color: #333;
-            padding: 8px 12px;
-            margin: 0 4px;
-            display: flex;
-            align-items: center;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-        }
-
-        /* Styling for the active page link */
-        .paging a.on {
-            background-color: #007bff; /* Blue background */
-            color: #fff; /* White text */
-            border-color: #007bff;
-        }
-        
-        /* Remove default img borders */
-        .paging img {
-            border: none;
-            vertical-align: middle; /* 이미지 정렬 */
-        }
-    </style>
 </head>
 <body>
 <%-- 공통 상단 메뉴를 포함하는 header.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
