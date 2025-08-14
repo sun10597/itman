@@ -239,7 +239,7 @@ public class EgovItmanAssetController {
 //		
 //		egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
 		
-		return "redirect:/ingroup/assetWrite.do";
+		return "redirect:/ingroup/assetList.do";
 	}
 	
 	@RequestMapping("/ingroup/assetView.do")
