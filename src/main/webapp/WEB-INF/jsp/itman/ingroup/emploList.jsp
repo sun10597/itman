@@ -23,6 +23,7 @@
             
             <p class="list_search">
                 <select name="searchCondition">
+                    <option value="all" <c:if test="${searchVO.searchCondition == 'all'}">selected</c:if>>전체</option>
                     <option value="name" <c:if test="${searchVO.searchCondition == 'name'}">selected</c:if>>이름</option>
                     <option value="emp" <c:if test="${searchVO.searchCondition == 'emp'}">selected</c:if>>사번</option>
                     <option value="div" <c:if test="${searchVO.searchCondition == 'div'}">selected</c:if>>부서</option>

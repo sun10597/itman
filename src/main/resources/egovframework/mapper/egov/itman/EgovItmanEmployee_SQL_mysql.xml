@@ -45,6 +45,30 @@
 				AND B.DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
 			</if>
 		</if>
+		
+		<if test="searchCondition != null and searchKeyword != null and searchKeyword != ''">
+		<choose>
+			<when test="searchCondition == 'name'">
+				AND A.EMP_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+			</when>
+			<when test="searchCondition == 'emp'">
+				AND A.EMP_NUM LIKE CONCAT('%', #{searchKeyword}, '%')
+			</when>
+			<when test="searchCondition == 'div'">
+				AND B.DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+			</when>
+			<otherwise>
+				AND (
+					A.EMP_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+					OR A.EMP_NUM LIKE CONCAT('%', #{searchKeyword}, '%')
+					OR B.DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+				)
+			</otherwise>
+		</choose>
+	</if>
+		
+		
+		
 		ORDER BY
 			A.EMP_IDX DESC
 		LIMIT #{firstIndex}, #{recordCountPerPage}
