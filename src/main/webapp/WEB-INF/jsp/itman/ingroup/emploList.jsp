@@ -3,18 +3,52 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="ui" uri="http://egovframework.gov/ctl/ui"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
-
 <!doctype html>
 <html lang="ko">
 <head>
     <%-- 공통 CSS, 파비콘 등을 포함하는 title.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
     <title>ITMAN 직원 관리</title>
+    <style>
+        /* General pagination container */
+        .paging {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Styling for all pagination links */
+        .paging a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 12px;
+            margin: 0 4px;
+            display: flex;
+            align-items: center;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        /* Styling for the active page link */
+        .paging a.on {
+            background-color: #007bff; /* Blue background */
+            color: #fff; /* White text */
+            border-color: #007bff;
+        }
+        
+        /* Remove default img borders */
+        .paging img {
+            border: none;
+            vertical-align: middle; /* 이미지 정렬 */
+        }
+    </style>
 </head>
 <body>
 <%-- 공통 상단 메뉴를 포함하는 header.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
-
 <div id="contents">
     <div class="tit_search">
         <h2>직원 관리</h2>
@@ -82,18 +116,23 @@
         </ul>
     </div>
     
-    <%-- 전자정부 표준프레임워크 페이지네이션 태그 --%>
-    <div class="paging">
-        <ui:pagination paginationInfo="${paginationInfo}" type="image" jsFunction="fn_link_page" />
-    </div>
+    <p class="paging">
+        <a href="<c:url value='/ingroup/emploList.do?pageIndex=1'/>" class="prev end"><img src='/itman_static/_img/first.png' alt='맨처음'></a>
+        <a href="<c:url value='/ingroup/emploList.do?pageIndex=${page > 1 ? page - 1 : 1}'/>" class="prev"><img src='/itman_static/_img/prev.png' alt='이전으로'></a>
+        
+        <c:forEach var="i" begin="1" end="${paginationInfo.totalPageCount}">
+            <a href="<c:url value='/ingroup/emploList.do?pageIndex=${i}'/>" class="${i == paginationInfo.currentPageNo ? 'on' : ''}">${i}</a>
+        </c:forEach>
+
+        <a href="<c:url value='/ingroup/emploList.do?pageIndex=${page < paginationInfo.totalPageCount ? page + 1 : paginationInfo.totalPageCount}'/>" class="next"><img src='/itman_static/_img/next.png' alt='다음으로'></a>
+        <a href="<c:url value='/ingroup/emploList.do?pageIndex=${paginationInfo.totalPageCount}'/>" class="next end"><img src='/itman_static/_img/last.png' alt='맨마지막'></a>
+    </p>
     
     <%-- 페이지 이동을 위한 hidden input --%>
     <input type="hidden" name="pageIndex" id="pageIndex" value="${searchVO.pageIndex}" form="searchForm"/>
 </div>
-
 <%-- 공통 하단 푸터를 포함합니다. --%>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
-
 <script type="text/javascript">
     // 페이지 이동 함수
     function fn_link_page(pageNo) {
