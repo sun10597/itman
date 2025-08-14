@@ -10,8 +10,38 @@
     <%-- 공통 CSS/JS 등을 포함하는 title.jsp --%>
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
     <style>
-        /* 페이지네이션 가운데 정렬 */
-        .paging { text-align: center; margin-top: 20px; }
+        /* 페이지네이션 컨테이너 스타일 */
+        .paging { 
+            text-align: center;
+            padding: 20px 0;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 모든 페이지 링크에 공통 스타일 적용 */
+        .paging a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 12px;
+            margin: 0 4px;
+            display: inline-block;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        /* 현재 페이지 스타일 */
+        .paging a.on {
+            background-color: #007bff; /* 파란색 배경 */
+            color: #fff; /* 흰색 글씨 */
+            border-color: #007bff;
+            font-weight: bold;
+        }
+        /* 이미지 버튼 스타일 */
+        .paging img {
+            border: none;
+            vertical-align: middle;
+        }
+        /* 데이터가 없을 경우 */
         .nocont { text-align: center; padding: 20px; border-bottom: 1px solid #ddd; }
     </style>
 </head>
@@ -80,10 +110,17 @@
         </ul>
     </div>
     
-    <%-- eGovFramework 표준 페이지네이션 --%>
-    <div class="paging">
-        <ui:pagination paginationInfo="${paginationInfo}" type="image" jsFunction="fn_egov_link_page"/>
-    </div>
+    <%-- JSTL 기반의 페이지네이션 --%>
+    <p class="paging">
+        <a href="javascript:fn_egov_link_page(1);" class="prev end"><img src='${ctx}/itman_static/_img/first.png' alt='맨처음'></a>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.currentPageNo > 1 ? paginationInfo.currentPageNo - 1 : 1});" class="prev"><img src='${ctx}/itman_static/_img/prev.png' alt='이전으로'></a>
+        
+        <c:forEach var="i" begin="${paginationInfo.firstPageNoOnPageList}" end="${paginationInfo.lastPageNoOnPageList}">
+            <a href="javascript:fn_egov_link_page(${i});" class="${i == paginationInfo.currentPageNo ? 'on' : ''}">${i}</a>
+        </c:forEach>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.currentPageNo < paginationInfo.totalPageCount ? paginationInfo.currentPageNo + 1 : paginationInfo.totalPageCount});" class="next"><img src='${ctx}/itman_static/_img/next.png' alt='다음으로'></a>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.totalPageCount});" class="next end"><img src='${ctx}/itman_static/_img/last.png' alt='맨마지막'></a>
+    </p>
     
 </div>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
@@ -93,32 +130,12 @@
     function fn_egov_link_page(pageNo) {
         var form = document.getElementById('searchForm');
         form.pageIndex.value = pageNo;
-        
-        // 검색 조건과 정렬 조건을 hidden input으로 추가하여 폼 제출
-        var searchConditionInput = document.createElement('input');
-        searchConditionInput.type = 'hidden';
-        searchConditionInput.name = 'searchCondition';
-        searchConditionInput.value = form.querySelector('[name="searchCondition"]').value;
-        form.appendChild(searchConditionInput);
-        
-        var searchKeywordInput = document.createElement('input');
-        searchKeywordInput.type = 'hidden';
-        searchKeywordInput.name = 'searchKeyword';
-        searchKeywordInput.value = form.querySelector('[name="searchKeyword"]').value;
-        form.appendChild(searchKeywordInput);
-
-        var orderbyInput = document.createElement('input');
-        orderbyInput.type = 'hidden';
-        orderbyInput.name = 'orderby';
-        orderbyInput.value = form.querySelector('[name="orderby"]').value;
-        form.appendChild(orderbyInput);
-
         form.submit();
     }
     // 정렬 함수
     function fn_egov_sort(orderbyValue) {
         var form = document.getElementById('searchForm');
-        form.orderby.value = orderbyValue;
+        form.querySelector('[name="orderby"]').value = orderbyValue;
         form.pageIndex.value = 1; // 정렬 시에는 첫 페이지로 이동
         form.submit();
     }

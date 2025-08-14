@@ -10,11 +10,38 @@
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
     <title>부서 관리</title>
     <style>
+    /* 페이지네이션 컨테이너 스타일 */
     .paging {
-    text-align: center;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    /* 모든 페이지 링크에 공통 스타일 적용 */
+    .paging a {
+        text-decoration: none;
+        color: #333;
+        padding: 8px 12px;
+        margin: 0 4px;
+        display: inline-block;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    /* 현재 페이지 스타일 */
+    .paging a.on {
+        background-color: #007bff; /* 파란색 배경 */
+        color: #fff; /* 흰색 글씨 */
+        border-color: #007bff;
+        font-weight: bold;
+    }
+    /* 이미지 버튼 스타일 */
+    .paging img {
+        border: none;
+        vertical-align: middle;
     }
     </style>
-   
 </head>
 <body>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
@@ -78,7 +105,14 @@
     </div>
     
     <p class="paging">
-        <ui:pagination paginationInfo="${paginationInfo}" type="image" jsFunction="fn_egov_selectList"/>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=1'/>" class="prev end"><img src='/itman_static/_img/first.png' alt='맨처음'></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo > 1 ? paginationInfo.currentPageNo - 1 : 1}'/>" class="prev"><img src='/itman_static/_img/prev.png' alt='이전으로'></a>
+        
+        <c:forEach var="i" begin="${paginationInfo.firstPageNoOnPageList}" end="${paginationInfo.lastPageNoOnPageList}">
+            <a href="<c:url value='/ingroup/departList.do?pageIndex=${i}'/>" class="${i == paginationInfo.currentPageNo ? 'on' : ''}">${i}</a>
+        </c:forEach>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo < paginationInfo.totalPageCount ? paginationInfo.currentPageNo + 1 : paginationInfo.totalPageCount}'/>" class="next"><img src='/itman_static/_img/next.png' alt='다음으로'></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.totalPageCount}'/>" class="next end"><img src='/itman_static/_img/last.png' alt='맨마지막'></a>
     </p>
     
 </div>

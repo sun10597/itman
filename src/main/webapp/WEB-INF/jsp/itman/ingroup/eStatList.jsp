@@ -9,7 +9,37 @@
     <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
     <title>직원 상태 관리</title>
     <style>
-        .paging { text-align: center; margin-top: 20px; }
+        /* 페이지네이션 컨테이너 스타일 */
+        .paging { 
+            text-align: center;
+            padding: 20px 0;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 모든 페이지 링크에 공통 스타일 적용 */
+        .paging a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 12px;
+            margin: 0 4px;
+            display: inline-block;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        /* 현재 페이지 스타일 */
+        .paging a.on {
+            background-color: #007bff; /* 파란색 배경 */
+            color: #fff; /* 흰색 글씨 */
+            border-color: #007bff;
+            font-weight: bold;
+        }
+        /* 이미지 버튼 스타일 */
+        .paging img {
+            border: none;
+            vertical-align: middle;
+        }
         .nocont { text-align: center; padding: 20px; border-bottom: 1px solid #ddd; }
     </style>
 </head>
@@ -35,7 +65,6 @@
         <p class="total">총 <span><c:out value="${paginationInfo.totalRecordCount}"/></span>건의 결과가 있습니다.</p>
     </div>
     <p class="addContent">
-        <%-- 수정 1: Controller의 새로운 URL 규칙에 맞게 경로 수정 --%>
         <a onclick="openPopup('<c:url value="/popup/state/contWriteItmState.do?groIdx=${searchVO.groIdx}"/>', 'addPopup');" class="edit">
             <span></span><span></span><span></span>
         </a>
@@ -60,12 +89,10 @@
                             <p class="num">
                                 <c:out value="${paginationInfo.totalRecordCount - (paginationInfo.currentPageNo-1)*paginationInfo.recordCountPerPage - status.index}"/>
                             </p>
-                            <%-- 수정 2: VO 필드명(stName)에 맞게 수정 --%>
                             <p class="tit"><c:out value="${item.stName}"/></p>
                             <p class="num"><c:out value="${item.empCnt}"/></p>
                             <p class="tit"><c:out value="${item.slNote}"/></p>
                             <p class="editDel">
-                                <%-- 수정 3: 수정/삭제 링크의 URL과 파라미터명(stIdx) 수정 --%>
                                 <a onclick="openPopup('<c:url value="/popup/state/contUpdateItmState.do?stIdx=${item.stIdx}"/>', 'editPopup');" class="edit">수정</a>
                                 <a onclick="openPopup('<c:url value="/popup/listDelete.do?id=eState_del&idx=${item.stIdx}"/>', 'delPopup');" class="del">삭제</a>
                             </p>
@@ -76,9 +103,16 @@
         </ul>
     </div>
     
-    <div class="paging">
-        <ui:pagination paginationInfo="${paginationInfo}" type="image" jsFunction="fn_egov_link_page"/>
-    </div>
+    <p class="paging">
+        <a href="javascript:fn_egov_link_page(1);" class="prev end"><img src='${ctx}/itman_static/_img/first.png' alt='맨처음'></a>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.currentPageNo > 1 ? paginationInfo.currentPageNo - 1 : 1});" class="prev"><img src='${ctx}/itman_static/_img/prev.png' alt='이전으로'></a>
+        
+        <c:forEach var="i" begin="${paginationInfo.firstPageNoOnPageList}" end="${paginationInfo.lastPageNoOnPageList}">
+            <a href="javascript:fn_egov_link_page(${i});" class="${i == paginationInfo.currentPageNo ? 'on' : ''}">${i}</a>
+        </c:forEach>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.currentPageNo < paginationInfo.totalPageCount ? paginationInfo.currentPageNo + 1 : paginationInfo.totalPageCount});" class="next"><img src='${ctx}/itman_static/_img/next.png' alt='다음으로'></a>
+        <a href="javascript:fn_egov_link_page(${paginationInfo.totalPageCount});" class="next end"><img src='${ctx}/itman_static/_img/last.png' alt='맨마지막'></a>
+    </p>
 </div>
 <jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
 <script>
