@@ -4,21 +4,10 @@
 <!-- 컨텍스트 경로 설정 -->
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<!-- 그룹 이미지가 없을 경우 기본 이미지로 설정 -->
-<c:choose>
-    <c:when test="${empty groupVO.groImg}">
-        <c:set var="imgSrc" value="${ctx}/itman_static/_img/groupImage/no_img.png" />
-    </c:when>
-    <c:otherwise>
-        <c:set var="imgSrc" value="${ctx}/upload/group/${groupVO.groImg}" />
-    </c:otherwise>
-</c:choose>
-
-
 <header>
     <div class="h_left">
         <p class="ham"><a href="#none"><span></span><span></span><span></span></a></p>
-        <h1><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=0"><img src="${imgSrc }" alt="그룹 로고" /></a></h1>
+        <h1><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=0"><img src="${ctx}/upload/group/${groupVO.groImg}" onerror="this.src='${ctx}/itman_static/_img/groupImage/no_img.png'" alt="그룹 로고" /></a></h1>
         <div class="tmn">
             <p class="m_tit"></p>
             <%-- 
