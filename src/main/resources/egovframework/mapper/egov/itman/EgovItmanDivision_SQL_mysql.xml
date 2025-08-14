@@ -15,14 +15,35 @@
 		WHERE
 			GRO_IDX = #{groIdx}
 			AND DEL_YN = 'N'
-		<if test="searchKeyword != null and searchKeyword != ''">
-			<if test="searchCondition == 'all' or searchCondition == 'name'">
+<!-- 		<if test="searchKeyword != null and searchKeyword != ''"> -->
+<!-- 			<if test="searchCondition == 'all' or searchCondition == 'name'"> -->
+<!-- 				AND DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%') -->
+<!-- 			</if> -->
+<!-- 			<if test="searchCondition == 'all' or searchCondition == 'code'"> -->
+<!-- 				OR DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%') -->
+<!-- 			</if> -->
+<!-- 		</if> -->
+		
+		
+			<if test="searchCondition != null and searchKeyword != null and searchKeyword != ''">
+		<choose>
+			<when test="searchCondition == 'name'">
 				AND DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
-			</if>
-			<if test="searchCondition == 'all' or searchCondition == 'code'">
-				OR DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
-			</if>
-		</if>
+			</when>
+			<when test="searchCondition == 'code'">
+				AND DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
+			</when>
+			<otherwise>
+				AND (
+					DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+					OR DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
+				)
+			</otherwise>
+		</choose>
+	</if>
+		
+		
+		
 		ORDER BY DIV_IDX DESC
 		LIMIT #{firstIndex}, #{recordCountPerPage}
 	</select>
@@ -35,14 +56,22 @@
 		WHERE
 			GRO_IDX = #{groIdx}
 			AND DEL_YN = 'N'
-		<if test="searchKeyword != null and searchKeyword != ''">
-			<if test="searchCondition == 'all' or searchCondition == 'name'">
+		<if test="searchCondition != null and searchKeyword != null and searchKeyword != ''">
+		<choose>
+			<when test="searchCondition == 'name'">
 				AND DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
-			</if>
-			<if test="searchCondition == 'all' or searchCondition == 'code'">
-				OR DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
-			</if>
-		</if>
+			</when>
+			<when test="searchCondition == 'code'">
+				AND DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
+			</when>
+			<otherwise>
+				AND (
+					DIV_NAME LIKE CONCAT('%', #{searchKeyword}, '%')
+					OR DIV_CODE LIKE CONCAT('%', #{searchKeyword}, '%')
+				)
+			</otherwise>
+		</choose>
+	</if>
 	</select>
 	<insert id="insertDivision" parameterType="egovframework.itman.division.service.EgovItmanDivisionVO">
     INSERT INTO ITM_DIVISION (
