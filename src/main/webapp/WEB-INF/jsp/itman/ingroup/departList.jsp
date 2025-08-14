@@ -93,7 +93,9 @@
                             <p class="pos"><c:out value="${division.divYn eq 'Y' ? '사용' : '사용안함'}"/></p>
                             <p class="editDel">
                                 <a onclick="openPopup('<c:url value="/popup/division/contWriteDivision.do?idx=${division.divIdx}"/>')" class="edit">수정</a>
-                                <a onclick="openPopup('<c:url value="/popup/contDivisionDel.do?div_idx=${division.divIdx}"/>')" class="del">삭제</a>
+<%--                                 <a onclick="openPopup('<c:url value="/popup/contDivisionDel.do?div_idx=${division.divIdx}"/>')" class="del">삭제</a> --%>
+<%--                                 <a onclick="window.open('../popup/listDelete.do?id=asset_cate_del&assCatIdx=${assetCategoryVO.assCatIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a> --%>
+                                <a onclick="window.open('../popup/listDelete.do?id=divDel&divIdx=${division.divIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
                             </p>
                         </li>
                     </c:forEach>
