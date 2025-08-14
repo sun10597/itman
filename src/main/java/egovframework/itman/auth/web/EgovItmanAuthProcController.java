@@ -186,6 +186,7 @@ public class EgovItmanAuthProcController {
 			
 			return "redirect:/user/sendEmailProc.do";
 		} else {
+			rdab.addFlashAttribute("errorMessage", "일치하는 회원이 없습니다.");
 			return "redirect:/user/findPass.do?error=1";
 		}
 	}
