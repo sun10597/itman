@@ -72,14 +72,14 @@
     </div>
     
     <p class="paging">
-        <a href="<c:url value='/ingroup/departList.do?pageIndex=1'/>" class="prev end"><img src='/itman_static/_img/first.png' alt='맨처음'></a>
-        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo > 1 ? paginationInfo.currentPageNo - 1 : 1}'/>" class="prev"><img src='/itman_static/_img/prev.png' alt='이전으로'></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=1'/>" class="prev end"><img src="<c:url value='/itman_static/_img/first.png'/>" alt="맨처음"></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo > 1 ? paginationInfo.currentPageNo - 1 : 1}'/>" class="prev"><img src="<c:url value='/itman_static/_img/prev.png'/>" alt="이전으로"></a>
         
         <c:forEach var="i" begin="${paginationInfo.firstPageNoOnPageList}" end="${paginationInfo.lastPageNoOnPageList}">
             <a href="<c:url value='/ingroup/departList.do?pageIndex=${i}'/>" class="${i == paginationInfo.currentPageNo ? 'on' : ''}">${i}</a>
         </c:forEach>
-        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo < paginationInfo.totalPageCount ? paginationInfo.currentPageNo + 1 : paginationInfo.totalPageCount}'/>" class="next"><img src='/itman_static/_img/next.png' alt='다음으로'></a>
-        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.totalPageCount}'/>" class="next end"><img src='/itman_static/_img/last.png' alt='맨마지막'></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.currentPageNo < paginationInfo.totalPageCount ? paginationInfo.currentPageNo + 1 : paginationInfo.totalPageCount}'/>" class="next"><img src="<c:url value='/itman_static/_img/next.png'/>" alt="다음으로"></a>
+        <a href="<c:url value='/ingroup/departList.do?pageIndex=${paginationInfo.totalPageCount}'/>" class="next end"><img src="<c:url value='/itman_static/_img/last.png'/>" alt="맨마지막"></a>
     </p>
     
 </div>
