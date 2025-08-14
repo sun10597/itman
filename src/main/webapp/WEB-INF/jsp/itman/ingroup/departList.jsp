@@ -54,7 +54,7 @@
                 <c:otherwise>
                     <c:forEach var="division" items="${resultList}" varStatus="status">
                         <li>
-                            <p class="num"><c:out value="${paginationInfo.totalRecordCount - (paginationInfo.currentPageNo-1)*paginationInfo.recordCountPerPage - status.index}"/></p>
+                            <p class="num"><c:out value="${status.index + 1}"/></p>
                             <p class="cod"><c:out value="${division.divCode}"/></p>
                             <p class="tit"><c:out value="${division.divName}"/></p>
                             <p class="pos"><c:out value="${division.divYn eq 'Y' ? '사용' : '사용안함'}"/></p>

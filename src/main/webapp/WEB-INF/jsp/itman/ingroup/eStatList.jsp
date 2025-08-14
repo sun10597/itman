@@ -53,7 +53,7 @@
                     <c:forEach var="item" items="${resultList}" varStatus="status">
                         <li>
                             <p class="num">
-                                <c:out value="${paginationInfo.totalRecordCount - (paginationInfo.currentPageNo-1)*paginationInfo.recordCountPerPage - status.index}"/>
+                                <c:out value="${status.index + 1}"/>
                             </p>
                             <p class="tit"><c:out value="${item.stName}"/></p>
                             <p class="num"><c:out value="${item.empCnt}"/></p>
