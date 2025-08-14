@@ -186,7 +186,7 @@
 
     <select id="selectEmploAssetList" parameterType="String" resultType="egovMap">
         SELECT
-            A.ASS_IDX, A.ASS_ULID, A.ASS_NAME, A.BUY_DATE,
+            A.ASS_IDX, A.ASS_ULID, A.ASS_NAME, A.BUY_DATE, A.IMAGE,
             B.ASS_CAT_NAME
         FROM
             ITM_ASSET A
