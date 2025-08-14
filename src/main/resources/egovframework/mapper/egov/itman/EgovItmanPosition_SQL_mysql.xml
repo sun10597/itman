@@ -31,16 +31,8 @@
     POS_NAME
   FROM ITM_POSITION
   <include refid="commonWhere"/>
-  <trim prefix="ORDER BY">
-    <choose>
-      <when test="orderby != null and orderby != ''">
-        ${orderby}
-      </when>
-      <otherwise>
-        POS_CODE ASC
-      </otherwise>
-    </choose>
-  </trim>
+  ORDER BY
+  	POS_IDX DESC
   LIMIT #{firstIndex}, #{recordCountPerPage}
 </select>
 

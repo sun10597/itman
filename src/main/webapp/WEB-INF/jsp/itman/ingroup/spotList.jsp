@@ -61,7 +61,8 @@
             <li>
                 <%-- No. 계산 로직: 전체 개수 - (페이지 인덱스 - 1) * 페이지당 개수 - 현재 인덱스 --%>
                 <p class="num">
-                    <c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage) - status.index}"/>
+                    <c:out value="${status.index + 1}"/>
+<%--                     <c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage) - status.index}"/> --%>
                 </p>
                 <p class="cod"><c:out value="${item.posCode}"/></p>
                 <p class="tit"><c:out value="${item.posName}"/></p>
