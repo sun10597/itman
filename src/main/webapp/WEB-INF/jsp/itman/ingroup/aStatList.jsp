@@ -3,10 +3,10 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<%@ include file="../_inc/title.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
 </head>
 <body>
-<%@ include file="../_inc/header.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 	<div id="contents">
 		<div class="tit_search">
 			<h2>자산 상태 관리</h2>
@@ -73,6 +73,6 @@
             	<img src='../itman_static/_img/last.png' alt='맨마지막'>
         	</a>
 		</div>
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>

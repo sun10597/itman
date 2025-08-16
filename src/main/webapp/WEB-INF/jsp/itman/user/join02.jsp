@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <%@ include file="../_inc/title.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>가입 정보 입력 및 인증</title>
     <script src="${pageContext.request.contextPath}/resources/js/jquery-3.3.1.min.js"></script>
 </head>
@@ -62,7 +62,7 @@
         </div>
     </div>
 
-    <%@ include file="../_inc/footer.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 
     <script type="text/javascript">
         $(document).ready(function(){

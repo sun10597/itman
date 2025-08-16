@@ -4,7 +4,7 @@
     <!doctype html>
 <html lang="ko">
  <head>
-  <%@ include file="../_inc/title.jsp" %>
+  <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
   <title>서비스 이용약관</title>
  </head>
 <body>

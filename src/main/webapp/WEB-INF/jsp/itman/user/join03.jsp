@@ -23,6 +23,6 @@
 			<p class="user_btn"><a href="login.do">로그인하기</a></p>
 		</div>
 	</div>
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>

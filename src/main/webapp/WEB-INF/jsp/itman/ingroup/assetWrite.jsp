@@ -7,10 +7,10 @@
 <!doctype html>
 <html lang="ko">
  <head>
- <%@ include file="../_inc/title.jsp" %>
+ <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
  </head>
 <body>
-<%@ include file="../_inc/header.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 	<div id="contents">
 		<div class="tit_search">
 			<h2>자산 관리</h2>
@@ -101,7 +101,7 @@
 
 	</form>
 	</div>
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 	
 	<c:if test="${!empty msg }">
 		<script>

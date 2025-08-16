@@ -6,10 +6,10 @@
 <!doctype html>
 <html lang="ko">
  <head>
- <%@ include file="../_inc/title.jsp" %>
+ <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
  </head>
 <body>
-<%@ include file="../_inc/header.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 	<div id="contents">
 		<form id="frmSubmit" method="get" action="assetList.do" >
 			<div class="tit_search">
@@ -127,7 +127,7 @@
 			</p>
 		</div>
 	</div>
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 	
 </body>
 <script>

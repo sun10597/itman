@@ -3,7 +3,7 @@
 <!doctype html>
 <html lang="ko">
  <head>
-<%@ include file="../_inc/title.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
  </head>
 <body>
 	<div id="contents">
@@ -46,7 +46,7 @@
         </form>
     </div>
 </div>
-<%@ include file="../_inc/footer.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 
 <script>
 function fn_submit(){

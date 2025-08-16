@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <%@ include file="../_inc/title.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <c:if test="${not empty msg}">
   		<script>
    			alert('${msg}');
@@ -29,7 +29,7 @@
 %>
 <input type="hidden" name="memIdx" value="${sessionScope.memIdx}">
 
-<%@ include file="../_inc/header.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
     <div id="contents">
         <div class="mypage_box">
             <h2>마이페이지</h2>
@@ -63,6 +63,6 @@
         </div>
     </div>
 
-    <%@ include file="../_inc/footer.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>

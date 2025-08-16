@@ -3,7 +3,7 @@
 <!doctype html>
 <html lang="ko">
  <head>
-<%@ include file="../_inc/title.jsp" %>
+<%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
  </head>
 <body>
 	<div id="contents">
@@ -23,6 +23,6 @@
 			<p class="mam_btn"><a href="findPass.do">비밀번호 찾기</a></p>
 		</div>
 	</div>
-	<%@ include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>
