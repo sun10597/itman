@@ -1,5 +1,7 @@
 package egovframework.itman.auth.web;
 
+import static egovframework.itman.cmm.util.EgovItmanCmsCommonUtil.alertMove;
+
 import java.text.SimpleDateFormat;
 
 import javax.servlet.http.HttpSession;
@@ -7,6 +9,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -121,7 +124,8 @@ public class EgovItmanAuthProcController {
 			@RequestParam String memMail,
 			@RequestParam String memPw,
 			HttpSession session,
-			RedirectAttributes rdab) {
+			Model model) {
+		
 		EgovItmanMemberVO vo = egovItmanLoginProcService.loginProc(memMail, memPw);
 		if(vo != null) {
 			session.setAttribute("memMail", vo.getMemMail());
@@ -130,13 +134,9 @@ public class EgovItmanAuthProcController {
 			session.setAttribute("memName", vo.getMemName());
 			return "redirect:/index.do";
 		} else {
-			rdab.addFlashAttribute("msg", "아이디 또는 패스워드가 일치하지 않습니다.");
-			return "redirect:/user/login.do";
+			return alertMove(model, "아이디 또는 패스워드가 일치하지 않습니다.", "/user/login.do");
 		}
-		
 	}
-	
-	
 	
 	@RequestMapping("/user/logoutProc.do")
 	public String logout(HttpSession session) {
