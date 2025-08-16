@@ -60,18 +60,18 @@
 			</ul>
 		</div>
 		<p class="paging">
-                <a href="./assetCategory.do?search?${param.search }&like=${param.like }&page=1" class="prev end">
+                <a href="./assetCategory.do?search=${param.search }&like=${param.like }&page=1" class="prev end">
                 	<img src='../itman_static/_img/first.png' alt='맨처음'>
                 </a>
-                <a href="./assetCategory.do?search?${param.search }&like=${param.like }&page=${page > 1 ? page - 1 : 1}" class="prev">
+                <a href="./assetCategory.do?search=${param.search }&like=${param.like }&page=${page > 1 ? page - 1 : 1}" class="prev">
                	 <img src='../itman_static/_img/prev.png' alt='이전으로'>
                 </a>
                 <c:forEach var="i" begin="1" end="${totalPage }" >
-                	<a href="./assetCategory.do?search?${param.search }&like=${param.like }&page=${i}" class="${i == page ? 'on' : ''}">${i }</a>
+                	<a href="./assetCategory.do?search=${param.search }&like=${param.like }&page=${i}" class="${i == page ? 'on' : ''}">${i }</a>
                 </c:forEach>
-                <a href="./assetCategory.do?search?${param.search }&like=${param.like }&page=${page < totalPage ? page + 1 : totalPage}" class="next">
+                <a href="./assetCategory.do?search=${param.search }&like=${param.like }&page=${page < totalPage ? page + 1 : totalPage}" class="next">
               	  <img src='../itman_static/_img/next.png' alt='다음으로'></a>
-                <a href="./assetCategory.do?search?${param.search }&like=${param.like }&page=${totalPage}" class="next end">
+                <a href="./assetCategory.do?search=${param.search }&like=${param.like }&page=${totalPage}" class="next end">
               	  <img src='../itman_static/_img/last.png' alt='맨마지막'>
                 </a>
             </p>

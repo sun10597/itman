@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.egovframe.rte.ptl.mvc.tags.ui.pagination.PaginationInfo;
@@ -69,6 +70,59 @@ public class EgovItmanAssetCategoryController {
 		model.addAttribute("count", count);
 		
 		return "itman/ingroup/assetCategory";
+	}
+	
+	@RequestMapping("ingroup/assetCategoryExcel.do")
+	public void assetCategoryExcel(
+			HttpServletResponse response,
+			HttpSession session,
+			@RequestParam(value="search", required=false, defaultValue="all") String search,
+			@RequestParam(value="like", required=false, defaultValue="") String like
+			) throws Exception {
+		
+		String groIdx = (String) session.getAttribute("groIdx");
+		
+		Map<String, Object> paramMap = new HashMap<>();
+		paramMap.put("groIdx", groIdx);
+		paramMap.put("search", search);
+		paramMap.put("like", like);
+		paramMap.put("page", 1);
+		paramMap.put("pageResult", 99999);
+		
+		List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(paramMap);
+		
+		// Set response headers
+		response.setContentType("application/vnd.ms-excel; charset=UTF-8");
+		response.setCharacterEncoding("UTF-8");
+		response.setHeader("Content-Disposition", "attachment;filename=assetCategory.xls");
+		
+		// Build HTML string
+		StringBuilder sb = new StringBuilder();
+		sb.append("<meta charset='utf-8'>");
+		sb.append("<table border='1'>");
+		sb.append("<thead>");
+		sb.append("<tr>");
+		sb.append("<th>코드</th>");
+		sb.append("<th>자산 분류명</th>");
+		sb.append("<th>비고</th>");
+		sb.append("</tr>");
+		sb.append("</thead>");
+		sb.append("<tbody>");
+		
+		for (EgovItmanAssetCategoryVO vo : assetCategoryList) {
+			sb.append("<tr>");
+			sb.append("<td>").append(vo.getAssCatCode()).append("</td>");
+			sb.append("<td>").append(vo.getAssCatName()).append("</td>");
+			sb.append("<td>").append(vo.getSlNote()).append("</td>");
+			sb.append("</tr>");
+		}
+		
+		sb.append("</tbody>");
+		sb.append("</table>");
+		
+		// Write HTML to response
+		byte[] bytes = sb.toString().getBytes("UTF-8");
+		response.getOutputStream().write(bytes);
 	}
 	
 	@RequestMapping("/popup/contWriteAssetCategory.do")
