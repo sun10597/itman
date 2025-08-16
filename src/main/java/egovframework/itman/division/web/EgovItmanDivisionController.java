@@ -13,8 +13,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
-import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
 import egovframework.itman.division.service.EgovItmanDivisionSearchVO;
 import egovframework.itman.division.service.EgovItmanDivisionService;
 import egovframework.itman.division.service.EgovItmanDivisionVO;
@@ -129,39 +127,6 @@ public class EgovItmanDivisionController {
         model.addAttribute("msg", "부서가 성공적으로 수정되었습니다!");
         return "itman/common/msgAlertReload";
     }
-    /*
-    @GetMapping("/popup/contDivisionDel.do")
-    public String showDeletePopup(@RequestParam("div_idx") String divIdx,
-                                   HttpSession session,
-                                   Model model) {
-        String memIdx = (String) session.getAttribute("memIdx"); // 통일
-        if (memIdx == null) {
-            return "redirect:/login.do";
-        }
-        // 삭제 대상 ID 전달
-        model.addAttribute("div_idx", divIdx);
-        return "itman/popup/contDivisionDel";
-    }
-
-    @PostMapping("/popup/division/deleteDivzisionProc.do")
-    public String deleteDivisionProc(@RequestParam("div_idx") String divIdx,
-                                     @RequestParam(value = "del_reason", required = false) String delReason,
-                                     HttpSession session,
-                                     Model model) throws Exception {
-        
-        String delIdx = (String) session.getAttribute("memIdx");
-        if (delIdx == null) {
-            delIdx = "0";
-        }
-        
-        EgovItmanDivisionVO divisionVO = new EgovItmanDivisionVO();
-        divisionVO.setDivIdx(divIdx);
-        divisionVO.setDelIdx(delIdx);
-        divisionVO.setDelReason(delReason);
-        egovItmanDivisionService.deleteDivision(divisionVO);
-        model.addAttribute("msg", "부서가 성공적으로 삭제되었습니다.");
-        return "itman/common/msgAlertReload";
-    }*/
     
   //삭제
   	@RequestMapping(value="popup/listDelete.do", params="id=divDel")

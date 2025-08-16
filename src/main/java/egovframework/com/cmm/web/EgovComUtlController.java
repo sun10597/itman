@@ -1,18 +1,12 @@
 package egovframework.com.cmm.web;
 
-import java.util.List;
-
-import javax.annotation.Resource;
 import javax.servlet.http.HttpSession;
 
-import org.egovframe.rte.fdl.property.EgovPropertyService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-import egovframework.com.cmm.EgovWebUtil;
 
 /**
  * 공통유틸리티성 작업을 위한 Controller 클래스

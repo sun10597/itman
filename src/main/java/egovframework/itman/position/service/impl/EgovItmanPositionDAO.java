@@ -2,8 +2,10 @@
 package egovframework.itman.position.service.impl;
 
 import java.util.List;
+
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
+
 import egovframework.itman.position.service.EgovItmanPositionSearchVO;
 import egovframework.itman.position.service.EgovItmanPositionVO;
 

@@ -63,14 +63,6 @@ public class EgovItmanStateController {
 // STA_YN가 뭐임???
 			//count해서 result > 1 == ('Y' => 'N' 아님 'N' => 'Y') ???
 			
-//			int result = egovItmanStateService.updateCount(egovItmanStateVO);
-//			if (result == 1) {
-//				
-//			} else if (result == 0){
-//				
-//			}
-			
-			
 			return "itman/ingroup/aStatList";
 		} else {
 			model.addAttribute("msg", "로그인 후 이용해주세요.");

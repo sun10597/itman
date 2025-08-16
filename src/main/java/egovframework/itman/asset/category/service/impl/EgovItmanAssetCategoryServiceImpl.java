@@ -9,8 +9,6 @@ import org.springframework.stereotype.Service;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryService;
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
-import egovframework.itman.asset.service.EgovItmanAssetVO;
-import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Service("egovItmanAssetCategoryService")
 public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategoryService{
@@ -50,9 +48,7 @@ public class EgovItmanAssetCategoryServiceImpl implements EgovItmanAssetCategory
 
 	@Override
 	public int deleteAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
-		System.out.println("EgovItmanAssetCategoryServiceImpl - deleteAssetCategory - VO: " + egovItmanAssetCategoryVO);
 		int result = egovItmanAssetCategoryDAO.deleteAssetCategory(egovItmanAssetCategoryVO);
-		System.out.println("EgovItmanAssetCategoryServiceImpl - deleteAssetCategory - result: " + result);
 		return result;
 	}
 

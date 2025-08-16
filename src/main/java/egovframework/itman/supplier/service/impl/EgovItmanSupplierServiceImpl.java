@@ -7,7 +7,6 @@ import javax.annotation.Resource;
 
 import org.springframework.stereotype.Service;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 

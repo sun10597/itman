@@ -7,8 +7,6 @@ import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
 import egovframework.itman.asset.category.service.EgovItmanAssetCategoryVO;
-import egovframework.itman.asset.service.EgovItmanAssetVO;
-import egovframework.itman.group.service.EgovItmanGroupVO;
 
 @Repository("egovItmanAssetCategoryDAO")
 public class EgovItmanAssetCategoryDAO extends EgovAbstractMapper{
@@ -38,9 +36,7 @@ public class EgovItmanAssetCategoryDAO extends EgovAbstractMapper{
 	}
 
 	public int deleteAssetCategory(EgovItmanAssetCategoryVO egovItmanAssetCategoryVO) {
-		System.out.println("EgovItmanAssetCategoryDAO - deleteAssetCategory - VO: " + egovItmanAssetCategoryVO);
 		int result = update("egovItmanAssetCategoryDAO.deleteAssetCategory", egovItmanAssetCategoryVO);
-		System.out.println("EgovItmanAssetCategoryDAO - deleteAssetCategory - result: " + result);
 		return result;
 	}
 	

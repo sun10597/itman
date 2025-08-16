@@ -60,15 +60,6 @@ public class EgovItmanAuthProcServiceImpl implements EgovItmanAuthProcService{
 			e.printStackTrace();
 		}
 			
-			
-//		SimpleMailMessage msg = new SimpleMailMessage();
-//	    msg.setTo(vo.getMemMail());
-//	    msg.setFrom("withsystem2012@gmail.com");
-//	    msg.setSubject("ITman " + mode + " 인증번호입니다.");
-//	    msg.setText("인증번호: " + num);
-//	    mailSender.send(msg);
-		
-		
 		return pvo;
 	}
 	

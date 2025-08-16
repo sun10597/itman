@@ -1,26 +1,20 @@
 package egovframework.itman.supplier.web;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 import javax.annotation.Resource;
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import egovframework.itman.group.service.EgovItmanGroupService;
 import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
-import egovframework.itman.member.web.EgovItmanIpUtil;
 import egovframework.itman.supplier.service.EgovItmanSupplierService;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
@@ -234,10 +228,8 @@ public class EgovItmanSupplierController {
 			) {
 		
 		String groIdx = (String) session.getAttribute("groIdx");
-//		egovItmanGroupVO.setGroIdx(groIdx);
 		
 		Map<String, Object> paramMap = new HashMap<>();
-//		paramMap.put("egovItmanGroupVO", egovItmanGroupVO);
 		
 		paramMap.put("groIdx", groIdx);
 		

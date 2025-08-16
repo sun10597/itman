@@ -119,37 +119,6 @@ public class EgovItmanAssetController {
 		}
 	}
 	
-// <<<<<<< HEAD
-// 	 @RequestMapping("ingroup/assetWrite.do")
-	    // public String assetsWrite(
-	    //         Model model,
-	    //         HttpSession session) throws Exception {
-
-	    //     String groIdx = (String) session.getAttribute("groIdx");
-
-	    //     // Use a single EgovItmanGroupVO for all services that expect it
-	    //     EgovItmanGroupVO egovItmanGroupVO = new EgovItmanGroupVO();
-	    //     egovItmanGroupVO.setGroIdx(groIdx);
-	    //     model.addAttribute("groIdx", groIdx);
-
-	    //     // Fetch Asset Category list
-	    //     List<EgovItmanAssetCategoryVO> assetCategoryList = egovItmanAssetCategoryService.selectAssetCategoryList(egovItmanGroupVO);
-	    //     model.addAttribute("assetCategoryList", assetCategoryList);
-
-	    //     // Fetch State list using the correct SearchVO
-	    //     EgovItmanEstateSearchVO stateSearchVO = new EgovItmanEstateSearchVO();
-	    //     stateSearchVO.setGroIdx(groIdx); // Set groIdx from session for the state search
-	    //     List<EgovItmanEstateVO> statelist = EgovItmanEstateService.selectStateList(stateSearchVO);
-	    //     model.addAttribute("statelist", statelist);
-
-	    //     // Fetch Supplier list
-	    //     List<EgovItmanSupplierVO> supplierList = egovItmanSupplierService.selectSupplierList(egovItmanGroupVO);
-	    //     model.addAttribute("supplierList", supplierList);
-
-	    //     return "itman/ingroup/assetWrite";
-	    // }
-	
-// =======
 	@RequestMapping("ingroup/assetWrite.do")
 	public String assetsWrite(
 			Model model,
@@ -180,7 +149,6 @@ public class EgovItmanAssetController {
 			return "itman/user/login";
 		}
 	}
-// >>>>>>> 3037e4d20b7a85cb5465a63b58f8c2c9da2fe6d7
 	
 	@RequestMapping("ingroup/igProcess/assetWriteProc.do")
 	public String assetWriteProc(
@@ -232,12 +200,6 @@ public class EgovItmanAssetController {
 			redirectAttributes.addFlashAttribute("msg", "자산 추가가 취소되었습니다.");
 		}
 		redirectAttributes.addAttribute("groIdx", groIdx);
-		
-//		EgovItmanAssetVO resultAssetVO = egovItmanAssetService.selectAsset(regIdx) 
-//		
-//		egovItmanAssetLogVO.setEgovItmanAssetVO(resultAssetVO);
-//		
-//		egovItmanAssetLogService.insertLog(egovItmanAssetLogVO);
 		
 		return "redirect:/ingroup/assetList.do";
 	}

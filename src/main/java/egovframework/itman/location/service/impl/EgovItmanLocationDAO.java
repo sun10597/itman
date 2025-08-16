@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 
 // import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationVO;
-import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Repository("egovItmanLocationDAO")
 public class EgovItmanLocationDAO extends EgovAbstractMapper{

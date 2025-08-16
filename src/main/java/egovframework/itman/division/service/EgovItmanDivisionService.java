@@ -3,8 +3,6 @@ package egovframework.itman.division.service;
 import java.util.List;
 import java.util.Map;
 
-import egovframework.itman.employee.service.EgovItmanEmployeeVO;
-
 public interface EgovItmanDivisionService {
 
     List<EgovItmanDivisionVO> selectDepartList(EgovItmanDivisionSearchVO searchVO) throws Exception;

@@ -1,9 +1,9 @@
 package egovframework.itman.employee.service;
 
 import java.util.List;
+import java.util.Map;
 
 import egovframework.itman.division.service.EgovItmanDivisionVO;
-import java.util.Map;
 import egovframework.itman.group.service.EgovItmanGroupVO; // import 추가
 
 public interface EgovItmanEmployeeService {

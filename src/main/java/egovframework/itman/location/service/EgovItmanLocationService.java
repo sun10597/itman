@@ -3,9 +3,6 @@ package egovframework.itman.location.service;
 import java.util.List;
 import java.util.Map;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
-import egovframework.itman.supplier.service.EgovItmanSupplierVO;
-
 public interface EgovItmanLocationService {
 
 	List<EgovItmanLocationVO> selectLocationList(EgovItmanLocationVO searchVO);

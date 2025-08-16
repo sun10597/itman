@@ -33,29 +33,6 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
 		return egovItmanEmployeeDAO.selectEmploListTotCnt(searchVO);
 	}
 
-//	@Override
-//	public void insertDivision(EgovItmanEmployeeDivisionVO divisionVO) throws Exception {
-//
-//		egovItmanEmployeeDAO.insertDivision(divisionVO);
-//	}
-//	@Override
-//	public void insertPosition(EgovItmanEmployeePositionVO positionVO) throws Exception {
-//		egovItmanEmployeeDAO.insertPosition(positionVO);
-//	}
-//	@Override
-//	public void insertState(EgovItmanEmployeeStateVO stateVO) throws Exception {
-//		egovItmanEmployeeDAO.insertState(stateVO);
-//	}
-//	@Override
-//	public List<?> selectDivisionList(String groIdx) throws Exception {
-//		return egovItmanEmployeeDAO.selectDivisionList(groIdx);
-//	}
-//
-//	@Override
-//	public List<?> selectPositionList(String groIdx) throws Exception {
-//		return egovItmanEmployeeDAO.selectPositionList(groIdx);
-//	}
-
     // group 기능이 정상 동작하기 위해 필요한 메서드입니다.
     @Override
     public int countEmployeeInGroup(EgovItmanGroupVO groupVO) { // throws Exception 삭제
@@ -102,12 +79,6 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
     public void insertEmplo(EgovItmanEmployeeVO emploVO) throws Exception {
         egovItmanEmployeeDAO.insertEmplo(emploVO);
     }
-
-//	@Override
-//	public int countEmployeeInGroup(EgovItmanGroupVO groupVO) {
-//		// TODO Auto-generated method stub
-//		return 0;
-//	}
 
 	@Override
 	public List<EgovItmanEmployeeVO> selectEmployeeList(EgovItmanGroupVO egovItmanGroupVO) {

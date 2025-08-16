@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 // import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
-import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Service("egovItmanLocationService")
 public class EgovItmanLocationServiceImpl extends EgovAbstractServiceImpl implements EgovItmanLocationService{

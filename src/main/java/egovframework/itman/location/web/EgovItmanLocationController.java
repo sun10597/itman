@@ -18,7 +18,6 @@ import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.location.service.EgovItmanLocationService;
 import egovframework.itman.location.service.EgovItmanLocationVO;
 import egovframework.itman.member.service.EgovItmanMemberVO;
-import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Controller
 public class EgovItmanLocationController {

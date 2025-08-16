@@ -8,7 +8,6 @@ import javax.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import egovframework.itman.Estate.service.EgovItmanEstateVO;
 import egovframework.itman.asset.log.service.EgovItmanAssetLogVO;

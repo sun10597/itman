@@ -6,7 +6,6 @@ import java.util.Map;
 import org.egovframe.rte.psl.dataaccess.EgovAbstractMapper;
 import org.springframework.stereotype.Repository;
 
-import egovframework.itman.group.service.EgovItmanGroupVO;
 import egovframework.itman.supplier.service.EgovItmanSupplierVO;
 
 @Repository("egovItmanSupplierDAO")

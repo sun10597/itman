@@ -270,14 +270,6 @@ public class EgovItmanAssetVO {
 		this.firstIndex = firstIndex;
 	}
 
-//	public int getLastIndex() {
-//		return lastIndex;
-//	}
-//
-//	public void setLastIndex(int lastIndex) {
-//		this.lastIndex = lastIndex;
-//	}
-
 	public int getTotalRecordCount() {
 		return totalRecordCount;
 	}
