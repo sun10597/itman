@@ -40,7 +40,7 @@
             </form>
 		</div>
 	</div>
-	<%@include file="../_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 <script>
     function fn_submit() {

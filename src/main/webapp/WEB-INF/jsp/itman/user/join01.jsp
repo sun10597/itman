@@ -10,8 +10,8 @@
 <body>
 	<div id="contents">
 		<div class="user_box join">
-			<p class="tit"><a href="${pageContext.request.contextPath}/index.do">
-          <img src="${pageContext.request.contextPath}/itman_static/_img/itman_logo.png" alt="아이티맨"/>
+			<p class="tit"><a href="<c:url value='<c:url value=''/>'/>">
+          <img src="<c:url value='/itman_static/_img/itman_logo.png'/>" alt="아이티맨"/>
         </a></p>
 			<ul class="step">
 				<li class="on"><span>1</span>서비스 이용약관</li>
