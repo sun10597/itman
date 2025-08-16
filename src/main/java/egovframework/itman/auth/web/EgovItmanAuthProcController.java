@@ -33,7 +33,8 @@ public class EgovItmanAuthProcController {
 			@RequestParam(value="userphone1", required=false) String p1,
             @RequestParam(value="userphone2", required=false) String p2,
             @RequestParam(value="userphone3", required=false) String p3,
-            Model model, HttpSession session) {
+            RedirectAttributes redirectAttributes,
+            HttpSession session) {
 		
 		// 번호 등록
 	    if (vo.getMemTel()==null || vo.getMemTel().isEmpty()) {
@@ -43,13 +44,13 @@ public class EgovItmanAuthProcController {
         // 1) 이메일 중복 체크
 	    if ("회원가입".equals(mode)) {
 	        if (egovItmanLoginProcService.isEmailExists(vo.getMemMail())) {
-	            model.addAttribute("errorMessage", "중복된 이메일입니다.");
-	            return "itman/user/join02";
+	        	redirectAttributes.addFlashAttribute("errorMessage", "중복된 이메일입니다.");
+	            return "redirect:/user/join02.do";
 	        }
 	    } else if ("비밀번호찾기".equals(mode)) {
 	        if (!egovItmanLoginProcService.isEmailExists(vo.getMemMail())) {
-	        	model.addAttribute("errorMessage", "해당 이메일로 등록된 회원이 없습니다.");
-	            return "redirect:/user/findPass.do?error=1";
+	        	redirectAttributes.addFlashAttribute("errorMessage", "해당 이메일로 등록된 회원이 없습니다.");
+	        	return "redirect:/user/findPass.do?error=1";
 	        }
 	    }
 
@@ -57,11 +58,11 @@ public class EgovItmanAuthProcController {
         EgovitmanEmailCodeVO procVO = egovItmanLoginProcService.sendEmailCode(vo, mode);
 
         // 3) 뷰로 넘길 모델
-        model.addAttribute("userVO",  vo);
-        model.addAttribute("procVO",  procVO);   // ecNum, ecMode, regDate 포함
-        model.addAttribute("mode",    mode);
+        redirectAttributes.addFlashAttribute("userVO",  vo);
+        redirectAttributes.addFlashAttribute("procVO",  procVO);   // ecNum, ecMode, regDate 포함
+        redirectAttributes.addFlashAttribute("mode",    mode);
         
-        return "itman/user/certPass";
+        return "redirect:/user/certPass.do";
 	}
 	
 	@PostMapping("/user/idCheck.do")
