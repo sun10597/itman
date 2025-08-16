@@ -54,8 +54,8 @@ public class EgovItmanGroupController {
 			EgovItmanGroupVO egovItmanGroupVO,
 			HttpSession session
 			) {
-
 		session.setAttribute("groIdx", groIdx);
+		session.setAttribute("pageNumDepth01", id);
 		
 		if ("0".equals(id)) {
 

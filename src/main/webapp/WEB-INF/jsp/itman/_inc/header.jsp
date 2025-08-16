@@ -18,10 +18,10 @@
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=4" class="${pageNumDepth01 == 4 ? 'on' : ''}">직위 관리<span>${groupVO.positionCount}</span></a></li>
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=5" class="${pageNumDepth01 == 5 ? 'on' : ''}">구매처 관리<span>${groupVO.supplierCount}</span></a></li>
                 <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=6" class="${pageNumDepth01 == 6 ? 'on' : ''}">위치 관리<span>${groupVO.locationCount}</span></a></li>
-                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=7" class="${pageNumDepth01 == 11 ? 'on' : ''}">자산 분류 관리<span>${groupVO.assetCategoryCount}</span></a></li>
-                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=8" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 상태 관리<span>${groupVO.stateCount}</span></a></li>
-                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=9" class="${pageNumDepth01 == 8 ? 'on' : ''}">직원 상태 관리<span>${groupVO.empStateCount}</span></a></li>
-                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=10" class="${pageNumDepth01 == 9 ? 'on' : ''}">자산 히스토리</a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=7" class="${pageNumDepth01 == 7 ? 'on' : ''}">자산 분류 관리<span>${groupVO.assetCategoryCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=8" class="${pageNumDepth01 == 8 ? 'on' : ''}">자산 상태 관리<span>${groupVO.stateCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=9" class="${pageNumDepth01 == 9 ? 'on' : ''}">직원 상태 관리<span>${groupVO.empStateCount}</span></a></li>
+                <li><a href="${ctx}/groupProc.do?groIdx=${groIdx}&id=10" class="${pageNumDepth01 == 10 ? 'on' : ''}">자산 히스토리</a></li>
             </ul>
         </div>
     </div>
