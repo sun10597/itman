@@ -180,8 +180,6 @@ public class EgovItmanAssetCategoryController {
 	    
 		int result = egovItmanAssetCategoryService.deleteAssetCategory(egovItmanAssetCategoryVO);
 
-		System.out.println("assetCategoryListDeleteProc - result from service: " + result);
-		
 		if (result == 1) {
 			model.addAttribute("msg", "삭제되었습니다.");
 		} else if (result == 0){

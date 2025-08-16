@@ -50,7 +50,6 @@ public class EgovItmanEmployeeServiceImpl extends EgovAbstractServiceImpl implem
     }
     @Override
     public void insertDivision(EgovItmanDivisionVO divisionVO) throws Exception {
-    	 System.out.println("--- ServiceImpl ---");
         egovItmanEmployeeDAO.insertDivision(divisionVO);
     }
     @Override

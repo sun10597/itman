@@ -39,7 +39,6 @@ function formSubmit(){
     document.getElementById('form').submit();
 }
 
-console.log("assIdx" + ${assetVO.assIdx})
 </script>
 </body>
 </html>
