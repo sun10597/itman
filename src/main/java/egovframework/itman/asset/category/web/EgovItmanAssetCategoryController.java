@@ -146,7 +146,7 @@ public class EgovItmanAssetCategoryController {
 	}
 	
 	//삭제
-	@RequestMapping(value="popup/listDelete.do", params="id=asset_cate_del")
+	@RequestMapping(value="popup/listDelete.do", params="id=assetCateDel")
 	public String assetCategoryListDelete(
 			@RequestParam(value="id", required=false) String id,
 			@RequestParam("assCatIdx") String assCatIdx,
@@ -161,7 +161,7 @@ public class EgovItmanAssetCategoryController {
 	}
 	
 	//삭제Proc
-	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=asset_cate_del")
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=assetCateDel")
 	public String assetCategoryListDeleteProc(
 			@RequestParam("id") String id,
 			@RequestParam("idx") String assCatIdx,
@@ -172,7 +172,7 @@ public class EgovItmanAssetCategoryController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
 		
-		if("asset_cate_del".equals(id)){
+		if("assetCateDel".equals(id)){
 		egovItmanAssetCategoryVO.setDelIdx(memIdx);
 		egovItmanAssetCategoryVO.setGroIdx(groIdx);
 		egovItmanAssetCategoryVO.setAssCatIdx(assCatIdx);

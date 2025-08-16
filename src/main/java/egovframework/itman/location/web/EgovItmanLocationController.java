@@ -168,7 +168,7 @@ public class EgovItmanLocationController {
 	}
 	
 	//삭제
-	@RequestMapping(value="popup/listDelete.do", params="id=loc_del")
+	@RequestMapping(value="popup/listDelete.do", params="id=locDel")
 	public String locListDelete(
 			@RequestParam(value="id", required=false) String id,
 			@RequestParam("idx") String idx,
@@ -183,7 +183,7 @@ public class EgovItmanLocationController {
 	}
 	
 	//삭제Proc
-	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=loc_del")
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=locDel")
 	public String locListDeleteProc(
 			@RequestParam("id") String id,
 			@RequestParam("idx") String idx,
@@ -194,7 +194,7 @@ public class EgovItmanLocationController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
 		
-		if("loc_del".equals(id)){
+		if("locDel".equals(id)){
 			egovItmanLocatsionVO.setDelIdx(memIdx);
 			egovItmanLocatsionVO.setGroIdx(groIdx);
 			egovItmanLocatsionVO.setLocIdx(idx);

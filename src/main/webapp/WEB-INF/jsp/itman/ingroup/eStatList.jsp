@@ -60,7 +60,7 @@
                             <p class="tit"><c:out value="${item.slNote}"/></p>
                             <p class="editDel">
                                 <a onclick="openPopup('<c:url value="/popup/state/contUpdateItmState.do?stIdx=${item.stIdx}"/>', 'editPopup');" class="edit">수정</a>
-                                <a onclick="openPopup('<c:url value="/popup/listDelete.do?id=eState_del&idx=${item.stIdx}"/>', 'delPopup');" class="del">삭제</a>
+                                <a onclick="openPopup('<c:url value="/popup/listDelete.do?id=eStateDel&idx=${item.stIdx}"/>', 'delPopup');" class="del">삭제</a>
                             </p>
                         </li>
                     </c:forEach>

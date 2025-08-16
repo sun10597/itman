@@ -44,7 +44,7 @@
                     	<p class="num">${row.locCode}</p>
         				<p class="tit">${row.locName}</p>
                         <p class="editDel">
-							<a onclick="window.open('../popup/contEditItmLocation.do?idx=${row.locIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=loc_del&idx=${row.locIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+							<a onclick="window.open('../popup/contEditItmLocation.do?idx=${row.locIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=locDel&idx=${row.locIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
 						</p>
                     </li>
                 </c:forEach>

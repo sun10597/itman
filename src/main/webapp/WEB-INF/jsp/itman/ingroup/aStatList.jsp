@@ -47,7 +47,7 @@
                     	<p class="num">${row.staCnt}</p>
                     	<p class="tit">${row.staNote}</p>
 						<p class="editDel">
-							<a onclick="window.open('../popup/contWrite.do?idx=${row.staIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/contDel.do?id=sta_del&idx=${row.staIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+							<a onclick="window.open('../popup/contWrite.do?idx=${row.staIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/contDel.do?id=staDel&idx=${row.staIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
 						</p>
 					</li>				
 				</c:forEach>

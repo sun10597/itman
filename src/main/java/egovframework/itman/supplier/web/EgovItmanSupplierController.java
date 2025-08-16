@@ -169,7 +169,7 @@ public class EgovItmanSupplierController {
 	}
 	
 	//삭제
-	@RequestMapping(value="popup/listDelete.do", params="id=buy_del")
+	@RequestMapping(value="popup/listDelete.do", params="id=buyDel")
 	public String buyListDelete(
 			@RequestParam(value="id", required=false) String id,
 			@RequestParam("idx") String idx,
@@ -184,7 +184,7 @@ public class EgovItmanSupplierController {
 	}
 	
 	//삭제Proc
-	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=buy_del")
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=buyDel")
 	public String listDeleteProc(
 			@RequestParam("id") String id,
 			@RequestParam("idx") String idx,
@@ -195,7 +195,7 @@ public class EgovItmanSupplierController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
 		
-		if("buy_del".equals(id)){
+		if("buyDel".equals(id)){
 		egovItmanSupplierVO.setDelIdx(memIdx);
 		egovItmanSupplierVO.setGroIdx(groIdx);
 		egovItmanSupplierVO.setSupIdx(idx);

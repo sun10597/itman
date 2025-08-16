@@ -50,7 +50,7 @@
                         <p class="tit">${assetCategoryVO.assCatName }</p>
                         <p class="tit">${empty assetCategoryVO.slNote ? '-' : assetCategoryVO.slNote}</p>
                         <p class="editDel">
-							<a onclick="window.open('../popup/contEditAssetCategory.do?assCatIdx=${assetCategoryVO.assCatIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=asset_cate_del&assCatIdx=${assetCategoryVO.assCatIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
+							<a onclick="window.open('../popup/contEditAssetCategory.do?assCatIdx=${assetCategoryVO.assCatIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="edit">수정</a><a onclick="window.open('../popup/listDelete.do?id=assetCateDel&assCatIdx=${assetCategoryVO.assCatIdx}', 'EditPopUp', 'width=500, height=500, status=no,toolbar=no,scrollbars=no')" class="del">삭제</a>
 						</p>
                     </li>
                 </c:forEach>

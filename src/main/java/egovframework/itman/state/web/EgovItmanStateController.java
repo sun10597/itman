@@ -153,7 +153,7 @@ public class EgovItmanStateController {
 	}
 	
 	//삭제
-	@RequestMapping(value="popup/contDel.do", params="id=sta_del")
+	@RequestMapping(value="popup/contDel.do", params="id=staDel")
 	public String staListDelete(
 			@RequestParam(value="id", required=false) String id,
 			@RequestParam("idx") String idx,
@@ -168,7 +168,7 @@ public class EgovItmanStateController {
 	}
 	
 	//삭ㅈ제Proc
-	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=sta_del")
+	@RequestMapping(value="pp_process/listDeleteProc.do", params="id=staDel")
 	public String staListDeleteProc(
 			@RequestParam("id") String id,
 			@RequestParam("idx") String idx,
@@ -179,7 +179,7 @@ public class EgovItmanStateController {
 		String groIdx = (String) session.getAttribute("groIdx");
 		String memIdx = (String) session.getAttribute("memIdx");
 		
-		if("sta_del".equals(id)){
+		if("staDel".equals(id)){
 			egovItmanStateVO.setDelIdx(memIdx);
 			egovItmanStateVO.setGroIdx(groIdx);
 			egovItmanStateVO.setStaIdx(idx);

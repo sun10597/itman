@@ -120,7 +120,7 @@ public class EgovItmanEstateController {
     /**
      * GET: 삭제 확인 팝업을 보여줍니다.
      */
-    @RequestMapping(value="popup/listDelete.do", params="id=eState_del")
+    @RequestMapping(value="popup/listDelete.do", params="id=eStateDel")
     public String contDeleteItmStateForm(
     		@RequestParam(value="id", required=false) String id,
 			@RequestParam("idx") String idx,
@@ -133,7 +133,7 @@ public class EgovItmanEstateController {
     /**
      * POST: 직원 상태 삭제를 처리합니다.
      */
-    @RequestMapping(value = "/pp_process/listDeleteProc.do", params="id=eState_del")
+    @RequestMapping(value = "/pp_process/listDeleteProc.do", params="id=eStateDel")
     public String deleteEstateProc(
     		@RequestParam("id") String id,
 			@RequestParam("idx") String idx,
