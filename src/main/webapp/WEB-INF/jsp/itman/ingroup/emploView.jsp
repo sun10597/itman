@@ -17,7 +17,7 @@
     </div>
 
     <p class="delContent">
-        <a onclick="window.open('<c:url value='/popup/employee/emploDel.do?emp_idx=${emploVO.empIdx}'/>', '삭제팝업', 'width=500, height=300')" href="#none">
+        <a onclick="window.open('<c:url value='/popup/employee/emploDel.do?empIdx=${emploVO.empIdx}'/>', '삭제팝업', 'width=500, height=300')" href="#none">
             <img src="<c:url value='../itman_static/_img/del_view.png'/>" alt="삭제">
         </a>
     </p>
@@ -27,49 +27,49 @@
             <p class="tit v02">사번</p>
             <p class="cont"><c:out value="${emploVO.empNum}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploNumInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploNumInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">이름</p>
             <p class="cont"><c:out value="${emploVO.empName}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploNameInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploNameInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">이메일</p>
             <p class="cont"><c:out value="${fn:length(emploVO.empMail) gt 0 ? emploVO.empMail : '-'}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploMailInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploMailInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">휴대폰</p>
             <p class="cont"><c:out value="${fn:length(emploVO.empTel) gt 0 ? emploVO.empTel : '-'}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploTelInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploTelInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">부서</p>
             <p class="cont"><c:out value="${emploVO.divName}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploDivisionInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploDivisionInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">직위</p>
             <p class="cont"><c:out value="${emploVO.posName}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploPosInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploPosInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
         <li>
             <p class="tit v02">상태</p>
             <p class="cont"><c:out value="${emploVO.empStName}"/></p>
             <p class="edit">
-                <a onclick="window.open('<c:url value='/popup/employee/emploStateInfoEdit.do?emp_idx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
+                <a onclick="window.open('<c:url value='/popup/employee/emploStateInfoEdit.do?empIdx=${emploVO.empIdx}'/>', '수정팝업', 'width=500, height=335')" href="#none" class="edit">수정</a>
             </p>
         </li>
     </ul>
@@ -91,17 +91,9 @@
                 </c:when>
                 <c:otherwise>
                     <c:forEach var="asset" items="${assetList}">
-           	        	<c:choose>
-					    	<c:when test="${empty asset.image}">
-					        	<c:set var="imgSrc" value="${ctx}/itman_static/_img/noimg.png" />
-					    	</c:when>
-					    	<c:otherwise>
-					        	<c:set var="imgSrc" value="${ctx}/upload/asset/${asset.image}" />
-					    	</c:otherwise>
-						</c:choose>
                         <li onclick="location.href='<c:url value="/ingroup/assetView.do?assIdx=${asset.assIdx}"/>'">
                             <p class="img">
-                                <span><img src="<c:url value="${imgSrc}"/>" alt="자산이미지 썸네일"/></span>
+                                <span><img src="<c:url value='${ctx}/upload/asset/${asset.image}'/>" onerror=this.src="<c:url value='/itman_static/_img/noimg.png'/>" alt="자산이미지 썸네일"/></span>
                             </p>
                             <p class="num"><c:out value="${asset.assUlid}"/></p>
                             <p class="tit"><c:out value="${asset.assName}"/></p>

@@ -230,7 +230,7 @@ public class EgovItmanEmployeeController {
 	// 직원 사번 변경 팝업 폼 이동 (GET)
 	// ========================================
 	@RequestMapping(value = "/popup/employee/emploNumInfoEdit.do", method = RequestMethod.GET)
-	public String emploNumInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	public String emploNumInfoEditForm(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
 	    // ...
 	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
 	    model.addAttribute("emploVO", emploVO);
@@ -249,7 +249,7 @@ public class EgovItmanEmployeeController {
 	    return "itman/common/msgAlertReload"; // 팝업창을 닫고 부모창을 새로고침하는 공통 JSP
 	}
 	@RequestMapping(value = "/popup/employee/emploNameInfoEdit.do", method = RequestMethod.GET)
-	public String emploNameInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	public String emploNameInfoEditForm(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
 	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
 	    model.addAttribute("emploVO", emploVO);
 	    return "itman/popup/employee/emploNameInfoEdit";
@@ -264,7 +264,7 @@ public class EgovItmanEmployeeController {
 	    
 	}
 	@RequestMapping(value = "/popup/employee/emploMailInfoEdit.do", method = RequestMethod.GET)
-	public String emploMailInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+	public String emploMailInfoEditForm(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
 	    EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx); 
 	    model.addAttribute("emploVO", emploVO);
 	    return "itman/popup/employee/emploMailInfoEdit";
@@ -281,7 +281,7 @@ public class EgovItmanEmployeeController {
     // 직원 휴대폰 변경 팝업 폼 이동 (GET)
     // ========================================
     @RequestMapping(value = "/popup/employee/emploTelInfoEdit.do", method = RequestMethod.GET)
-    public String emploTelInfoEditForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+    public String emploTelInfoEditForm(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
         EgovItmanEmployeeVO emploVO = egovItmanEmployeeService.selectEmploView(empIdx);
         model.addAttribute("emploVO", emploVO);
         return "itman/popup/employee/emploTelInfoEdit";
@@ -302,7 +302,7 @@ public class EgovItmanEmployeeController {
     // 직원 부서 변경 팝업 폼 이동 (GET)
     // ========================================
     @RequestMapping(value = "/popup/employee/emploDivisionInfoEdit.do", method = RequestMethod.GET)
-    public String emploDivisionInfoEditForm(@RequestParam("emp_idx") String empIdx, HttpSession session, Model model) throws Exception {
+    public String emploDivisionInfoEditForm(@RequestParam("empIdx") String empIdx, HttpSession session, Model model) throws Exception {
         String groIdx = (String) session.getAttribute("groIdx");
         
         List<?> divisionList = egovItmanDivisionService.selectDivisionList(groIdx);
@@ -343,7 +343,7 @@ public class EgovItmanEmployeeController {
     // 직원 직위 변경 팝업 폼 이동 (GET)
     // ========================================
     @RequestMapping(value = "/popup/employee/emploPosInfoEdit.do", method = RequestMethod.GET)
-    public String emploPosInfoEditForm(@RequestParam("emp_idx") String empIdx, HttpSession session, Model model) throws Exception {
+    public String emploPosInfoEditForm(@RequestParam("empIdx") String empIdx, HttpSession session, Model model) throws Exception {
         String groIdx = (String) session.getAttribute("groIdx");
         List<?> positionList = egovItmanEmployeeService.selectPositionList(groIdx);
         EgovItmanEmployeeVO emploVO = new EgovItmanEmployeeVO();
@@ -369,7 +369,7 @@ public class EgovItmanEmployeeController {
     // 직원 상태 변경 팝업 폼 이동 (GET)
     // ========================================
     @RequestMapping(value = "/popup/employee/emploStateInfoEdit.do", method = RequestMethod.GET)
-    public String emploStateInfoEditForm(@RequestParam("emp_idx") String empIdx, HttpSession session, Model model) throws Exception {
+    public String emploStateInfoEditForm(@RequestParam("empIdx") String empIdx, HttpSession session, Model model) throws Exception {
         String groIdx = (String) session.getAttribute("groIdx");
         List<?> stateList = egovItmanEmployeeService.selectStateList(groIdx);
         EgovItmanEmployeeVO emploVO = new EgovItmanEmployeeVO();
@@ -395,7 +395,7 @@ public class EgovItmanEmployeeController {
     // 직원 삭제
     // ========================================
     @RequestMapping(value = "/popup/employee/emploDel.do", method = RequestMethod.GET)
-    public String emploDeleteForm(@RequestParam("emp_idx") String empIdx, Model model) throws Exception {
+    public String emploDeleteForm(@RequestParam("empIdx") String empIdx, Model model) throws Exception {
         EgovItmanEmployeeVO emploVO = new EgovItmanEmployeeVO();
         emploVO.setEmpIdx(empIdx);
         model.addAttribute("emploVO", emploVO);
