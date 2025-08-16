@@ -10,7 +10,7 @@
 <body>
 	<div id="contents">
 		<div class="user_box join">
-			<p class="tit"><a href="<c:url value='<c:url value=''/>'/>">
+			<p class="tit"><a href="<c:url value='/index.do'/>">
           <img src="<c:url value='/itman_static/_img/itman_logo.png'/>" alt="아이티맨"/>
         </a></p>
 			<ul class="step">
@@ -61,7 +61,7 @@
 							이 경우 회사는 회원에게 위 탁을 받는 자와 업무의 내용을 사전에 알리고 동의를 받습니다. 위탁을 받는 자 또는 업무의 내용이 변경될 경우에도 같습니다. 회사는 정보통신서비스의 제공에 관한 계약을 이행하고 회원의 편의 증진 등 을 위하여 추가적인 처리 위탁이 필요한 경우에는 고지 및 동의 절차를 거치 지 않을 수 있습니다.</p>
 						
 						</div>
-						<p><input type="checkbox" name="ag01" id="ag01" onclick='checkSelectAll(this)'/><label for="ag01">동의합니다</label></p>
+						<p><input type="checkbox" name="ag01" id="ag01" onclick='unCheckAll(this)'/><label for="ag01">동의합니다</label></p>
 					</div>
 				</li>
 				<li>
@@ -213,7 +213,7 @@
 							<p class="prv_sub">1. 불법촬영물 등을 유통할 경우 전기통신사업법 제22조의5제1항에 따른 삭제, 접근 제한 등 유통방지에 필요한 조치가 취해지며, 관련 법률에 따라 처벌을 받을 수 있습니다.<p>
 							<p class="prv_sub top">2. 불법촬영물, 허위영상물, 아동∙청소년 성착취물 등 불법촬영물로 의심되는 게시물을 발견하셨을 경우, 유해정보신고센터에 신고해주시기 바랍니다.</p>
 						</div>
-						<p><input type="checkbox" name="ag02" id="ag02" onclick='checkSelectAll(this)'/><label for="ag02">동의합니다</label></p>
+						<p><input type="checkbox" name="ag02" id="ag02" onclick='unCheckAll(this)'/><label for="ag02">동의합니다</label></p>
 					</div>
 				</li>
 			</ul>
@@ -221,43 +221,40 @@
 			<p class="user_btn"><a href="javascript:fn_submit();">다음</a></p>
 		</div>
 	</div>
-	  <%@include file="../_inc/footer.jsp" %>
+	  <%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
-<script language="javascript">
-
-function checkSelectAll(checkbox)  {
-  const selectall 
-    = document.querySelector('input[name="selectall"]');
-  
-  if(checkbox.checked === false)  {
-    selectall.checked = false;
-  }
-}
-
-function selectAll(selectAll)  {
-  const checkboxes1
-       = document.getElementsByName('ag01');
-  checkboxes1.forEach((checkbox) => {
-    checkbox.checked = selectAll.checked;
-  })
-  const checkboxes2
-       = document.getElementsByName('ag02');
-  checkboxes2.forEach((checkbox) => {
-    checkbox.checked = selectAll.checked;
-  })
-}
-
-function fn_submit(){
-    if($('input[name=ag01]:checkbox:checked').length < 1){
-		alert("개인정보 수집 및 이용 동의가 필요합니다.");
-		return false;
-	}
-	if($('input[name=ag02]:checkbox:checked').length < 1){
-		alert("금지 행위 및 이용 규칙에 대한 동의가 필요합니다.");
-		return false;
+<script>
+	function unCheckAll(checkbox)  {
+	  const selectall = document.querySelector('input[name="selectall"]');
+	  
+	  if(checkbox.checked === false)  {
+	    selectall.checked = false;
+	  }
 	}
 	
-	location.href='join02.do';
-}
+	function selectAll(selectAll)  {
+	  const checkboxes1 = document.getElementsByName('ag01');
+	  checkboxes1.forEach((checkbox) => {
+	    checkbox.checked = selectAll.checked;
+	  })
+
+	  const checkboxes2 = document.getElementsByName('ag02');
+	  checkboxes2.forEach((checkbox) => {
+	    checkbox.checked = selectAll.checked;
+	  })
+	}
+	
+	function fn_submit(){
+	    if($('input[name=ag01]:checkbox:checked').length < 1){
+			alert("개인정보 수집 및 이용 동의가 필요합니다.");
+			return false;
+		}
+		if($('input[name=ag02]:checkbox:checked').length < 1){
+			alert("금지 행위 및 이용 규칙에 대한 동의가 필요합니다.");
+			return false;
+		}
+		
+		location.href='join02.do';
+	}
 </script>
 </html>
