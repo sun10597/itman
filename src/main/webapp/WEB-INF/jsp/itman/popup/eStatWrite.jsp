@@ -5,7 +5,7 @@
 <html lang="ko">
 <head>
     <%-- PHP include를 jsp:include로 변경 --%>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
 </head>
 <body>
     <div id="popup">

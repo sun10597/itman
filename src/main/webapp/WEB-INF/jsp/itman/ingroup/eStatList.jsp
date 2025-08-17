@@ -6,11 +6,11 @@
 <html lang="ko">
 <head>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>직원 상태 관리</title>
 </head>
 <body>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 <div id="contents">
     <div class="tit_search">
         <h2>직원 상태 관리</h2>
@@ -80,7 +80,7 @@
         <a href="javascript:fn_egov_link_page(${paginationInfo.totalPageCount});" class="next end"><img src='${ctx}/itman_static/_img/last.png' alt='맨마지막'></a>
     </p>
 </div>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 <script>
     function fn_egov_link_page(pageNo) {
         var form = document.getElementById('searchForm');

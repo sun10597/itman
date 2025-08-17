@@ -6,7 +6,7 @@
 <%@include file="../_inc/title.jsp"%>
  </head>
 <body id="group">
-<%@include file="../_inc/header.jsp"%>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 	<div id="contents">
 		<div class="mypage_box">
 			<h2><a href="mypage.do">비밀번호 변경</a></h2>
@@ -29,7 +29,7 @@
 			<p class="pagebtn"><a href="javascript:form_submit();" class="comp">변경</a></p>
 		</div>
 	</div>
-<%@include file="../_inc/footer.jsp"%>
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 <script>
 	function form_submit(){

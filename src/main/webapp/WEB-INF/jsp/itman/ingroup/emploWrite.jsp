@@ -8,11 +8,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>ITMAN 직원 등록</title>
 </head>
 <body>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 <div id="contents">
     <div class="tit_search">
         <h2>직원 관리</h2>
@@ -89,7 +89,7 @@
         <a href="javascript:fn_submit();" class="comp">등록</a>
     </p>
 </div>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 <script type="text/javascript">
 // 폼 제출 유효성 검사 함수
 function fn_submit() {

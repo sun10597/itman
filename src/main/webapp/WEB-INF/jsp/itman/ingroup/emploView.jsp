@@ -5,11 +5,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>ITMAN 직원 관리</title>
 </head>
 <body>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 
 <div id="contents">
     <div class="tit_search">
@@ -107,6 +107,6 @@
         </ul>
     </div>
 </div>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>

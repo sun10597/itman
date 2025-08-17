@@ -8,10 +8,10 @@
     <title>직위 관리</title>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
     <%-- 공통 CSS/JS 등을 포함하는 title.jsp --%>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
 </head>
 <body>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 <div id="contents">
     <%-- 검색 폼 --%>
     <form id="searchForm" method="get" action="${ctx}/ingroup/spotList.do" onsubmit="return handleSearch();">
@@ -89,7 +89,7 @@
     </p>
     
 </div>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script type="text/javascript">
     // 페이지 이동 함수

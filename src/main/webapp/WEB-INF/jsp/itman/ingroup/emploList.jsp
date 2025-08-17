@@ -7,12 +7,12 @@
 <html lang="ko">
 <head>
     <%-- 공통 CSS, 파비콘 등을 포함하는 title.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>ITMAN 직원 관리</title>
 </head>
 <body>
 <%-- 공통 상단 메뉴를 포함하는 header.jsp. 모든 경로는 <c:url>을 사용해야 합니다. --%>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 <div id="contents">
     <div class="tit_search">
         <h2>직원 관리</h2>
@@ -97,7 +97,7 @@
     <input type="hidden" name="pageIndex" id="pageIndex" value="${searchVO.pageIndex}" form="searchForm"/>
 </div>
 <%-- 공통 하단 푸터를 포함합니다. --%>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 <script type="text/javascript">
     // 페이지 이동 함수
     function fn_link_page(pageNo) {

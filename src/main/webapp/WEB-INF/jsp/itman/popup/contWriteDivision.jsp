@@ -6,7 +6,7 @@
 <html lang="ko">
 <head>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>부서 수정 팝업</title>
     <link rel="stylesheet" href="${ctx}/css/common.css" />
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>

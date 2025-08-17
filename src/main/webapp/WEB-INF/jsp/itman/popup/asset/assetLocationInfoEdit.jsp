@@ -3,7 +3,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>자산 위치 변경</title>
 </head>
 <body>

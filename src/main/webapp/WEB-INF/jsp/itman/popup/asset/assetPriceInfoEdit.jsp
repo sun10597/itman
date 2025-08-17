@@ -4,7 +4,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>가격 변경</title>
 </head>
 <body>

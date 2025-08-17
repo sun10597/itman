@@ -6,7 +6,7 @@
 <%@include file="../_inc/title.jsp"%>
  </head>
 <body id="mypage">
-<%@include file="../_inc/header.jsp"%>
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 	<div id="contents">
 <!-- 		<div class="mypage_box"> -->
 		<div class="">
@@ -199,6 +199,6 @@
 			</div>
 		</div>
 	</div>
-<%@include file="../_inc/footer.jsp"%>
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 </html>

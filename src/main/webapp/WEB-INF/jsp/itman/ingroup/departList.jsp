@@ -7,11 +7,11 @@
 <html lang="ko">
 <head>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>부서 관리</title>
 </head>
 <body>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/header.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %>
 <div id="contents">
     <div class="tit_search">
         <h2>부서 관리</h2>
@@ -83,7 +83,7 @@
     </p>
     
 </div>
-<jsp:include page="/WEB-INF/jsp/itman/_inc/footer.jsp" />
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 <script>
     function fn_egov_selectList(pageNo) {
         var form = document.getElementById('search');

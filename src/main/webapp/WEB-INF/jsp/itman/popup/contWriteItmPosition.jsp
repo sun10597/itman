@@ -5,7 +5,7 @@
 <html lang="ko">
 <head>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>직위 작성 팝업</title>
 </head>
 <body>

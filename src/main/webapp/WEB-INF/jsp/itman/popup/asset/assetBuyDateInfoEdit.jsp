@@ -3,7 +3,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>최초 구매일 변경</title>
 </head>
 <body>

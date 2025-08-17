@@ -6,7 +6,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <%@include file="./_inc/title.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <link href="https://webfontworld.github.io/gmarket/GmarketSans.css" rel="stylesheet">
     <title>ITMAN 아이티맨</title>
 </head>
@@ -70,7 +70,7 @@
         </p>
     </div>
 
-    <%@ include file="./_inc/footer.jsp" %>
+    <%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
     <script>
 	    function unready() {
 	        alert("아직 준비중입니다.");

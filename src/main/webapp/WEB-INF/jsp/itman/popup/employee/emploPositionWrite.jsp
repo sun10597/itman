@@ -5,7 +5,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>직위 등록</title>
     <link rel="stylesheet" href="<c:url value='/css/common.css'/>" />
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>

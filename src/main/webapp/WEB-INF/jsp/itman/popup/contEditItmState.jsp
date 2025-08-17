@@ -5,7 +5,7 @@
 <html lang="ko">
 <head>
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
-    <jsp:include page="/WEB-INF/jsp/itman/_inc/title.jsp" />
+    <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
     <title>직원 상태 수정 팝업</title>
     <style>
         /* 간단한 스타일 예시 (실제 프로젝트의 CSS 파일을 따릅니다) */

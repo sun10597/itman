@@ -6,7 +6,7 @@
 <%@include file="../_inc/title.jsp"%> 
 </head>
 <body id="mypage">
-<%@include file="../_inc/header.jsp"%> 
+<%@ include file="/WEB-INF/jsp/itman/_inc/header.jsp" %> 
 	<div id="contents">
 		<div class="mypage_box">
 			<h2><a href="mypage.do">그룹관리</a></h2>
@@ -25,7 +25,7 @@
 			</ul>
 		</div>
 	</div>
-<%@include file="../_inc/footer.jsp"%>
+<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
 </body>
 <script language="javascript">
 
