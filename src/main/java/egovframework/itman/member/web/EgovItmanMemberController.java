@@ -74,9 +74,9 @@ public class EgovItmanMemberController {
 		           p2 = tel.substring(3, 6);
 		           p3 = tel.substring(6, 10);
 		       }
-		       model.addAttribute("userphone1", p1);
-		       model.addAttribute("userphone2", p2);
-		       model.addAttribute("userphone3", p3);
+		       model.addAttribute("userPhone1", p1);
+		       model.addAttribute("userPhone2", p2);
+		       model.addAttribute("userPhone3", p3);
 		       return "itman/popup/phoneEdit";
 		}	else {
 				rdab.addFlashAttribute("msg", "로그인 후 이용해주세요");
@@ -88,9 +88,9 @@ public class EgovItmanMemberController {
 	
 	@RequestMapping("/popup/phoneEditProc.do")
 	public String phoneEditProc(
-			@RequestParam("userphone1") String p1,
-            @RequestParam("userphone2") String p2,
-            @RequestParam("userphone3") String p3,
+			@RequestParam("userPhone1") String p1,
+            @RequestParam("userPhone2") String p2,
+            @RequestParam("userPhone3") String p3,
             HttpSession hsession,
 			Model model,
 			RedirectAttributes rdab) {

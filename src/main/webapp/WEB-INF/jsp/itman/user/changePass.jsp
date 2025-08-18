@@ -11,7 +11,7 @@
 		<div class="mypage_box">
 			<h2><a href="mypage.do">비밀번호 변경</a></h2>
 			<ul class="myinfo pass">
-			<form action="mypage/changePassProc.do" name="frm" id="frm" method="post">
+			<form action="mypage/changePasswordProc.do" name="frm" id="frm" method="post">
 				<li>
 					<p>현재 비밀번호</p>
 					<div><input id="beforePw" name="beforePw" type="password"/></div>

@@ -3,7 +3,7 @@
 <!doctype html>
 <html lang="ko">
  <head>
-<%@include file="../_inc/title.jsp" %> 
+<%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %> 
  </head>
 <body>
 	<div id="contents">
@@ -27,11 +27,11 @@
 					<p>휴대폰 번호</p>
 					<div class="tel">
 						<p class="full">
-                            <select id="userphone1" name="userphone1">
+                            <select id="userPhone1" name="userPhone1">
 								<option>010</option>
 								<option>011</option>
 								<option>012</option>
-                                </select><span>-</span><input type="tel" id="userphone2" name="userphone2"><span>-</span><input type="tel" id="userphone3" name="userphone3">
+                                </select><span>-</span><input type="tel" id="userPhone2" name="userPhone2"><span>-</span><input type="tel" id="userPhone3" name="userPhone3">
 						</p>
 					</div>
 				</li>

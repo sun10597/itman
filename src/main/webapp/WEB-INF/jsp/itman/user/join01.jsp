@@ -1,18 +1,20 @@
-<%@ page contentType="text/html; charset=UTF-8"
-         pageEncoding="UTF-8" %>
-         <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-    <!doctype html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
+<!doctype html>
 <html lang="ko">
- <head>
-  <%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp" %>
-  <title>서비스 이용약관</title>
- </head>
+<head>
+<%@ include file="/WEB-INF/jsp/itman/_inc/title.jsp"%>
+<title>서비스 이용약관</title>
+</head>
 <body>
 	<div id="contents">
 		<div class="user_box join">
-			<p class="tit"><a href="<c:url value='/index.do'/>">
-          <img src="<c:url value='/itman_static/_img/itman_logo.png'/>" alt="아이티맨"/>
-        </a></p>
+			<p class="tit">
+				<a href="<c:url value='/index.do'/>"> <img
+					src="<c:url value='/itman_static/_img/itman_logo.png'/>" alt="아이티맨" />
+				</a>
+			</p>
 			<ul class="step">
 				<li class="on"><span>1</span>서비스 이용약관</li>
 				<li><span>2</span></li>
@@ -21,16 +23,17 @@
 			</ul>
 			<ul class="mem">
 				<li>
-					<p>개인정보 수집 및 이용 동의 <span>(필수)</span></p>
+					<p>
+						개인정보 수집 및 이용 동의 <span>(필수)</span>
+					</p>
 					<div>
 						<div class="mem_agree userPriv">
 							<p class="prv_tit">수집하는 개인정보의 항목</p>
 							<p class="prv_sub">서비스 제공을 위해, 회원가입 시점에 아래에 해당하는 개인정보를 수집합니다.</p>
 							<ul class="prv_list">
-								<li>
-									1. 이메일, 이름, 광고성 정보 수신 동의 여부, 타 서비스 로그인 고유번호, 연계정보(CI, DI)
-									<span>※각 항목 또는 추가적으로 수집이 필요한 개인정보 및 개인정보를 포함한 자료는 이용자 응대 과정과 서비스 내부 알림 수단 등을 통해 별도로 요청수집 될 수 있습니다.</span>
-									<span>※ 서비스 이용 과정에서 기기 정보, 이용 기록, 로그 기록이 자동으로 수집될 수 있습니다.</span>
+								<li>1. 이메일, 이름, 광고성 정보 수신 동의 여부, 타 서비스 로그인 고유번호, 연계정보(CI, DI)
+								<span>※각 항목 또는 추가적으로 수집이 필요한 개인정보 및 개인정보를 포함한 자료는	이용자 응대 과정과 서비스 내부 알림 수단 등을 통해 별도로 요청수집 될 수 있습니다.</span>
+								<span>※	서비스 이용 과정에서 기기 정보, 이용 기록, 로그 기록이 자동으로 수집될 수 있습니다.</span>
 								</li>
 							</ul>
 
@@ -44,28 +47,41 @@
 							</ul>
 
 							<p class="prv_tit">수집한 개인정보의 보관 및 파기</p>
-							<p class="prv_sub">회사는 서비스를 제공하는 동안 개인정보 취급방침 및 관련법에 의거하여 회원의 개인정보를 지속적으로 관리 및 보관합니다. 탈퇴 등으로 인해 개인정보 수집 및 이용목적이 달성될 경우, 수집 된 개인정보는 즉시 또는 아래와 같이 일정 기간 이후 파기됩니다.</p>
+							<p class="prv_sub">회사는 서비스를 제공하는 동안 개인정보 취급방침 및 관련법에 의거하여 회원의
+								개인정보를 지속적으로 관리 및 보관합니다. 탈퇴 등으로 인해 개인정보 수집 및 이용목적이 달성될 경우, 수집 된
+								개인정보는 즉시 또는 아래와 같이 일정 기간 이후 파기됩니다.</p>
 							<ul class="prv_list">
 								<li>1. 가입 시 수집된 개인정보 : 탈퇴 후 14일</li>
-								<li>2. 로그기록 : 최대 3년
-									<span>※ 위 항에도 불구하고 법령에 의해 개인정보를 보관할 경우, 해당 법령에서 정한 최대 기간만큼 저장합니다.</span>
-									<span>※ 개인정보의 수집 및 이용 목적이 달성되지 않았을 경우, 개인정보 파기 요청은 처리되지 않습니다.</span>
-									<span>※ 개인정보 파기는 복구가 불가능한 기술적 방법을 이용하므로, 파기된 개인정보를 복원 할 수 없습니다.</span>
-									<span>※ 회원이 1년 이상 로그인 및 접속을 하지 않을 경우, 해당 계정은 휴면 계정으로 전환됩니다. 개인정보의 안전한 처리를 위해 휴면 계정의 학교, 아이디, 이메일, 이름, 닉네임, 입학 년도, 연계정보는 분리 보관되며, 이외의 개인정보 및 이용기록은 모두 파기될 수 있습니다.<br/>
-									휴면 계정이 로그인에 성공할 경우, 휴면 상태가 즉시 해제되어 모든 서비스를 이용할 수 있습니다. 휴면 계정 전환 이후에도 3년 간 로그인을 하지 않을 경우, 해당 계정은 영구 삭제됩니다.</span>
+								<li>2. 로그기록 : 최대 3년 <span>※ 위 항에도 불구하고 법령에 의해 개인정보를 보관할 경우, 해당 법령에서 정한 최대 기간만큼 저장합니다.</span>
+								<span>※ 개인정보의 수집 및 이용 목적이 달성되지 않았을 경우, 개인정보 파기 요청은 처리되지 않습니다.</span>
+								<span>※ 개인정보 파기는 복구가 불가능한 기술적 방법을 이용하므로, 파기된 개인정보를 복원 할 수 없습니다.</span>
+								<span>※ 회원이 1년 이상 로그인 및 접속을 하지 않을 경우, 해당 계정은 휴면 계정으로 전환됩니다. 개인정보의 안전한
+										처리를 위해 휴면 계정의 학교, 아이디, 이메일, 이름, 닉네임, 입학 년도, 연계정보는 분리 보관되며, 이외의
+										개인정보 및 이용기록은 모두 파기될 수 있습니다.
+										<br />
+										휴면 계정이 로그인에 성공할 경우, 휴면 상태가 즉시 해제되어 모든 서비스를 이용할 수 있습니다. 휴면 계정 전환 이후에도 3년 간 로그인을 하지 않을 경우, 해당 계정은 영구 삭제됩니다. </span>
 								<li>
 							</ul>
 
 							<p class="prv_tit">개인정보의 제3자 제공 및 처리위탁</p>
-							<p class="prv_sub">회사는 관련법 및 회원의 동의가 없는 한, 회원의 개인정보를 제3자에게 절대 제공하지 않습니다. 단, 회사는 보안성 높은 서비스 제공을 위하여, 신뢰도가 검증된 아래 회사에 개인정보 관련 업무 처리를 위탁할 수 있습니다.<br/><br/>
-							이 경우 회사는 회원에게 위 탁을 받는 자와 업무의 내용을 사전에 알리고 동의를 받습니다. 위탁을 받는 자 또는 업무의 내용이 변경될 경우에도 같습니다. 회사는 정보통신서비스의 제공에 관한 계약을 이행하고 회원의 편의 증진 등 을 위하여 추가적인 처리 위탁이 필요한 경우에는 고지 및 동의 절차를 거치 지 않을 수 있습니다.</p>
-						
+							<p class="prv_sub">
+								회사는 관련법 및 회원의 동의가 없는 한, 회원의 개인정보를 제3자에게 절대 제공하지 않습니다.
+								단, 회사는 보안성 높은 서비스 제공을 위하여, 신뢰도가 검증된 아래 회사에 개인정보 관련 업무 처리를 위탁할 수 있습니다.
+								<br/> <br/> 이 경우 회사는 회원에게 위탁을 받는 자와 업무의 내용을 사전에 알리고 동의를 받습니다.
+								위탁을 받는 자 또는 업무의 내용이 변경될 경우에도 같습니다.
+								회사는 정보통신서비스의 제공에 관한 계약을 이행하고 회원의 편의 증진 등 을 위하여 추가적인 처리 위탁이 필요한 경우에는 고지 및 동의 절차를 거치지 않을 수 있습니다.
+							</p>
 						</div>
-						<p><input type="checkbox" name="ag01" id="ag01" onclick='unCheckAll(this)'/><label for="ag01">동의합니다</label></p>
+						<p>
+							<input type="checkbox" name="ag01" id="ag01"
+								onclick='unCheckAll(this)' /><label for="ag01">동의합니다</label>
+						</p>
 					</div>
 				</li>
 				<li>
-					<p>금지 행위 <span>(필수)</span></p>
+					<p>
+						금지 행위 <span>(필수)</span>
+					</p>
 					<div>
 						<div class="mem_agree userPriv">
 							<p class="prv_tit">금지 행위</p>
@@ -160,14 +176,14 @@
 								<li>- 영리 여부와 관계 없이 사업체∙기관∙단체∙개인에게 직간접적으로 영향을 줄 수 있는 게시물 작성 행위</li>
 								<li>- 위와 관련된 것으로 의심되거나 예상될 수 있는 바이럴 홍보 및 명칭∙단어 언급 행위</li>
 								<li class="pp">- 홍보 금지 행위 예시
-									<span>· 공모전, 대외활동, 서포터즈, 이벤트, 아카데미, 공연, 영화 홍보</span>
-									<span>· 교육, 의료, 식당, 부동산, 배달, 공유 사업 홍보</span>
-									<span>· 어플리케이션, 웹사이트, SNS, 블로그, 카페, 스토어, 서비스 홍보</span>
-									<span>· 채팅, 사진 교환, 동호회, 소개팅, 만남, 주선 홍보</span>
-									<span>· 구독, 좋아요, 학우 참여, 모집, 링크 클릭, 추천인 입력, 앱 설치, 설문조사, 회원가입 요청</span>
-									<span>· 공동구매, 펀딩, 기부금품 요청</span>
-									<span>· 계정 공유 및 판매 요청, 홍보소개 요청, 바이럴 이벤트 등 게시물 대리 작성</span>
-									<span>· 기타 홍보∙판매 관련 게시물 일체</span>
+								<span>· 공모전, 대외활동, 서포터즈, 이벤트, 아카데미, 공연, 영화 홍보</span>
+								<span>· 교육, 의료, 식당, 부동산, 배달, 공유 사업 홍보</span>
+								<span>· 어플리케이션, 웹사이트, SNS, 블로그, 카페, 스토어, 서비스 홍보</span>
+								<span>· 채팅, 사진 교환, 동호회, 소개팅, 만남, 주선 홍보</span>
+								<span>· 구독, 좋아요, 학우 참여, 모집, 링크 클릭, 추천인 입력, 앱 설치, 설문조사, 회원가입 요청</span>
+								<span>· 공동구매, 펀딩, 기부금품 요청</span>
+								<span>· 계정 공유 및 판매 요청, 홍보소개 요청, 바이럴 이벤트 등 게시물 대리 작성</span>
+								<span>· 기타 홍보∙판매 관련 게시물 일체</span>
 								</li>
 							</ul>
 							<p class="prv_sub tt top">10. 자살예방법에 반하는 자살 및 자해 유발정보 유통 행위</p>
@@ -208,20 +224,29 @@
 								<li>- 타인으로 하여금 위 행위를 행하도록 간접적으로 돕거나 독려하는 행위</li>
 								<li>- 기타 위 행위와 비슷한 목적을 달성하기 위한 행위 일체</li>
 							</ul>
-							
+
 							<p class="prv_tit">게시물 작성∙수정∙삭제 규칙</p>
-							<p class="prv_sub">1. 불법촬영물 등을 유통할 경우 전기통신사업법 제22조의5제1항에 따른 삭제, 접근 제한 등 유통방지에 필요한 조치가 취해지며, 관련 법률에 따라 처벌을 받을 수 있습니다.<p>
+							<p class="prv_sub">1. 불법촬영물 등을 유통할 경우 전기통신사업법 제22조의5제1항에 따른 삭제, 접근 제한 등 유통방지에 필요한 조치가 취해지며, 관련 법률에 따라 처벌을 받을 수 있습니다.
+							<p>
 							<p class="prv_sub top">2. 불법촬영물, 허위영상물, 아동∙청소년 성착취물 등 불법촬영물로 의심되는 게시물을 발견하셨을 경우, 유해정보신고센터에 신고해주시기 바랍니다.</p>
 						</div>
-						<p><input type="checkbox" name="ag02" id="ag02" onclick='unCheckAll(this)'/><label for="ag02">동의합니다</label></p>
+						<p>
+							<input type="checkbox" name="ag02" id="ag02"
+								onclick='unCheckAll(this)' /><label for="ag02">동의합니다</label>
+						</p>
 					</div>
 				</li>
 			</ul>
-			<p class="all_check"><input type="checkbox" name="selectall" id="ag_all" onclick='selectAll(this)'/><label for="ag_all">모두 동의합니다</label></p>
-			<p class="user_btn"><a href="javascript:fn_submit();">다음</a></p>
+			<p class="all_check">
+				<input type="checkbox" name="selectall" id="ag_all"
+					onclick='selectAll(this)' /><label for="ag_all">모두 동의합니다</label>
+			</p>
+			<p class="user_btn">
+				<a href="javascript:fn_submit();">다음</a>
+			</p>
 		</div>
 	</div>
-	  <%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp" %>
+	<%@ include file="/WEB-INF/jsp/itman/_inc/footer.jsp"%>
 </body>
 <script>
 	function unCheckAll(checkbox)  {

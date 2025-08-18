@@ -37,8 +37,12 @@
 			AND DEL_YN = 'N'
 	</select>
 	<select id="findPass" resultType="egovframework.itman.member.service.EgovItmanMemberVO">
-		SELECT MEM_IDX FROM ITM_MEMBER
-		WHERE MEM_NAME = #{memName}
+		SELECT
+			MEM_IDX
+		FROM
+			ITM_MEMBER
+		WHERE
+			MEM_NAME = #{memName}
 			AND MEM_MAIL = #{memMail}
 			AND MEM_TEL = #{memTel}
 			AND DEL_YN = 'N'

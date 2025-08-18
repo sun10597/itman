@@ -35,32 +35,37 @@ public class EgovItmanAuthProcServiceImpl implements EgovItmanAuthProcService{
 
 	@Override
 	public EgovitmanEmailCodeVO sendEmailCode(EgovItmanMemberVO vo, String mode) {
+		
+		// 인증 번호 생성
 		String num = String.format("%04d", new Random().nextInt(10_000));
 		
-		EgovitmanEmailCodeVO pvo = new EgovitmanEmailCodeVO();
-		pvo.setMemName(vo.getMemName());
-		pvo.setEmail(vo.getMemMail());
-		pvo.setEcNum(num);
-		pvo.setEcMode(mode);
-		pvo.setRegDate(LocalDateTime.now().toString());
+		// 이메일 코드 생성을 위한 vo 작성
+		EgovitmanEmailCodeVO cvo = new EgovitmanEmailCodeVO();
+		cvo.setMemName(vo.getMemName());
+		cvo.setEmail(vo.getMemMail());
+		cvo.setEcNum(num);
+		cvo.setEcMode(mode);
+		cvo.setRegDate(LocalDateTime.now().toString());
 		
-		egovItmanLoginProcServiceDAO.insertEmailCode(pvo);
+		// 이메일 코드 확인을 위해 insert
+		egovItmanLoginProcServiceDAO.insertEmailCode(cvo);
 		
+		// 이메일 코드 발송
 		try {
 			MimeMessage message = mailSender.createMimeMessage();
 			MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 			
-			helper.setTo(vo.getMemMail());
-			helper.setSubject("ITMan 아이티맨 " + mode + " 인증번호.");
-			helper.setText(mode + " 인증번호 : " + "'" + num + "'"); // HTML 사용 시 true
-			helper.setFrom(new InternetAddress("sunwoo4916000@naver.com", "ITMan 아이티맨")); // 보내는 사람 이름 포함
+			helper.setTo(vo.getMemMail()); // 송신인 이메일 주소 설정
+			helper.setSubject("ITMan 아이티맨 " + mode + " 인증번호."); // 제목
+			helper.setText(mode + " 인증번호 : " + "'" + num + "'"); // 내용
+			helper.setFrom(new InternetAddress("sunwoo4916000@naver.com", "ITMan 아이티맨")); // 발신인 정보 기입
 			
-			mailSender.send(message);
+			mailSender.send(message); // 발송
 		} catch(MessagingException | UnsupportedEncodingException e) {
 			e.printStackTrace();
 		}
 			
-		return pvo;
+		return cvo;
 	}
 	
 	@Override

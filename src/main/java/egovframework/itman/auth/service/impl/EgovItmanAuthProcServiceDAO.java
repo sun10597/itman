@@ -14,8 +14,8 @@ public class EgovItmanAuthProcServiceDAO extends EgovAbstractMapper{
 		
 	}
 
-	public void insertEmailCode(EgovitmanEmailCodeVO pvo) {
-		insert("insertEmailCode", pvo);
+	public void insertEmailCode(EgovitmanEmailCodeVO cvo) {
+		insert("insertEmailCode", cvo);
 		
 	}
 	
