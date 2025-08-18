@@ -58,10 +58,10 @@ public class EgovItmanAuthProcController {
 
         session.setAttribute("memName", vo.getMemName());
         session.setAttribute("memMail", vo.getMemMail());
+    	session.setAttribute("memTel", vo.getMemTel());
         session.setAttribute("mode", mode);
         session.setAttribute("ecNum", procVO.getEcNum());
     	session.setAttribute("regDate", procVO.getRegDate());
-    	session.setAttribute("memTel", vo.getMemTel());
         if (mode.equals("회원가입")) {
         	// 암호 bCrypt
         	String hashedMemPw= pEncoder.encode(vo.getMemPw());
