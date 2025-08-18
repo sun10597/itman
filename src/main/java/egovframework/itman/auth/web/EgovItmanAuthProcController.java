@@ -24,19 +24,22 @@ import egovframework.itman.member.service.EgovItmanMemberVO;
 public class EgovItmanAuthProcController {
 	
 	@Autowired
-	private EgovItmanAuthProcService egovItmanLoginProcService;
+	private EgovItmanAuthProcService egovItmanAuthProcService;
 	
 	@Autowired
 	private PasswordEncoder pEncoder;
 	
 	@RequestMapping("/user/sendEmailProc.do")
-	public String sendEmailProc(EgovItmanMemberVO vo, 
+	public String sendEmailProc(
+			EgovItmanMemberVO vo, 
 			@RequestParam("mode") String mode,  
-			@RequestParam(value="userphone1", required=false) String p1,
-            @RequestParam(value="userphone2", required=false) String p2,
-            @RequestParam(value="userphone3", required=false) String p3,
+			@RequestParam(value="userPhone1", required=false) String p1,
+            @RequestParam(value="userPhone2", required=false) String p2,
+            @RequestParam(value="userPhone3", required=false) String p3,
             RedirectAttributes redirectAttributes,
-            HttpSession session) {
+            Model model,
+            HttpSession session
+            ) {
 		
 		// 번호 등록
 	    if (vo.getMemTel()==null || vo.getMemTel().isEmpty()) {
@@ -44,80 +47,104 @@ public class EgovItmanAuthProcController {
         }
 
         // 1) 이메일 중복 체크
-	    if ("회원가입".equals(mode)) {
-	        if (egovItmanLoginProcService.isEmailExists(vo.getMemMail())) {
-	        	redirectAttributes.addFlashAttribute("errorMessage", "중복된 이메일입니다.");
-	            return "redirect:/user/join02.do";
-	        }
-	    } else if ("비밀번호찾기".equals(mode)) {
-	        if (!egovItmanLoginProcService.isEmailExists(vo.getMemMail())) {
-	        	redirectAttributes.addFlashAttribute("errorMessage", "해당 이메일로 등록된 회원이 없습니다.");
-	        	return "redirect:/user/findPass.do?error=1";
+	    if (mode.equals("회원가입")) {
+	        if (egovItmanAuthProcService.isEmailExists(vo.getMemMail())) {
+	        	return alertMove(model, "중복된 이메일입니다.", "/user/join02.do");
 	        }
 	    }
 
         // 2) 서비스 호출: 인증번호 생성 → DB INSERT → 메일 전송
-        EgovitmanEmailCodeVO procVO = egovItmanLoginProcService.sendEmailCode(vo, mode);
+        EgovitmanEmailCodeVO procVO = egovItmanAuthProcService.sendEmailCode(vo, mode);
 
-        // 3) 뷰로 넘길 모델
-        redirectAttributes.addFlashAttribute("userVO",  vo);
-        redirectAttributes.addFlashAttribute("procVO",  procVO);   // ecNum, ecMode, regDate 포함
-        redirectAttributes.addFlashAttribute("mode",    mode);
+        session.setAttribute("memName", vo.getMemName());
+        session.setAttribute("memMail", vo.getMemMail());
+        session.setAttribute("mode", mode);
+        session.setAttribute("ecNum", procVO.getEcNum());
+    	session.setAttribute("regDate", procVO.getRegDate());
+    	session.setAttribute("memTel", vo.getMemTel());
+        if (mode.equals("회원가입")) {
+        	// 암호 bCrypt
+        	String hashedMemPw= pEncoder.encode(vo.getMemPw());
+        	session.setAttribute("hashedMemPw", hashedMemPw);
+        }
         
-        return "redirect:/user/certPass.do";
+        // 배포 시 삭제
+        System.err.println("ecNum: " + procVO.getEcNum());
+        System.err.println("ecNum: " + procVO.getEcNum());
+        System.err.println("ecNum: " + procVO.getEcNum());
+        System.err.println("ecNum: " + procVO.getEcNum());
+        
+        // 이메일 인증 코드 확인 페이지
+        return "redirect:/user/emailCodeVerification.do";
 	}
 	
 	@PostMapping("/user/idCheck.do")
 	@ResponseBody
-	public String idCheck(@RequestParam("id") String email) {
+	public String idCheck(@RequestParam("email") String email) {
 		
-	    if (email == null || email.trim().isEmpty()) return "2"; // 입력 안 함
-	    if (!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) return "2"; // 이메일 형식 오류
+	    if (email == null || email.trim().isEmpty())
+	    	return "2"; // 입력 안 함("이메일 형식에 맞게 입력해주세요.")
+	    if (!email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$"))
+	    	return "2"; // 이메일 형식 오류("이메일 형식에 맞게 입력해주세요.")
 
-	    boolean exists = egovItmanLoginProcService.isEmailExists(email);
-	    return exists ? "1" : "0"; // 1=중복, 0=사용 가능
+	    boolean exists = egovItmanAuthProcService.isEmailExists(email);
+	    return exists ? "1" : "0"; // 1="이미 존재하는 이메일입니다.", 0="사용가능한 이메일입니다"
 	}
 
 	@RequestMapping("/user/joinProc.do")
-	public String joinProc(EgovItmanMemberVO vo, RedirectAttributes rdab,
-			  @RequestParam("verCode") String verCode,
-              @RequestParam("ecNum") String ecNum,
-              @RequestParam("regDate") String regDate) {
+	public String joinProc(
+			EgovItmanMemberVO vo,
+			RedirectAttributes rdab,
+			@RequestParam("verCode") String verCode,
+            Model model,
+            HttpSession session
+            ) {
+		
+		String memName = (String) session.getAttribute("memName"); 
+		String memMail = (String) session.getAttribute("memMail");
+		String hashedMemPw = (String) session.getAttribute("hashedMemPw");
+		String memTel = (String) session.getAttribute("memTel");
+		
+		vo.setMemName(memName);
+		vo.setMemMail(memMail);
+		vo.setMemPw(hashedMemPw);
+		vo.setMemTel(memTel);
+		
+		session.removeAttribute(hashedMemPw);
+		
+		String mode = (String) session.getAttribute("mode");
+		String ecNum = (String) session.getAttribute("ecNum");
+		String regDate = (String) session.getAttribute("regDate");
 		
 		try {	
+			// 인증번호 유효성 검사
 			if(!verCode.equals(ecNum)) {
-				rdab.addFlashAttribute("error", "인증번호가 일치하지 않습니다.");
-				return "redirect:/user/certPass.do";
+				return alertMove(model, "인증번호가 일치하지 않습니다.", "/user/emailCodeVerification.do");
 			}
 			
+			// 인증 시간 유효성 검사
 			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
 	        long regdate = sdf.parse(regDate).getTime();
 	        long now = System.currentTimeMillis();
-	        
 	        if (now - regdate > 1000 * 60 * 5) { // 5분 초과
-	            rdab.addFlashAttribute("error", "인증 유효 시간이 초과되었습니다.");
-	            return "redirect:/user/certPass.do";
+	        	return alertMove(model, "인증 유효 시간이 초과되었습니다.", "/user/emailCodeVerification.do");
 	        }
 	        
-			String hash = pEncoder.encode(vo.getMemPw());
-			vo.setMemPw(hash);
+			vo.setMemPw(hashedMemPw);
 			
-			int result = egovItmanLoginProcService.insertUser(vo);
+			// 가입 로직
+			int result = egovItmanAuthProcService.insertUser(vo);
 			if(result > 0) {
 				rdab.addFlashAttribute("memName", vo.getMemName());
-				return "redirect:/user/join03.do";
+				return "redirect:/user/join03.do"; // 가입 성공
 			} else {
-				rdab.addFlashAttribute("error", "가입에 실패했습니다. 잠시 후 다시 시도해주세요.");
-				return "redirect:/user/join02.do";
+				return alertMove(model, "가입에 실패했습니다. 잠시 후 다시 시도해주세요.", "/user/join02.do"); // 가입 실패
 			}
 		} catch (Exception e){
 			e.printStackTrace();
-			rdab.addFlashAttribute("error", "가입에 실패했습니다. 잠시 후 다시 시도해주세요.");
-			return "redirect:/user/join02.do";
-			
+			return alertMove(model, "가입에 실패했습니다. 잠시 후 다시 시도해주세요.", "/user/join02.do"); // 오류 발생
 		}
 	}
-	
 	
 	@RequestMapping("/user/loginProc.do")
 	public String loginProc(
@@ -126,7 +153,7 @@ public class EgovItmanAuthProcController {
 			HttpSession session,
 			Model model) {
 		
-		EgovItmanMemberVO vo = egovItmanLoginProcService.loginProc(memMail, memPw);
+		EgovItmanMemberVO vo = egovItmanAuthProcService.loginProc(memMail, memPw);
 		if(vo != null) {
 			session.setAttribute("memMail", vo.getMemMail());
 			session.setAttribute("memPW", vo.getMemPw());
@@ -147,13 +174,13 @@ public class EgovItmanAuthProcController {
 	@RequestMapping("/user/findEmailProc.do")
 	public String findEmailProc(
 			@RequestParam(value="memName") String memName,
-			@RequestParam(value="userphone1") String p1,
-            @RequestParam(value="userphone2") String p2,
-            @RequestParam(value="userphone3") String p3,
+			@RequestParam(value="userPhone1") String p1,
+            @RequestParam(value="userPhone2") String p2,
+            @RequestParam(value="userPhone3") String p3,
             RedirectAttributes rdab) {
 		
 		String memTel = (p1 + p2 + p3);
-		EgovItmanMemberVO vo = egovItmanLoginProcService.findEmail(memName, memTel);
+		EgovItmanMemberVO vo = egovItmanAuthProcService.findEmail(memName, memTel);
 		
 		if(vo != null) {
 			rdab.addFlashAttribute("memMail", vo.getMemMail());
@@ -164,66 +191,62 @@ public class EgovItmanAuthProcController {
 	}
 	
 	@RequestMapping("/user/findPassProc.do")
-	public String findPass(
+	public String findPassProc(
 			@RequestParam("mode") String mode,
 			@RequestParam(value="memName") String memName,
 			@RequestParam(value="memMail") String memMail,
-			@RequestParam(value="userphone1") String p1,
-            @RequestParam(value="userphone2") String p2,
-            @RequestParam(value="userphone3") String p3,
+			@RequestParam(value="userPhone1") String p1,
+            @RequestParam(value="userPhone2") String p2,
+            @RequestParam(value="userPhone3") String p3,
             RedirectAttributes rdab,
+            Model model,
             HttpSession session) {
 		
 		String memTel = (p1 + p2 + p3);
-		EgovItmanMemberVO vo = egovItmanLoginProcService.findPass(memName, memMail, memTel);
+		EgovItmanMemberVO vo = egovItmanAuthProcService.findPass(memName, memMail, memTel);
 		
 		if(vo != null) {
 			rdab.addAttribute("memName", memName);
 			rdab.addAttribute("memMail", memMail);
-			rdab.addAttribute("memTel", memTel);
 			rdab.addAttribute("mode", mode);
 			session.setAttribute("memIdx", vo.getMemIdx());
 			
 			return "redirect:/user/sendEmailProc.do";
 		} else {
-			rdab.addFlashAttribute("errorMessage", "일치하는 회원이 없습니다.");
-			return "redirect:/user/findPass.do?error=1";
+			return alertMove(model, "일치하는 회원이 없습니다.", "/user/findPass.do");
 		}
 	}
 	
-	@RequestMapping("/user/changePassProc.do")
-	public String compPass(
+	@RequestMapping("/user/changePasswordProc.do")
+	public String changePassword(
 	    @RequestParam("memPw") String memPw,
 	    @RequestParam("memPwCh") String memPwCh,
-	    @RequestParam("memIdx") String memIdx,
 	    HttpSession session,
-	    RedirectAttributes rdab) {
+	    RedirectAttributes rdab,
+	    Model model) {
 
 		if(!memPw.equals(memPwCh)) {
-			rdab.addFlashAttribute("msg", "비밀번호가 일치하지 않습니다!");
-			return "redirect:/user/compPass.do";			
+			return alertMove(model, "비밀번호가 일치하지 않습니다!", "/user/changePassword.do");
 		}
 		
-		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		String memIdx = (String) session.getAttribute("memIdx");
+		EgovItmanMemberVO vo = egovItmanAuthProcService.selectUserByIdx(memIdx);
 		String beforeMemPw = vo.getMemPw();
 		if(pEncoder.matches(memPw, beforeMemPw)) {
-			rdab.addFlashAttribute("msg", "기존 비밀번호와 같은 비밀번호는 사용할 수 없습니다.");
-			return "redirect:/user/compPass.do";
+			return alertMove(model, "기존 비밀번호와 같은 비밀번호는 사용할 수 없습니다.", "/user/changePassword.do");
 		}
 		String hash = pEncoder.encode(memPw);
-		int result = egovItmanLoginProcService.updateUserPw(memIdx, hash);
+		int result = egovItmanAuthProcService.updateUserPw(memIdx, hash);
 		
 		if(result > 0) {
-			rdab.addFlashAttribute("msg", "비밀번호 변경이 완료되었습니다.");
-			return "redirect:/user/login.do";
+			return alertMove(model, "비밀번호 변경이 완료되었습니다.", "/user/login.do");
 		} else {
-			rdab.addFlashAttribute("msg", "변경에 실패했습니다. 잠시 후 다시 시도해주세요");
-			return "redirect:/user/compPass.do";
+			return alertMove(model, "변경에 실패했습니다. 잠시 후 다시 시도해주세요", "/user/changePassword.do");
 		}
 	}
 	
-	@RequestMapping("/user/mypage/changePassProc.do")
-	public String changePassProc(
+	@RequestMapping("/user/mypage/changePasswordProc.do")
+	public String changePasswordProc(
 			@RequestParam("beforePw") String beforePw,
 			@RequestParam("memPw") String memPw,
 			HttpSession session,
@@ -231,12 +254,12 @@ public class EgovItmanAuthProcController {
 			) {
 		
 		String memIdx = (String) session.getAttribute("memIdx");
-		EgovItmanMemberVO vo = egovItmanLoginProcService.selectUserByIdx(memIdx);
+		EgovItmanMemberVO vo = egovItmanAuthProcService.selectUserByIdx(memIdx);
 		String MemPwInDB = vo.getMemPw();
 		if(pEncoder.matches(beforePw, MemPwInDB)) {
 				
 			String hash = pEncoder.encode(memPw);
-			int result = egovItmanLoginProcService.updateUserPw(memIdx, hash);
+			int result = egovItmanAuthProcService.updateUserPw(memIdx, hash);
 			
 			if(result > 0) {
 				rdab.addFlashAttribute("msg", "비밀번호 변경이 완료되었습니다.");
