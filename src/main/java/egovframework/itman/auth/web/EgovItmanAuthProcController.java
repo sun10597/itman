@@ -161,10 +161,8 @@ public class EgovItmanAuthProcController {
 		
 		EgovItmanMemberVO vo = egovItmanAuthProcService.loginProc(memMail, memPw);
 		if(vo != null) {
-//			session.setAttribute("memMail", vo.getMemMail());
-//			session.setAttribute("memPW", vo.getMemPw());
 			session.setAttribute("memIdx", vo.getMemIdx());
-//			session.setAttribute("memName", vo.getMemName());
+			session.setAttribute("memName", vo.getMemName());
 			return "redirect:/index.do";
 		} else {
 			return alertMove(model, "아이디 또는 패스워드가 일치하지 않습니다.", "/user/login.do");
@@ -216,7 +214,6 @@ public class EgovItmanAuthProcController {
 			rdab.addAttribute("memMail", memMail);
 			rdab.addAttribute("memTel", memTel);
 			rdab.addAttribute("mode", mode);
-//			session.setAttribute("memIdx", vo.getMemIdx());
 			
 			return "redirect:/user/sendEmailProc.do";
 		} else {
