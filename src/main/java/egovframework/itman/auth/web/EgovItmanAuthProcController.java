@@ -56,6 +56,7 @@ public class EgovItmanAuthProcController {
         // 2) 서비스 호출: 인증번호 생성 → DB INSERT → 메일 전송
         EgovitmanEmailCodeVO procVO = egovItmanAuthProcService.sendEmailCode(vo, mode);
 
+        // joinProc.do에서 가입을 위한 정보를 session에 보관한다.
         session.setAttribute("memName", vo.getMemName());
         session.setAttribute("memMail", vo.getMemMail());
     	session.setAttribute("memTel", vo.getMemTel());
@@ -100,21 +101,6 @@ public class EgovItmanAuthProcController {
             HttpSession session
             ) {
 		
-		String memName = (String) session.getAttribute("memName"); 
-		String memMail = (String) session.getAttribute("memMail");
-		String hashedMemPw = (String) session.getAttribute("hashedMemPw");
-		String memTel = (String) session.getAttribute("memTel");
-		
-		vo.setMemName(memName);
-		vo.setMemMail(memMail);
-		vo.setMemPw(hashedMemPw);
-		vo.setMemTel(memTel);
-		
-		session.removeAttribute("memName");
-		session.removeAttribute("memMail");
-		session.removeAttribute("hashedMemPw");
-		session.removeAttribute("memTel");
-		
 		String mode = (String) session.getAttribute("mode");
 		String ecNum = (String) session.getAttribute("ecNum");
 		String regDate = (String) session.getAttribute("regDate");
@@ -133,10 +119,27 @@ public class EgovItmanAuthProcController {
 	        	return alertMove(model, "인증 유효 시간이 초과되었습니다.", "/user/verifyEmailCode.do");
 	        }
 	        
-			vo.setMemPw(hashedMemPw);
+			// sendEmailProc.do에서 session에 저장한 회원 정보를 불러온다.
+			String memName = (String) session.getAttribute("memName"); 
+			String memMail = (String) session.getAttribute("memMail");
+			String hashedMemPw = (String) session.getAttribute("hashedMemPw");
+			String memTel = (String) session.getAttribute("memTel");
 			
-			// 가입 로직
+			// insertUser service를 위해 vo를 설정한다.
+			vo.setMemName(memName);
+			vo.setMemMail(memMail);
+			vo.setMemPw(hashedMemPw);
+			vo.setMemTel(memTel);
+			
+			// 회원가입
 			int result = egovItmanAuthProcService.insertUser(vo);
+			
+			// 사용한 정보를 초기화한다.
+			session.removeAttribute("memName");
+			session.removeAttribute("memMail");
+			session.removeAttribute("hashedMemPw");
+			session.removeAttribute("memTel");
+			
 			if(result > 0) {
 				rdab.addFlashAttribute("memName", vo.getMemName());
 				return "redirect:/user/join03.do"; // 가입 성공
