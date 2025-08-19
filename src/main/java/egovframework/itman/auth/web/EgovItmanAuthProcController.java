@@ -181,16 +181,18 @@ public class EgovItmanAuthProcController {
 			@RequestParam(value="userPhone1") String p1,
             @RequestParam(value="userPhone2") String p2,
             @RequestParam(value="userPhone3") String p3,
-            RedirectAttributes rdab) {
+            RedirectAttributes rdab,
+            Model model
+			) {
 		
 		String memTel = (p1 + p2 + p3);
 		EgovItmanMemberVO vo = egovItmanAuthProcService.findEmail(memName, memTel);
 		
 		if(vo != null) {
 			rdab.addFlashAttribute("memMail", vo.getMemMail());
-			return "redirect:/user/compEmail.do";
+			return "redirect:/user/compEmail.do"; // 회원 조회 성공.
 		} else {
-			return "redirect:/user/findEmail.do?error=Y";
+			return alertMove(model, "입력한 정보의 회원이 존재하지 않습니다.", "/user/findEmail.do"); // 회원 조회 실패.
 		}
 	}
 	
