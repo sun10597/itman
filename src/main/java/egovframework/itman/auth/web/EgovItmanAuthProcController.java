@@ -110,7 +110,10 @@ public class EgovItmanAuthProcController {
 		vo.setMemPw(hashedMemPw);
 		vo.setMemTel(memTel);
 		
-		session.removeAttribute(hashedMemPw);
+		session.removeAttribute("memName");
+		session.removeAttribute("memMail");
+		session.removeAttribute("hashedMemPw");
+		session.removeAttribute("memTel");
 		
 		String mode = (String) session.getAttribute("mode");
 		String ecNum = (String) session.getAttribute("ecNum");
@@ -155,10 +158,10 @@ public class EgovItmanAuthProcController {
 		
 		EgovItmanMemberVO vo = egovItmanAuthProcService.loginProc(memMail, memPw);
 		if(vo != null) {
-			session.setAttribute("memMail", vo.getMemMail());
-			session.setAttribute("memPW", vo.getMemPw());
+//			session.setAttribute("memMail", vo.getMemMail());
+//			session.setAttribute("memPW", vo.getMemPw());
 			session.setAttribute("memIdx", vo.getMemIdx());
-			session.setAttribute("memName", vo.getMemName());
+//			session.setAttribute("memName", vo.getMemName());
 			return "redirect:/index.do";
 		} else {
 			return alertMove(model, "아이디 또는 패스워드가 일치하지 않습니다.", "/user/login.do");
@@ -192,9 +195,9 @@ public class EgovItmanAuthProcController {
 	
 	@RequestMapping("/user/findPassProc.do")
 	public String findPassProc(
-			@RequestParam("mode") String mode,
 			@RequestParam(value="memName") String memName,
 			@RequestParam(value="memMail") String memMail,
+			@RequestParam("mode") String mode,
 			@RequestParam(value="userPhone1") String p1,
             @RequestParam(value="userPhone2") String p2,
             @RequestParam(value="userPhone3") String p3,
@@ -203,13 +206,14 @@ public class EgovItmanAuthProcController {
             HttpSession session) {
 		
 		String memTel = (p1 + p2 + p3);
-		EgovItmanMemberVO vo = egovItmanAuthProcService.findPass(memName, memMail, memTel);
+		EgovItmanMemberVO vo = egovItmanAuthProcService.findMemIdx(memName, memMail, memTel);
 		
 		if(vo != null) {
 			rdab.addAttribute("memName", memName);
 			rdab.addAttribute("memMail", memMail);
+			rdab.addAttribute("memTel", memTel);
 			rdab.addAttribute("mode", mode);
-			session.setAttribute("memIdx", vo.getMemIdx());
+//			session.setAttribute("memIdx", vo.getMemIdx());
 			
 			return "redirect:/user/sendEmailProc.do";
 		} else {
@@ -229,14 +233,26 @@ public class EgovItmanAuthProcController {
 			return alertMove(model, "비밀번호가 일치하지 않습니다!", "/user/changePassword.do");
 		}
 		
-		String memIdx = (String) session.getAttribute("memIdx");
+		String memName = (String) session.getAttribute("memName");
+		String memMail = (String) session.getAttribute("memMail");
+		String memTel = (String) session.getAttribute("memTel");
+		EgovItmanMemberVO resultVO = egovItmanAuthProcService.findMemIdx(memName, memMail, memTel);
+		String memIdx = resultVO.getMemIdx();
 		EgovItmanMemberVO vo = egovItmanAuthProcService.selectUserByIdx(memIdx);
 		String beforeMemPw = vo.getMemPw();
 		if(pEncoder.matches(memPw, beforeMemPw)) {
 			return alertMove(model, "기존 비밀번호와 같은 비밀번호는 사용할 수 없습니다.", "/user/changePassword.do");
 		}
+		
 		String hash = pEncoder.encode(memPw);
 		int result = egovItmanAuthProcService.updateUserPw(memIdx, hash);
+		
+		session.removeAttribute("memName");
+		session.removeAttribute("memMail");
+		session.removeAttribute("memTel");
+		session.removeAttribute("mode");
+		session.removeAttribute("ecNum");
+		session.removeAttribute("regDate");
 		
 		if(result > 0) {
 			return alertMove(model, "비밀번호 변경이 완료되었습니다.", "/user/login.do");
